@@ -12,7 +12,7 @@ library(gsubfn)
 #'
 #' @return
 #' \describe{
-#'   \item{stomata_resistance (s/m)}{stomata resistance (FAO default value is 100) auxiliary (0-)} 
+#'   \item{stomata_resistance (s/m)}{stomata resistance (FAO default value is 100, 0 if there is no crop) auxiliary (0-)} 
 #' }
 #' @export
 model_stomataresistance <- function (saturation_beta,
@@ -36,6 +36,10 @@ model_stomataresistance <- function (saturation_beta,
         {
             stomata_resistance <- atmospheric_co2_concentration * (1.0 + (saturation_vapor_pressure_deficit / saturation_beta)) / (stomata_conductance_alpha * gross_photosynthesis_reference_mol)
         }
+    }
+    else
+    {
+        stomata_resistance <- 0.0
     }
     return (list('stomata_resistance' = stomata_resistance))
 }

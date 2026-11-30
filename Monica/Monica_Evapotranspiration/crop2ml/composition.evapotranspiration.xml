@@ -66,8 +66,6 @@
                        target="NetRadiation.max_air_temperature"/>
             <InputLink source="min_air_temperature"
                        target="NetRadiation.min_air_temperature"/>
-            <InputLink source="global_radiation"
-                       target="NetRadiation.global_radiation"/>
 
             <!-- into UseExtVaporPressure -->
             <InputLink source="use_external_vapor_pressure"
@@ -111,10 +109,10 @@
                        target="ReferenceEvapotranspiration.wind_speed"/>
             <InputLink source="wind_speed_height"
                        target="ReferenceEvapotranspiration.wind_speed_height"/>
-            <InputLink source="stomata_resistance"
-                       target="ReferenceEvapotranspiration.stomata_resistance"/>
-            <InputLink source="net_radiation"
-                       target="ReferenceEvapotranspiration.net_radiation"/>
+            <!-- <InputLink source="stomata_resistance"
+                       target="ReferenceEvapotranspiration.stomata_resistance"/> -->
+            <!-- <InputLink source="net_radiation"
+                       target="ReferenceEvapotranspiration.net_radiation"/> -->
 
             <!-- into PotentialEvapotranspiration -->
             <InputLink source="kc_factor"
@@ -189,6 +187,8 @@
                           target="UseExtET0.internal_et0"/>
 
             <!-- Radiation to NetRadiation -->
+            <InternalLink source="Radiation.actual_global_radiation"
+                          target="NetRadiation.actual_global_radiation"/>
             <InternalLink source="Radiation.extraterrestrial_radiation"
                           target="NetRadiation.extraterrestrial_radiation"/>
 
@@ -237,8 +237,8 @@
                         target="effective_daylength"/>
             <OutputLink source="Radiation.photoperiodic_daylength"
                         target="photoperiodic_daylength"/>
-            <OutputLink source="Radiation.sunshine_hours_global_radiation"
-                        target="sunshine_hours_global_radiation"/>
+            <OutputLink source="Radiation.actual_global_radiation"
+                        target="actual_global_radiation"/>
             <OutputLink source="Radiation.extraterrestrial_radiation"
                         target="extraterrestrial_radiation"/>
             <OutputLink source="Radiation.clear_day_radiation"

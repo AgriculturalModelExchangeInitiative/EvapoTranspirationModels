@@ -71,32 +71,32 @@ public class Radiation
     //                          ** description : declination
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
-    //                          ** max : 
-    //                          ** min : 0
-    //                          ** unit : 
+    //                          ** max : 23.45
+    //                          ** min : -23.45
+    //                          ** unit : degree
     //            * name: astronomic_daylength
     //                          ** description : astronomic_daylength
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
-    //                          ** max : 
+    //                          ** max : 24
     //                          ** min : 0
-    //                          ** unit : mm
+    //                          ** unit : h
     //            * name: effective_daylength
     //                          ** description : effective_daylength
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
-    //                          ** max : 
+    //                          ** max : 24
     //                          ** min : 0
-    //                          ** unit : mm
+    //                          ** unit : h
     //            * name: photoperiodic_daylength
     //                          ** description : photoperiodic_daylength
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
-    //                          ** max : 
+    //                          ** max : 24
     //                          ** min : 0
-    //                          ** unit : mm
-    //            * name: sunshine_hours_global_radiation
-    //                          ** description : global radiation calculated from sunshine hours
+    //                          ** unit : h
+    //            * name: actual_global_radiation
+    //                          ** description : global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
     //                          ** max : 
@@ -115,14 +115,14 @@ public class Radiation
     //                          ** datatype : DOUBLE
     //                          ** max : 
     //                          ** min : 0
-    //                          ** unit : MJ/m2
+    //                          ** unit : J/m2
     //            * name: overcast_day_radiation
     //                          ** description : overcast_day_radiation
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
     //                          ** max : 
     //                          ** min : 0
-    //                          ** unit : MJ/m2
+    //                          ** unit : J/m2
     //            * name: phot_act_radiation_mean
     //                          ** description : phot_act_radiation_mean
     //                          ** variablecategory : auxiliary
@@ -137,7 +137,7 @@ public class Radiation
         double astronomic_daylength;
         double effective_daylength;
         double photoperiodic_daylength;
-        double sunshine_hours_global_radiation;
+        double actual_global_radiation;
         double extraterrestrial_radiation;
         double clear_day_radiation;
         double overcast_day_radiation;
@@ -155,6 +155,10 @@ public class Radiation
         {
             clear_day_radiation = 0.5 * 1300.0 * phot_act_radiation_mean * Math.Exp(-0.14 / (phot_act_radiation_mean / (astronomic_daylength * 3600.0)));
         }
+        else
+        {
+            clear_day_radiation = 0.0;
+        }
         overcast_day_radiation = 0.2 * clear_day_radiation;
         double solar_constant;
         solar_constant = 0.082;
@@ -166,22 +170,23 @@ public class Radiation
         double sunset_solar_angle;
         sunset_solar_angle = Math.Acos(solar_angle);
         extraterrestrial_radiation = SC * (sunset_solar_angle * decl_sin + (decl_cos * Math.Sin(sunset_solar_angle)));
-        if (sunshine_hours > 0.0)
+        if (global_radiation > 0.0)
         {
-            if (global_radiation <= 0.0 && astronomic_daylength > 0.0)
-            {
-                sunshine_hours_global_radiation = extraterrestrial_radiation * (0.19 + (0.55 * sunshine_hours / astronomic_daylength));
-            }
-            else
-            {
-                sunshine_hours_global_radiation = 0.0;
-            }
+            actual_global_radiation = global_radiation;
+        }
+        else if ( astronomic_daylength > 0.0)
+        {
+            actual_global_radiation = extraterrestrial_radiation * (0.19 + (0.55 * sunshine_hours / astronomic_daylength));
+        }
+        else
+        {
+            actual_global_radiation = 0.0;
         }
         a.declination= declination;
         a.astronomic_daylength= astronomic_daylength;
         a.effective_daylength= effective_daylength;
         a.photoperiodic_daylength= photoperiodic_daylength;
-        a.sunshine_hours_global_radiation= sunshine_hours_global_radiation;
+        a.actual_global_radiation= actual_global_radiation;
         a.extraterrestrial_radiation= extraterrestrial_radiation;
         a.clear_day_radiation= clear_day_radiation;
         a.overcast_day_radiation= overcast_day_radiation;

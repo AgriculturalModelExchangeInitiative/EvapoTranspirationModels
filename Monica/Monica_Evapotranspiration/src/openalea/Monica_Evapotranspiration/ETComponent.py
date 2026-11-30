@@ -40,8 +40,6 @@ def model_et(latitude:float,
          mean_air_temperature:float,
          wind_speed:float,
          wind_speed_height:float,
-         stomata_resistance:float,
-         net_radiation:float,
          kc_factor:float,
          developmental_stage:int,
          crop_remaining_evapotranspiration:float,
@@ -273,24 +271,6 @@ def model_et(latitude:float,
                                ** min : 0.1
                                ** default : 2
                                ** unit : m
-                 * name: stomata_resistance
-                               ** description : stomata resistance (FAO default value is 100)
-                               ** inputtype : variable
-                               ** variablecategory : auxiliary
-                               ** datatype : DOUBLE
-                               ** max : 10000
-                               ** min : 0
-                               ** default : 100
-                               ** unit : s/m
-                 * name: net_radiation
-                               ** description : net radiation
-                               ** inputtype : variable
-                               ** variablecategory : auxiliary
-                               ** datatype : DOUBLE
-                               ** max : 
-                               ** min : 0
-                               ** default : 0
-                               ** unit : MJ/m2
                  * name: kc_factor
                                ** description : crop coefficient ETc/ET0
                                ** inputtype : variable
@@ -543,32 +523,32 @@ def model_et(latitude:float,
                                ** description : declination
                                ** variablecategory : auxiliary
                                ** datatype : DOUBLE
-                               ** max : 
-                               ** min : 0
-                               ** unit : 
+                               ** max : 23.45
+                               ** min : -23.45
+                               ** unit : degree
                  * name: astronomic_daylength
                                ** description : astronomic_daylength
                                ** variablecategory : auxiliary
                                ** datatype : DOUBLE
-                               ** max : 
+                               ** max : 24
                                ** min : 0
-                               ** unit : mm
+                               ** unit : h
                  * name: effective_daylength
                                ** description : effective_daylength
                                ** variablecategory : auxiliary
                                ** datatype : DOUBLE
-                               ** max : 
+                               ** max : 24
                                ** min : 0
-                               ** unit : mm
+                               ** unit : h
                  * name: photoperiodic_daylength
                                ** description : photoperiodic_daylength
                                ** variablecategory : auxiliary
                                ** datatype : DOUBLE
-                               ** max : 
+                               ** max : 24
                                ** min : 0
-                               ** unit : mm
-                 * name: sunshine_hours_global_radiation
-                               ** description : global radiation calculated from sunshine hours
+                               ** unit : h
+                 * name: actual_global_radiation
+                               ** description : global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation
                                ** variablecategory : auxiliary
                                ** datatype : DOUBLE
                                ** max : 
@@ -587,14 +567,14 @@ def model_et(latitude:float,
                                ** datatype : DOUBLE
                                ** max : 
                                ** min : 0
-                               ** unit : MJ/m2
+                               ** unit : J/m2
                  * name: overcast_day_radiation
                                ** description : overcast_day_radiation
                                ** variablecategory : auxiliary
                                ** datatype : DOUBLE
                                ** max : 
                                ** min : 0
-                               ** unit : MJ/m2
+                               ** unit : J/m2
                  * name: phot_act_radiation_mean
                                ** description : phot_act_radiation_mean
                                ** variablecategory : auxiliary
@@ -622,13 +602,15 @@ def model_et(latitude:float,
     astronomic_daylength:float
     effective_daylength:float
     photoperiodic_daylength:float
-    sunshine_hours_global_radiation:float
+    actual_global_radiation:float
     extraterrestrial_radiation:float
     clear_day_radiation:float
     overcast_day_radiation:float
     phot_act_radiation_mean:float
     vapor_pressure:float
+    net_radiation:float
     saturation_vapor_pressure_deficit:float
+    stomata_resistance:float
     calculated_stomata_resistance:float
     saturated_vapor_pressure:float
     reference_evapotranspiration:float
@@ -637,11 +619,11 @@ def model_et(latitude:float,
     internal_et0:float
     et0:float
     internal_vapor_pressure:float
-    (declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, sunshine_hours_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean) = model_radiation(latitude, global_radiation, julian_day, sunshine_hours)
+    (declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, actual_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean) = model_radiation(latitude, global_radiation, julian_day, sunshine_hours)
     (saturated_vapor_pressure, vapor_pressure) = model_saturatedvaporpressure(max_air_temperature, min_air_temperature, relative_humidity)
     internal_vapor_pressure = vapor_pressure
     vapor_pressure = model_useextvaporpressure(use_external_vapor_pressure, external_vapor_pressure, internal_vapor_pressure)
-    net_radiation = model_netradiation(height_nn, reference_albedo, global_radiation, max_air_temperature, min_air_temperature, extraterrestrial_radiation, vapor_pressure)
+    net_radiation = model_netradiation(height_nn, reference_albedo, actual_global_radiation, max_air_temperature, min_air_temperature, extraterrestrial_radiation, vapor_pressure)
     saturation_vapor_pressure_deficit = model_saturationvaporpressuredeficit(saturated_vapor_pressure, vapor_pressure)
     stomata_resistance = model_stomataresistance(saturation_beta, stomata_conductance_alpha, carboxylation_pathway, atmospheric_co2_concentration, saturation_vapor_pressure_deficit, gross_photosynthesis_reference_mol)
     calculated_stomata_resistance = stomata_resistance
@@ -652,7 +634,7 @@ def model_et(latitude:float,
     reference_evapotranspiration = et0
     potential_evapotranspiration = model_potentialevapotranspiration(potential_evapotranspiration_cap, kc_factor, developmental_stage, crop_remaining_evapotranspiration, reference_evapotranspiration)
     (evaporated_from_surface, actual_evapotranspiration, actual_evaporation, actual_transpiration, surface_water_storage, soil_moisture) = model_evapotranspiration(evaporation_zeta, maximum_evaporation_impact_depth, evaporation_reduction_method, xsa_critical_soil_moisture, no_of_soil_layers, no_of_soil_moisture_layers, layer_thickness, permanent_wilting_point, field_capacity, kc_factor, has_snow_cover, developmental_stage, crop_transpiration, crop_evaporated_from_intercepted, percentage_soil_coverage, potential_evapotranspiration, surface_water_storage, evaporated_from_surface, actual_evaporation, actual_transpiration, soil_moisture, evaporation, transpiration, evapotranspiration, actual_evapotranspiration)
-    return (declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, sunshine_hours_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean, reference_evapotranspiration, potential_evapotranspiration)
+    return (declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, actual_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean, reference_evapotranspiration, potential_evapotranspiration)
 #%%CyML Model End%%
 
 #%%CyML Init Begin%%

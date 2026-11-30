@@ -23,8 +23,6 @@ def simulation(datafile, vardata, params, init):
     t_mean_air_temperature = df[vardata.loc[vardata["Variables"]=="mean_air_temperature","Data columns"].iloc[0]].to_list()
     t_wind_speed = df[vardata.loc[vardata["Variables"]=="wind_speed","Data columns"].iloc[0]].to_list()
     t_wind_speed_height = df[vardata.loc[vardata["Variables"]=="wind_speed_height","Data columns"].iloc[0]].to_list()
-    t_stomata_resistance = df[vardata.loc[vardata["Variables"]=="stomata_resistance","Data columns"].iloc[0]].to_list()
-    t_net_radiation = df[vardata.loc[vardata["Variables"]=="net_radiation","Data columns"].iloc[0]].to_list()
     t_kc_factor = df[vardata.loc[vardata["Variables"]=="kc_factor","Data columns"].iloc[0]].to_list()
     t_developmental_stage = df[vardata.loc[vardata["Variables"]=="developmental_stage","Data columns"].iloc[0]].to_list()
     t_crop_remaining_evapotranspiration = df[vardata.loc[vardata["Variables"]=="crop_remaining_evapotranspiration","Data columns"].iloc[0]].to_list()
@@ -65,7 +63,7 @@ def simulation(datafile, vardata, params, init):
     #initialization
 
     #outputs
-    output_names = ["declination","astronomic_daylength","effective_daylength","photoperiodic_daylength","sunshine_hours_global_radiation","extraterrestrial_radiation","clear_day_radiation","overcast_day_radiation","phot_act_radiation_mean","reference_evapotranspiration","potential_evapotranspiration"]
+    output_names = ["declination","astronomic_daylength","effective_daylength","photoperiodic_daylength","actual_global_radiation","extraterrestrial_radiation","clear_day_radiation","overcast_day_radiation","phot_act_radiation_mean","reference_evapotranspiration","potential_evapotranspiration"]
 
     df_out = pd.DataFrame(columns = output_names)
     for i in range(0,len(df.index)-1):
@@ -84,8 +82,6 @@ def simulation(datafile, vardata, params, init):
         mean_air_temperature = t_mean_air_temperature[i]
         wind_speed = t_wind_speed[i]
         wind_speed_height = t_wind_speed_height[i]
-        stomata_resistance = t_stomata_resistance[i]
-        net_radiation = t_net_radiation[i]
         kc_factor = t_kc_factor[i]
         developmental_stage = t_developmental_stage[i]
         crop_remaining_evapotranspiration = t_crop_remaining_evapotranspiration[i]
@@ -104,9 +100,9 @@ def simulation(datafile, vardata, params, init):
         actual_evapotranspiration = t_actual_evapotranspiration[i]
         use_external_et0 = t_use_external_et0[i]
         external_et0 = t_external_et0[i]
-        declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,sunshine_hours_global_radiation,extraterrestrial_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean,reference_evapotranspiration,potential_evapotranspiration= ETComponent.model_et(latitude,global_radiation,julian_day,sunshine_hours,reference_albedo,height_nn,max_air_temperature,min_air_temperature,use_external_vapor_pressure,external_vapor_pressure,relative_humidity,calc_stomata_resistance,fixed_stomata_resistance,saturation_beta,stomata_conductance_alpha,carboxylation_pathway,gross_photosynthesis_reference_mol,atmospheric_co2_concentration,latent_heat_of_vaporization,mean_air_temperature,wind_speed,wind_speed_height,stomata_resistance,net_radiation,kc_factor,developmental_stage,crop_remaining_evapotranspiration,evaporation_zeta,maximum_evaporation_impact_depth,evaporation_reduction_method,xsa_critical_soil_moisture,no_of_soil_layers,no_of_soil_moisture_layers,layer_thickness,permanent_wilting_point,field_capacity,has_snow_cover,crop_transpiration,crop_evaporated_from_intercepted,percentage_soil_coverage,surface_water_storage,evaporated_from_surface,actual_evaporation,actual_transpiration,soil_moisture,evaporation,transpiration,evapotranspiration,actual_evapotranspiration,use_external_et0,external_et0)
+        declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,actual_global_radiation,extraterrestrial_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean,reference_evapotranspiration,potential_evapotranspiration= ETComponent.model_et(latitude,global_radiation,julian_day,sunshine_hours,reference_albedo,height_nn,max_air_temperature,min_air_temperature,use_external_vapor_pressure,external_vapor_pressure,relative_humidity,calc_stomata_resistance,fixed_stomata_resistance,saturation_beta,stomata_conductance_alpha,carboxylation_pathway,gross_photosynthesis_reference_mol,atmospheric_co2_concentration,latent_heat_of_vaporization,mean_air_temperature,wind_speed,wind_speed_height,kc_factor,developmental_stage,crop_remaining_evapotranspiration,evaporation_zeta,maximum_evaporation_impact_depth,evaporation_reduction_method,xsa_critical_soil_moisture,no_of_soil_layers,no_of_soil_moisture_layers,layer_thickness,permanent_wilting_point,field_capacity,has_snow_cover,crop_transpiration,crop_evaporated_from_intercepted,percentage_soil_coverage,surface_water_storage,evaporated_from_surface,actual_evaporation,actual_transpiration,soil_moisture,evaporation,transpiration,evapotranspiration,actual_evapotranspiration,use_external_et0,external_et0)
 
-        df_out.loc[i] = [declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,sunshine_hours_global_radiation,extraterrestrial_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean,reference_evapotranspiration,potential_evapotranspiration]
+        df_out.loc[i] = [declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,actual_global_radiation,extraterrestrial_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean,reference_evapotranspiration,potential_evapotranspiration]
     df_out.insert(0, 'date', pd.to_datetime(df.year*10000 + df.month*100 + df.day, format='%Y%m%d'), True)
     df_out.set_index("date", inplace=True)
     df_out.to_csv(out, sep=";")

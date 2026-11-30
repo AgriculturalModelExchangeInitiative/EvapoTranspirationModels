@@ -20,7 +20,7 @@ public:
         astronomic_daylength.init(this,"astronomic_daylength", events);
         effective_daylength.init(this,"effective_daylength", events);
         photoperiodic_daylength.init(this,"photoperiodic_daylength", events);
-        sunshine_hours_global_radiation.init(this,"sunshine_hours_global_radiation", events);
+        actual_global_radiation.init(this,"actual_global_radiation", events);
         extraterrestrial_radiation.init(this,"extraterrestrial_radiation", events);
         clear_day_radiation.init(this,"clear_day_radiation", events);
         overcast_day_radiation.init(this,"overcast_day_radiation", events);
@@ -53,6 +53,10 @@ public:
         {
             clear_day_radiation = 0.5 * 1300.0 * phot_act_radiation_mean() * std::exp(-0.14 / (phot_act_radiation_mean() / (astronomic_daylength() * 3600.0)));
         }
+        else
+        {
+            clear_day_radiation = 0.0;
+        }
         overcast_day_radiation = 0.2 * clear_day_radiation();
         double solar_constant;
         solar_constant = 0.082;
@@ -64,43 +68,44 @@ public:
         double sunset_solar_angle;
         sunset_solar_angle = std::acos(solar_angle);
         extraterrestrial_radiation = SC * (sunset_solar_angle * decl_sin + (decl_cos * std::sin(sunset_solar_angle)));
-        if (sunshine_hours() > 0.0)
+        if (global_radiation() > 0.0)
         {
-            if (global_radiation() <= 0.0 && astronomic_daylength() > 0.0)
-            {
-                sunshine_hours_global_radiation = extraterrestrial_radiation() * (0.19 + (0.55 * sunshine_hours() / astronomic_daylength()));
-            }
-            else
-            {
-                sunshine_hours_global_radiation = 0.0;
-            }
+            actual_global_radiation = global_radiation();
+        }
+        else if ( astronomic_daylength() > 0.0)
+        {
+            actual_global_radiation = extraterrestrial_radiation() * (0.19 + (0.55 * sunshine_hours() / astronomic_daylength()));
+        }
+        else
+        {
+            actual_global_radiation = 0.0;
         }
     }
 private:
     //Variables d'etat
     /**
-    * @brief declination ()
+    * @brief declination (degree)
     */
     Var declination;/**
-    * @brief astronomic_daylength (mm)
+    * @brief astronomic_daylength (h)
     */
     Var astronomic_daylength;/**
-    * @brief effective_daylength (mm)
+    * @brief effective_daylength (h)
     */
     Var effective_daylength;/**
-    * @brief photoperiodic_daylength (mm)
+    * @brief photoperiodic_daylength (h)
     */
     Var photoperiodic_daylength;/**
-    * @brief global radiation calculated from sunshine hours (MJ/m2)
+    * @brief global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation (MJ/m2)
     */
-    Var sunshine_hours_global_radiation;/**
+    Var actual_global_radiation;/**
     * @brief extraterrestrial_radiation (MJ/m2)
     */
     Var extraterrestrial_radiation;/**
-    * @brief clear_day_radiation (MJ/m2)
+    * @brief clear_day_radiation (J/m2)
     */
     Var clear_day_radiation;/**
-    * @brief overcast_day_radiation (MJ/m2)
+    * @brief overcast_day_radiation (J/m2)
     */
     Var overcast_day_radiation;/**
     * @brief phot_act_radiation_mean (J/m2)

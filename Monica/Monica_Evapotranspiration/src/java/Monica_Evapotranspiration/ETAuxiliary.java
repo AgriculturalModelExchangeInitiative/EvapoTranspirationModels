@@ -9,15 +9,13 @@ public class ETAuxiliary
     private Boolean calc_stomata_resistance;
     private double fixed_stomata_resistance;
     private double gross_photosynthesis_reference_mol;
-    private double stomata_resistance;
-    private double net_radiation;
     private Boolean use_external_et0;
     private double external_et0;
     private double declination;
     private double astronomic_daylength;
     private double effective_daylength;
     private double photoperiodic_daylength;
-    private double sunshine_hours_global_radiation;
+    private double actual_global_radiation;
     private double extraterrestrial_radiation;
     private double clear_day_radiation;
     private double overcast_day_radiation;
@@ -29,7 +27,9 @@ public class ETAuxiliary
     private double internal_et0;
     private double saturated_vapor_pressure;
     private double saturation_vapor_pressure_deficit;
+    private double stomata_resistance;
     private double calculated_stomata_resistance;
+    private double net_radiation;
     private double et0;
     
     public ETAuxiliary() { }
@@ -43,15 +43,13 @@ public class ETAuxiliary
             this.calc_stomata_resistance = toCopy.getcalc_stomata_resistance();
             this.fixed_stomata_resistance = toCopy.getfixed_stomata_resistance();
             this.gross_photosynthesis_reference_mol = toCopy.getgross_photosynthesis_reference_mol();
-            this.stomata_resistance = toCopy.getstomata_resistance();
-            this.net_radiation = toCopy.getnet_radiation();
             this.use_external_et0 = toCopy.getuse_external_et0();
             this.external_et0 = toCopy.getexternal_et0();
             this.declination = toCopy.getdeclination();
             this.astronomic_daylength = toCopy.getastronomic_daylength();
             this.effective_daylength = toCopy.geteffective_daylength();
             this.photoperiodic_daylength = toCopy.getphotoperiodic_daylength();
-            this.sunshine_hours_global_radiation = toCopy.getsunshine_hours_global_radiation();
+            this.actual_global_radiation = toCopy.getactual_global_radiation();
             this.extraterrestrial_radiation = toCopy.getextraterrestrial_radiation();
             this.clear_day_radiation = toCopy.getclear_day_radiation();
             this.overcast_day_radiation = toCopy.getovercast_day_radiation();
@@ -62,6 +60,7 @@ public class ETAuxiliary
             this.internal_vapor_pressure = toCopy.getinternal_vapor_pressure();
             this.reference_evapotranspiration = toCopy.getreference_evapotranspiration();
             this.internal_et0 = toCopy.getinternal_et0();
+            this.actual_global_radiation = toCopy.getactual_global_radiation();
             this.extraterrestrial_radiation = toCopy.getextraterrestrial_radiation();
             this.saturated_vapor_pressure = toCopy.getsaturated_vapor_pressure();
             this.saturation_vapor_pressure_deficit = toCopy.getsaturation_vapor_pressure_deficit();
@@ -102,18 +101,6 @@ public class ETAuxiliary
     public void setgross_photosynthesis_reference_mol(double _gross_photosynthesis_reference_mol)
     { this.gross_photosynthesis_reference_mol= _gross_photosynthesis_reference_mol; } 
     
-    public double getstomata_resistance()
-    { return stomata_resistance; }
-
-    public void setstomata_resistance(double _stomata_resistance)
-    { this.stomata_resistance= _stomata_resistance; } 
-    
-    public double getnet_radiation()
-    { return net_radiation; }
-
-    public void setnet_radiation(double _net_radiation)
-    { this.net_radiation= _net_radiation; } 
-    
     public Boolean getuse_external_et0()
     { return use_external_et0; }
 
@@ -150,11 +137,11 @@ public class ETAuxiliary
     public void setphotoperiodic_daylength(double _photoperiodic_daylength)
     { this.photoperiodic_daylength= _photoperiodic_daylength; } 
     
-    public double getsunshine_hours_global_radiation()
-    { return sunshine_hours_global_radiation; }
+    public double getactual_global_radiation()
+    { return actual_global_radiation; }
 
-    public void setsunshine_hours_global_radiation(double _sunshine_hours_global_radiation)
-    { this.sunshine_hours_global_radiation= _sunshine_hours_global_radiation; } 
+    public void setactual_global_radiation(double _actual_global_radiation)
+    { this.actual_global_radiation= _actual_global_radiation; } 
     
     public double getextraterrestrial_radiation()
     { return extraterrestrial_radiation; }
@@ -222,11 +209,23 @@ public class ETAuxiliary
     public void setsaturation_vapor_pressure_deficit(double _saturation_vapor_pressure_deficit)
     { this.saturation_vapor_pressure_deficit= _saturation_vapor_pressure_deficit; } 
     
+    public double getstomata_resistance()
+    { return stomata_resistance; }
+
+    public void setstomata_resistance(double _stomata_resistance)
+    { this.stomata_resistance= _stomata_resistance; } 
+    
     public double getcalculated_stomata_resistance()
     { return calculated_stomata_resistance; }
 
     public void setcalculated_stomata_resistance(double _calculated_stomata_resistance)
     { this.calculated_stomata_resistance= _calculated_stomata_resistance; } 
+    
+    public double getnet_radiation()
+    { return net_radiation; }
+
+    public void setnet_radiation(double _net_radiation)
+    { this.net_radiation= _net_radiation; } 
     
     public double getet0()
     { return et0; }

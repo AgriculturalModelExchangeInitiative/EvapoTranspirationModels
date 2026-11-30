@@ -85,9 +85,9 @@ namespace ET.Strategies
             _outputs0_0.Add(pd7);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd8 = new PropertyDescription();
             pd8.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd8.PropertyName = "sunshine_hours_global_radiation";
-            pd8.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation).ValueType.TypeForCurrentValue;
-            pd8.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation);
+            pd8.PropertyName = "actual_global_radiation";
+            pd8.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
+            pd8.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation);
             _outputs0_0.Add(pd8);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd9 = new PropertyDescription();
             pd9.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
@@ -230,7 +230,7 @@ namespace ET.Strategies
                 ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength.CurrentValue=a.astronomic_daylength;
                 ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength.CurrentValue=a.effective_daylength;
                 ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength.CurrentValue=a.photoperiodic_daylength;
-                ET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation.CurrentValue=a.sunshine_hours_global_radiation;
+                ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
                 ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
                 ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation.CurrentValue=a.clear_day_radiation;
                 ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation.CurrentValue=a.overcast_day_radiation;
@@ -245,8 +245,8 @@ namespace ET.Strategies
                 if(r7.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength.ValueType)){prc.AddCondition(r7);}
                 RangeBasedCondition r8 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength);
                 if(r8.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength.ValueType)){prc.AddCondition(r8);}
-                RangeBasedCondition r9 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation);
-                if(r9.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation.ValueType)){prc.AddCondition(r9);}
+                RangeBasedCondition r9 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation);
+                if(r9.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r9);}
                 RangeBasedCondition r10 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation);
                 if(r10.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r10);}
                 RangeBasedCondition r11 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation);
@@ -312,7 +312,7 @@ namespace ET.Strategies
             double astronomic_daylength;
             double effective_daylength;
             double photoperiodic_daylength;
-            double sunshine_hours_global_radiation;
+            double actual_global_radiation;
             double extraterrestrial_radiation;
             double clear_day_radiation;
             double overcast_day_radiation;
@@ -330,6 +330,10 @@ namespace ET.Strategies
             {
                 clear_day_radiation = 0.5 * 1300.0 * phot_act_radiation_mean * Math.Exp(-0.14 / (phot_act_radiation_mean / (astronomic_daylength * 3600.0)));
             }
+            else
+            {
+                clear_day_radiation = 0.0;
+            }
             overcast_day_radiation = 0.2 * clear_day_radiation;
             double solar_constant;
             solar_constant = 0.082;
@@ -341,22 +345,23 @@ namespace ET.Strategies
             double sunset_solar_angle;
             sunset_solar_angle = Math.Acos(solar_angle);
             extraterrestrial_radiation = SC * (sunset_solar_angle * decl_sin + (decl_cos * Math.Sin(sunset_solar_angle)));
-            if (sunshine_hours > 0.0)
+            if (global_radiation > 0.0)
             {
-                if (global_radiation <= 0.0 && astronomic_daylength > 0.0)
-                {
-                    sunshine_hours_global_radiation = extraterrestrial_radiation * (0.19 + (0.55 * sunshine_hours / astronomic_daylength));
-                }
-                else
-                {
-                    sunshine_hours_global_radiation = 0.0;
-                }
+                actual_global_radiation = global_radiation;
+            }
+            else if ( astronomic_daylength > 0.0)
+            {
+                actual_global_radiation = extraterrestrial_radiation * (0.19 + (0.55 * sunshine_hours / astronomic_daylength));
+            }
+            else
+            {
+                actual_global_radiation = 0.0;
             }
             a.declination= declination;
             a.astronomic_daylength= astronomic_daylength;
             a.effective_daylength= effective_daylength;
             a.photoperiodic_daylength= photoperiodic_daylength;
-            a.sunshine_hours_global_radiation= sunshine_hours_global_radiation;
+            a.actual_global_radiation= actual_global_radiation;
             a.extraterrestrial_radiation= extraterrestrial_radiation;
             a.clear_day_radiation= clear_day_radiation;
             a.overcast_day_radiation= overcast_day_radiation;

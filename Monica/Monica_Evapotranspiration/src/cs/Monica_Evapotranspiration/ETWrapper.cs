@@ -45,7 +45,7 @@ class ETWrapper
      
     public double photoperiodic_daylength{ get { return a.photoperiodic_daylength;}} 
      
-    public double sunshine_hours_global_radiation{ get { return a.sunshine_hours_global_radiation;}} 
+    public double actual_global_radiation{ get { return a.actual_global_radiation;}} 
      
     public double extraterrestrial_radiation{ get { return a.extraterrestrial_radiation;}} 
      

@@ -332,6 +332,10 @@ namespace ET.Strategies
                     stomata_resistance = atmospheric_co2_concentration * (1.0 + (saturation_vapor_pressure_deficit / saturation_beta)) / (stomata_conductance_alpha * gross_photosynthesis_reference_mol);
                 }
             }
+            else
+            {
+                stomata_resistance = 0.0;
+            }
             a.stomata_resistance= stomata_resistance;
         }
     }

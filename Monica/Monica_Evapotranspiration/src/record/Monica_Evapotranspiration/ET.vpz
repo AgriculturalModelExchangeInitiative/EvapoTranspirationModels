@@ -19,8 +19,6 @@
                 <port name="mean_air_temperature"/>
                 <port name="wind_speed"/>
                 <port name="wind_speed_height"/>
-                <port name="stomata_resistance"/>
-                <port name="net_radiation"/>
                 <port name="kc_factor"/>
                 <port name="developmental_stage"/>
                 <port name="crop_remaining_evapotranspiration"/>
@@ -44,7 +42,7 @@
                 <port name="astronomic_daylength"/>
                 <port name="effective_daylength"/>
                 <port name="photoperiodic_daylength"/>
-                <port name="sunshine_hours_global_radiation"/>
+                <port name="actual_global_radiation"/>
                 <port name="extraterrestrial_radiation"/>
                 <port name="clear_day_radiation"/>
                 <port name="overcast_day_radiation"/>
@@ -62,14 +60,14 @@
                         <port name="astronomic_daylength"/>
                         <port name="effective_daylength"/>
                         <port name="photoperiodic_daylength"/>
-                        <port name="sunshine_hours_global_radiation"/>
+                        <port name="actual_global_radiation"/>
                         <port name="extraterrestrial_radiation"/>
                         <port name="clear_day_radiation"/>
                         <port name="overcast_day_radiation"/>
                         <port name="phot_act_radiation_mean"/></out></model>
                 <model width=" " height=" " x=" " y=" " dynamics="Net_radiation" name="NetRadiation" type="atomic">
                     <in>
-                        <port name="global_radiation"/>
+                        <port name="actual_global_radiation"/>
                         <port name="max_air_temperature"/>
                         <port name="minair_temperature"/>
                         <port name="extraterrestrial_radiation"/>
@@ -178,9 +176,6 @@
                     <origin model="ET" port="minair_temperature"/>
                     <destination model="NetRadiation" port="minair_temperature"/></connection>
                 <connection type="input">
-                    <origin model="ET" port="global_radiation"/>
-                    <destination model="NetRadiation" port="global_radiation"/></connection>
-                <connection type="input">
                     <origin model="ET" port="use_external_vapor_pressure"/>
                     <destination model="UseExtVaporPressure" port="use_external_vapor_pressure"/></connection>
                 <connection type="input">
@@ -216,12 +211,6 @@
                 <connection type="input">
                     <origin model="ET" port="wind_speed_height"/>
                     <destination model="ReferenceEvapotranspiration" port="wind_speed_height"/></connection>
-                <connection type="input">
-                    <origin model="ET" port="stomata_resistance"/>
-                    <destination model="ReferenceEvapotranspiration" port="stomata_resistance"/></connection>
-                <connection type="input">
-                    <origin model="ET" port="net_radiation"/>
-                    <destination model="ReferenceEvapotranspiration" port="net_radiation"/></connection>
                 <connection type="input">
                     <origin model="ET" port="kc_factor"/>
                     <destination model="PotentialEvapotranspiration" port="kc_factor"/></connection>
@@ -288,6 +277,9 @@
                 <connection type="internal">
                     <origin model="ET" port="ReferenceEvapotranspiration.reference_evapotranspiration"/>
                     <destination model="UseExtET0" port="internal_et0"/></connection>
+                <connection type="internal">
+                    <origin model="ET" port="Radiation.actual_global_radiation"/>
+                    <destination model="NetRadiation" port="actual_global_radiation"/></connection>
                 <connection type="internal">
                     <origin model="ET" port="Radiation.extraterrestrial_radiation"/>
                     <destination model="NetRadiation" port="extraterrestrial_radiation"/></connection>

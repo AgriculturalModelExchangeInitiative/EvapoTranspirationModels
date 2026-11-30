@@ -25,8 +25,8 @@
                datatype="DOUBLE" max="1" min="0" default="0" unit="dimensionless"/>
 
         <!-- exogenous -->
-        <Input name="global_radiation" description="global radiation"
-               inputtype="variable" variablecategory="exogenous"
+        <Input name="actual_global_radiation" description="global radiation (measured or estimated from sunshine hours, see Radiation)"
+               inputtype="variable" variablecategory="auxiliary"
                datatype="DOUBLE" max="50" min="0" default="0" unit="MJ/m2"/>
         <Input name="max_air_temperature" description="daily maximum air temperature"
                inputtype="variable" variablecategory="exogenous"

@@ -51,10 +51,10 @@ public class NetRadiation
     //                          ** min : 0
     //                          ** default : 0
     //                          ** unit : dimensionless
-    //            * name: global_radiation
-    //                          ** description : global radiation
+    //            * name: actual_global_radiation
+    //                          ** description : global radiation (measured or estimated from sunshine hours, see Radiation)
     //                          ** inputtype : variable
-    //                          ** variablecategory : exogenous
+    //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
     //                          ** max : 50
     //                          ** min : 0
@@ -104,7 +104,7 @@ public class NetRadiation
     //                          ** max : 
     //                          ** min : 0
     //                          ** unit : MJ/m2
-        double global_radiation = ex.getglobal_radiation();
+        double actual_global_radiation = a.getactual_global_radiation();
         double max_air_temperature = ex.getmax_air_temperature();
         double min_air_temperature = ex.getmin_air_temperature();
         double extraterrestrial_radiation = a.getextraterrestrial_radiation();
@@ -113,10 +113,10 @@ public class NetRadiation
         double clear_sky_solar_radiation;
         clear_sky_solar_radiation = (0.75d + (0.00002d * height_nn)) * extraterrestrial_radiation;
         double relative_shortwave_radiation;
-        relative_shortwave_radiation = clear_sky_solar_radiation > 0.0d ? Math.min(global_radiation / clear_sky_solar_radiation, 1.0d) : 1.0d;
+        relative_shortwave_radiation = clear_sky_solar_radiation > 0.0d ? Math.min(actual_global_radiation / clear_sky_solar_radiation, 1.0d) : 1.0d;
         double bolzmann_constant = 0.0000000049;
         double shortwave_radiation;
-        shortwave_radiation = (1.0d - reference_albedo) * global_radiation;
+        shortwave_radiation = (1.0d - reference_albedo) * actual_global_radiation;
         double longwave_radiation;
         longwave_radiation = bolzmann_constant * ((Math.pow(min_air_temperature + 273.16d, 4.0d) + Math.pow(max_air_temperature + 273.16d, 4.0d)) / 2.0d) * (1.35d * relative_shortwave_radiation - 0.35d) * (0.34d - (0.14d * Math.sqrt(vapor_pressure)));
         net_radiation = shortwave_radiation - longwave_radiation;

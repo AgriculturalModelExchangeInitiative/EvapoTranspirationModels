@@ -14,15 +14,13 @@ namespace ET.DomainClass
                         private bool _calc_stomata_resistance;
                         private double _fixed_stomata_resistance;
                         private double _gross_photosynthesis_reference_mol;
-                        private double _stomata_resistance;
-                        private double _net_radiation;
                         private bool _use_external_et0;
                         private double _external_et0;
                         private double _declination;
                         private double _astronomic_daylength;
                         private double _effective_daylength;
                         private double _photoperiodic_daylength;
-                        private double _sunshine_hours_global_radiation;
+                        private double _actual_global_radiation;
                         private double _extraterrestrial_radiation;
                         private double _clear_day_radiation;
                         private double _overcast_day_radiation;
@@ -34,7 +32,9 @@ namespace ET.DomainClass
                         private double _internal_et0;
                         private double _saturated_vapor_pressure;
                         private double _saturation_vapor_pressure_deficit;
+                        private double _stomata_resistance;
                         private double _calculated_stomata_resistance;
+                        private double _net_radiation;
                         private double _et0;
                         private ParametersIO _parametersIO;
 
@@ -52,15 +52,13 @@ namespace ET.DomainClass
                                         calc_stomata_resistance = toCopy.calc_stomata_resistance;
                                         fixed_stomata_resistance = toCopy.fixed_stomata_resistance;
                                         gross_photosynthesis_reference_mol = toCopy.gross_photosynthesis_reference_mol;
-                                        stomata_resistance = toCopy.stomata_resistance;
-                                        net_radiation = toCopy.net_radiation;
                                         use_external_et0 = toCopy.use_external_et0;
                                         external_et0 = toCopy.external_et0;
                                         declination = toCopy.declination;
                                         astronomic_daylength = toCopy.astronomic_daylength;
                                         effective_daylength = toCopy.effective_daylength;
                                         photoperiodic_daylength = toCopy.photoperiodic_daylength;
-                                        sunshine_hours_global_radiation = toCopy.sunshine_hours_global_radiation;
+                                        actual_global_radiation = toCopy.actual_global_radiation;
                                         extraterrestrial_radiation = toCopy.extraterrestrial_radiation;
                                         clear_day_radiation = toCopy.clear_day_radiation;
                                         overcast_day_radiation = toCopy.overcast_day_radiation;
@@ -72,7 +70,9 @@ namespace ET.DomainClass
                                         internal_et0 = toCopy.internal_et0;
                                         saturated_vapor_pressure = toCopy.saturated_vapor_pressure;
                                         saturation_vapor_pressure_deficit = toCopy.saturation_vapor_pressure_deficit;
+                                        stomata_resistance = toCopy.stomata_resistance;
                                         calculated_stomata_resistance = toCopy.calculated_stomata_resistance;
+                                        net_radiation = toCopy.net_radiation;
                                         et0 = toCopy.et0;
                                     }
                                 }
@@ -101,16 +101,6 @@ namespace ET.DomainClass
     {
         get { return this._gross_photosynthesis_reference_mol; }
         set { this._gross_photosynthesis_reference_mol= value; } 
-    }
-                                public double stomata_resistance
-    {
-        get { return this._stomata_resistance; }
-        set { this._stomata_resistance= value; } 
-    }
-                                public double net_radiation
-    {
-        get { return this._net_radiation; }
-        set { this._net_radiation= value; } 
     }
                                 public bool use_external_et0
     {
@@ -142,10 +132,10 @@ namespace ET.DomainClass
         get { return this._photoperiodic_daylength; }
         set { this._photoperiodic_daylength= value; } 
     }
-                                public double sunshine_hours_global_radiation
+                                public double actual_global_radiation
     {
-        get { return this._sunshine_hours_global_radiation; }
-        set { this._sunshine_hours_global_radiation= value; } 
+        get { return this._actual_global_radiation; }
+        set { this._actual_global_radiation= value; } 
     }
                                 public double extraterrestrial_radiation
     {
@@ -202,10 +192,20 @@ namespace ET.DomainClass
         get { return this._saturation_vapor_pressure_deficit; }
         set { this._saturation_vapor_pressure_deficit= value; } 
     }
+                                public double stomata_resistance
+    {
+        get { return this._stomata_resistance; }
+        set { this._stomata_resistance= value; } 
+    }
                                 public double calculated_stomata_resistance
     {
         get { return this._calculated_stomata_resistance; }
         set { this._calculated_stomata_resistance= value; } 
+    }
+                                public double net_radiation
+    {
+        get { return this._net_radiation; }
+        set { this._net_radiation= value; } 
     }
                                 public double et0
     {
@@ -235,15 +235,13 @@ namespace ET.DomainClass
                                      _calc_stomata_resistance = default(bool);
                                      _fixed_stomata_resistance = default(double);
                                      _gross_photosynthesis_reference_mol = default(double);
-                                     _stomata_resistance = default(double);
-                                     _net_radiation = default(double);
                                      _use_external_et0 = default(bool);
                                      _external_et0 = default(double);
                                      _declination = default(double);
                                      _astronomic_daylength = default(double);
                                      _effective_daylength = default(double);
                                      _photoperiodic_daylength = default(double);
-                                     _sunshine_hours_global_radiation = default(double);
+                                     _actual_global_radiation = default(double);
                                      _extraterrestrial_radiation = default(double);
                                      _clear_day_radiation = default(double);
                                      _overcast_day_radiation = default(double);
@@ -255,7 +253,9 @@ namespace ET.DomainClass
                                      _internal_et0 = default(double);
                                      _saturated_vapor_pressure = default(double);
                                      _saturation_vapor_pressure_deficit = default(double);
+                                     _stomata_resistance = default(double);
                                      _calculated_stomata_resistance = default(double);
+                                     _net_radiation = default(double);
                                      _et0 = default(double);
                                     return true;
                                 }

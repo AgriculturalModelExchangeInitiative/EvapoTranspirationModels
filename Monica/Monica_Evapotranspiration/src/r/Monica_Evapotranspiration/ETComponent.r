@@ -25,8 +25,6 @@ library(gsubfn)
 #' @param mean_air_temperature (°C) daily average air temperature exogenous (0, -100-100) 
 #' @param wind_speed (m/s) wind speed measured at wind speed height exogenous (0, 0-9999) 
 #' @param wind_speed_height (m) height at which the wind speed has been measured exogenous (2, 0.1-9999) 
-#' @param stomata_resistance (s/m) stomata resistance (FAO default value is 100) auxiliary (100, 0-10000) 
-#' @param net_radiation (MJ/m2) net radiation auxiliary (0, 0-) 
 #' @param kc_factor (dimensionless) crop coefficient ETc/ET0 exogenous (0.75, 0-) 
 #' @param developmental_stage (dimensionless) MONICA crop developmental stage exogenous (0, 0-6) 
 #' @param crop_remaining_evapotranspiration (mm) crop remaining evapotranspiration exogenous (, -) 
@@ -57,14 +55,14 @@ library(gsubfn)
 #'
 #' @return
 #' \describe{
-#'   \item{declination ()}{declination auxiliary (0-)} 
-#'   \item{astronomic_daylength (mm)}{astronomic_daylength auxiliary (0-)} 
-#'   \item{effective_daylength (mm)}{effective_daylength auxiliary (0-)} 
-#'   \item{photoperiodic_daylength (mm)}{photoperiodic_daylength auxiliary (0-)} 
-#'   \item{sunshine_hours_global_radiation (MJ/m2)}{global radiation calculated from sunshine hours auxiliary (0-)} 
+#'   \item{declination (degree)}{declination auxiliary (-23.45-)} 
+#'   \item{astronomic_daylength (h)}{astronomic_daylength auxiliary (0-)} 
+#'   \item{effective_daylength (h)}{effective_daylength auxiliary (0-)} 
+#'   \item{photoperiodic_daylength (h)}{photoperiodic_daylength auxiliary (0-)} 
+#'   \item{actual_global_radiation (MJ/m2)}{global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation auxiliary (0-)} 
 #'   \item{extraterrestrial_radiation (MJ/m2)}{extraterrestrial_radiation auxiliary (0-)} 
-#'   \item{clear_day_radiation (MJ/m2)}{clear_day_radiation auxiliary (0-)} 
-#'   \item{overcast_day_radiation (MJ/m2)}{overcast_day_radiation auxiliary (0-)} 
+#'   \item{clear_day_radiation (J/m2)}{clear_day_radiation auxiliary (0-)} 
+#'   \item{overcast_day_radiation (J/m2)}{overcast_day_radiation auxiliary (0-)} 
 #'   \item{phot_act_radiation_mean (J/m2)}{phot_act_radiation_mean auxiliary (0-)} 
 #'   \item{reference_evapotranspiration (mm)}{reference evapotranspiration (ET0) auxiliary (0-)} 
 #'   \item{potential_evapotranspiration (mm)}{the potential evapotranspiration auxiliary (0-)} 
@@ -92,8 +90,6 @@ model_et <- function (latitude,
          mean_air_temperature,
          wind_speed,
          wind_speed_height,
-         stomata_resistance,
-         net_radiation,
          kc_factor,
          developmental_stage,
          crop_remaining_evapotranspiration,
@@ -125,13 +121,15 @@ model_et <- function (latitude,
     astronomic_daylength <- 0.0
     effective_daylength <- 0.0
     photoperiodic_daylength <- 0.0
-    sunshine_hours_global_radiation <- 0.0
+    actual_global_radiation <- 0.0
     extraterrestrial_radiation <- 0.0
     clear_day_radiation <- 0.0
     overcast_day_radiation <- 0.0
     phot_act_radiation_mean <- 0.0
     vapor_pressure <- 0.0
+    net_radiation <- 0.0
     saturation_vapor_pressure_deficit <- 0.0
+    stomata_resistance <- 0.0
     calculated_stomata_resistance <- 0.0
     saturated_vapor_pressure <- 0.0
     reference_evapotranspiration <- 0.0
@@ -145,7 +143,7 @@ model_et <- function (latitude,
     astronomic_daylength <- result[[2]]
     effective_daylength <- result[[3]]
     photoperiodic_daylength <- result[[4]]
-    sunshine_hours_global_radiation <- result[[5]]
+    actual_global_radiation <- result[[5]]
     extraterrestrial_radiation <- result[[6]]
     clear_day_radiation <- result[[7]]
     overcast_day_radiation <- result[[8]]
@@ -155,7 +153,7 @@ model_et <- function (latitude,
     vapor_pressure <- result[[2]]
     internal_vapor_pressure <- vapor_pressure
     vapor_pressure <- model_useextvaporpressure(use_external_vapor_pressure, external_vapor_pressure, internal_vapor_pressure)
-    net_radiation <- model_netradiation(height_nn, reference_albedo, global_radiation, max_air_temperature, min_air_temperature, extraterrestrial_radiation, vapor_pressure)
+    net_radiation <- model_netradiation(height_nn, reference_albedo, actual_global_radiation, max_air_temperature, min_air_temperature, extraterrestrial_radiation, vapor_pressure)
     saturation_vapor_pressure_deficit <- model_saturationvaporpressuredeficit(saturated_vapor_pressure, vapor_pressure)
     stomata_resistance <- model_stomataresistance(saturation_beta, stomata_conductance_alpha, carboxylation_pathway, atmospheric_co2_concentration, saturation_vapor_pressure_deficit, gross_photosynthesis_reference_mol)
     calculated_stomata_resistance <- stomata_resistance
@@ -172,7 +170,7 @@ model_et <- function (latitude,
     actual_transpiration <- result[[4]]
     surface_water_storage <- result[[5]]
     soil_moisture <- result[[6]]
-    return (list ("declination" = declination,"astronomic_daylength" = astronomic_daylength,"effective_daylength" = effective_daylength,"photoperiodic_daylength" = photoperiodic_daylength,"sunshine_hours_global_radiation" = sunshine_hours_global_radiation,"extraterrestrial_radiation" = extraterrestrial_radiation,"clear_day_radiation" = clear_day_radiation,"overcast_day_radiation" = overcast_day_radiation,"phot_act_radiation_mean" = phot_act_radiation_mean,"reference_evapotranspiration" = reference_evapotranspiration,"potential_evapotranspiration" = potential_evapotranspiration))
+    return (list ("declination" = declination,"astronomic_daylength" = astronomic_daylength,"effective_daylength" = effective_daylength,"photoperiodic_daylength" = photoperiodic_daylength,"actual_global_radiation" = actual_global_radiation,"extraterrestrial_radiation" = extraterrestrial_radiation,"clear_day_radiation" = clear_day_radiation,"overcast_day_radiation" = overcast_day_radiation,"phot_act_radiation_mean" = phot_act_radiation_mean,"reference_evapotranspiration" = reference_evapotranspiration,"potential_evapotranspiration" = potential_evapotranspiration))
 }
 
 #' Initialization of the MONICA evapotranspiration model

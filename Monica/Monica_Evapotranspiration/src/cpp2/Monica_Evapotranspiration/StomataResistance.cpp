@@ -86,10 +86,10 @@ void StomataResistance::Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAu
     //                          ** unit : [mol m-2 s-1] or [cm3 cm-2 s-1]
     //- outputs:
     //            * name: stomata_resistance
-    //                          ** description : stomata resistance (FAO default value is 100)
+    //                          ** description : stomata resistance (FAO default value is 100, 0 if there is no crop)
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
-    //                          ** max : 10000
+    //                          ** max : 1000000
     //                          ** min : 0
     //                          ** unit : s/m
     if (carboxylation_pathway > 0) {
@@ -102,5 +102,8 @@ void StomataResistance::Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAu
         else {
             a.stomata_resistance = ex.atmospheric_co2_concentration * (1.0 + (a.saturation_vapor_pressure_deficit / saturation_beta)) / (stomata_conductance_alpha * a.gross_photosynthesis_reference_mol);
         }
+    }
+    else {
+        a.stomata_resistance = 0.0;
     }
 }

@@ -85,9 +85,9 @@ namespace SiriusQualityET.Strategies
             _outputs0_0.Add(pd7);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd8 = new PropertyDescription();
             pd8.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
-            pd8.PropertyName = "sunshine_hours_global_radiation";
-            pd8.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation).ValueType.TypeForCurrentValue;
-            pd8.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation);
+            pd8.PropertyName = "actual_global_radiation";
+            pd8.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
+            pd8.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation);
             _outputs0_0.Add(pd8);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd9 = new PropertyDescription();
             pd9.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
@@ -230,7 +230,7 @@ namespace SiriusQualityET.Strategies
                 SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength.CurrentValue=a.astronomic_daylength;
                 SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.effective_daylength.CurrentValue=a.effective_daylength;
                 SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength.CurrentValue=a.photoperiodic_daylength;
-                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation.CurrentValue=a.sunshine_hours_global_radiation;
+                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
                 SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
                 SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation.CurrentValue=a.clear_day_radiation;
                 SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation.CurrentValue=a.overcast_day_radiation;
@@ -245,8 +245,8 @@ namespace SiriusQualityET.Strategies
                 if(r7.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.effective_daylength.ValueType)){prc.AddCondition(r7);}
                 RangeBasedCondition r8 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength);
                 if(r8.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength.ValueType)){prc.AddCondition(r8);}
-                RangeBasedCondition r9 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation);
-                if(r9.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation.ValueType)){prc.AddCondition(r9);}
+                RangeBasedCondition r9 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation);
+                if(r9.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r9);}
                 RangeBasedCondition r10 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation);
                 if(r10.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r10);}
                 RangeBasedCondition r11 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation);
@@ -371,32 +371,32 @@ namespace SiriusQualityET.Strategies
     //                          ** description : declination
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
-    //                          ** max : 
-    //                          ** min : 0
-    //                          ** unit : 
+    //                          ** max : 23.45
+    //                          ** min : -23.45
+    //                          ** unit : degree
     //            * name: astronomic_daylength
     //                          ** description : astronomic_daylength
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
-    //                          ** max : 
+    //                          ** max : 24
     //                          ** min : 0
-    //                          ** unit : mm
+    //                          ** unit : h
     //            * name: effective_daylength
     //                          ** description : effective_daylength
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
-    //                          ** max : 
+    //                          ** max : 24
     //                          ** min : 0
-    //                          ** unit : mm
+    //                          ** unit : h
     //            * name: photoperiodic_daylength
     //                          ** description : photoperiodic_daylength
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
-    //                          ** max : 
+    //                          ** max : 24
     //                          ** min : 0
-    //                          ** unit : mm
-    //            * name: sunshine_hours_global_radiation
-    //                          ** description : global radiation calculated from sunshine hours
+    //                          ** unit : h
+    //            * name: actual_global_radiation
+    //                          ** description : global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
     //                          ** max : 
@@ -415,14 +415,14 @@ namespace SiriusQualityET.Strategies
     //                          ** datatype : DOUBLE
     //                          ** max : 
     //                          ** min : 0
-    //                          ** unit : MJ/m2
+    //                          ** unit : J/m2
     //            * name: overcast_day_radiation
     //                          ** description : overcast_day_radiation
     //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
     //                          ** max : 
     //                          ** min : 0
-    //                          ** unit : MJ/m2
+    //                          ** unit : J/m2
     //            * name: phot_act_radiation_mean
     //                          ** description : phot_act_radiation_mean
     //                          ** variablecategory : auxiliary
@@ -437,7 +437,7 @@ namespace SiriusQualityET.Strategies
             double astronomic_daylength;
             double effective_daylength;
             double photoperiodic_daylength;
-            double sunshine_hours_global_radiation;
+            double actual_global_radiation;
             double extraterrestrial_radiation;
             double clear_day_radiation;
             double overcast_day_radiation;
@@ -455,6 +455,10 @@ namespace SiriusQualityET.Strategies
             {
                 clear_day_radiation = 0.5 * 1300.0 * phot_act_radiation_mean * Math.Exp(-0.14 / (phot_act_radiation_mean / (astronomic_daylength * 3600.0)));
             }
+            else
+            {
+                clear_day_radiation = 0.0;
+            }
             overcast_day_radiation = 0.2 * clear_day_radiation;
             double solar_constant;
             solar_constant = 0.082;
@@ -466,22 +470,23 @@ namespace SiriusQualityET.Strategies
             double sunset_solar_angle;
             sunset_solar_angle = Math.Acos(solar_angle);
             extraterrestrial_radiation = SC * (sunset_solar_angle * decl_sin + (decl_cos * Math.Sin(sunset_solar_angle)));
-            if (sunshine_hours > 0.0)
+            if (global_radiation > 0.0)
             {
-                if (global_radiation <= 0.0 && astronomic_daylength > 0.0)
-                {
-                    sunshine_hours_global_radiation = extraterrestrial_radiation * (0.19 + (0.55 * sunshine_hours / astronomic_daylength));
-                }
-                else
-                {
-                    sunshine_hours_global_radiation = 0.0;
-                }
+                actual_global_radiation = global_radiation;
+            }
+            else if ( astronomic_daylength > 0.0)
+            {
+                actual_global_radiation = extraterrestrial_radiation * (0.19 + (0.55 * sunshine_hours / astronomic_daylength));
+            }
+            else
+            {
+                actual_global_radiation = 0.0;
             }
             a.declination= declination;
             a.astronomic_daylength= astronomic_daylength;
             a.effective_daylength= effective_daylength;
             a.photoperiodic_daylength= photoperiodic_daylength;
-            a.sunshine_hours_global_radiation= sunshine_hours_global_radiation;
+            a.actual_global_radiation= actual_global_radiation;
             a.extraterrestrial_radiation= extraterrestrial_radiation;
             a.clear_day_radiation= clear_day_radiation;
             a.overcast_day_radiation= overcast_day_radiation;

@@ -33,8 +33,6 @@ def model_et(float latitude,
       float mean_air_temperature,
       float wind_speed,
       float wind_speed_height,
-      float stomata_resistance,
-      float net_radiation,
       float kc_factor,
       int developmental_stage,
       float crop_remaining_evapotranspiration,
@@ -66,13 +64,15 @@ def model_et(float latitude,
     cdef float astronomic_daylength
     cdef float effective_daylength
     cdef float photoperiodic_daylength
-    cdef float sunshine_hours_global_radiation
+    cdef float actual_global_radiation
     cdef float extraterrestrial_radiation
     cdef float clear_day_radiation
     cdef float overcast_day_radiation
     cdef float phot_act_radiation_mean
     cdef float vapor_pressure
+    cdef float net_radiation
     cdef float saturation_vapor_pressure_deficit
+    cdef float stomata_resistance
     cdef float calculated_stomata_resistance
     cdef float saturated_vapor_pressure
     cdef float reference_evapotranspiration
@@ -81,11 +81,11 @@ def model_et(float latitude,
     cdef float internal_et0
     cdef float et0
     cdef float internal_vapor_pressure
-    declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, sunshine_hours_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean = model_radiation(latitude,global_radiation,julian_day,sunshine_hours)
+    declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, actual_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean = model_radiation(latitude,global_radiation,julian_day,sunshine_hours)
     saturated_vapor_pressure, vapor_pressure = model_saturatedvaporpressure(max_air_temperature,min_air_temperature,relative_humidity)
     internal_vapor_pressure = vapor_pressure
     vapor_pressure = model_useextvaporpressure(use_external_vapor_pressure,external_vapor_pressure,internal_vapor_pressure)
-    net_radiation = model_netradiation(height_nn,reference_albedo,global_radiation,max_air_temperature,min_air_temperature,extraterrestrial_radiation,vapor_pressure)
+    net_radiation = model_netradiation(height_nn,reference_albedo,actual_global_radiation,max_air_temperature,min_air_temperature,extraterrestrial_radiation,vapor_pressure)
     saturation_vapor_pressure_deficit = model_saturationvaporpressuredeficit(saturated_vapor_pressure,vapor_pressure)
     stomata_resistance = model_stomataresistance(saturation_beta,stomata_conductance_alpha,carboxylation_pathway,atmospheric_co2_concentration,saturation_vapor_pressure_deficit,gross_photosynthesis_reference_mol)
     calculated_stomata_resistance = stomata_resistance
@@ -97,7 +97,7 @@ def model_et(float latitude,
     potential_evapotranspiration = model_potentialevapotranspiration(potential_evapotranspiration_cap,kc_factor,developmental_stage,crop_remaining_evapotranspiration,reference_evapotranspiration)
     evaporated_from_surface, actual_evapotranspiration, actual_evaporation, actual_transpiration, surface_water_storage, soil_moisture = model_evapotranspiration(evaporation_zeta,maximum_evaporation_impact_depth,evaporation_reduction_method,xsa_critical_soil_moisture,no_of_soil_layers,no_of_soil_moisture_layers,layer_thickness,permanent_wilting_point,field_capacity,kc_factor,has_snow_cover,developmental_stage,crop_transpiration,crop_evaporated_from_intercepted,percentage_soil_coverage,potential_evapotranspiration,surface_water_storage,evaporated_from_surface,actual_evaporation,actual_transpiration,soil_moisture,evaporation,transpiration,evapotranspiration,actual_evapotranspiration)
 
-    return (declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, sunshine_hours_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean, reference_evapotranspiration, potential_evapotranspiration)
+    return (declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, actual_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean, reference_evapotranspiration, potential_evapotranspiration)
 
 def init_et(float latitude,
               float global_radiation,

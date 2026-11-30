@@ -1,0 +1,6 @@
+Source,Target,Weight
+Radiation,NetRadiation,2
+NetRadiation,ReferenceEvapotranspiration,1
+SaturatedVaporPressure,SaturationVaporPressureDeficit,2
+SaturatedVaporPressure,NetRadiation,1
+SaturationVaporPressureDeficit,ReferenceEvapotranspiration,1

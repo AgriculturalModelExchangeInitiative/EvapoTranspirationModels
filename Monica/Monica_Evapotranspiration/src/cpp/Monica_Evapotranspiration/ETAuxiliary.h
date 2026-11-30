@@ -13,15 +13,13 @@ class ETAuxiliary
         bool calc_stomata_resistance ;
         double fixed_stomata_resistance ;
         double gross_photosynthesis_reference_mol ;
-        double stomata_resistance ;
-        double net_radiation ;
         bool use_external_et0 ;
         double external_et0 ;
         double declination ;
         double astronomic_daylength ;
         double effective_daylength ;
         double photoperiodic_daylength ;
-        double sunshine_hours_global_radiation ;
+        double actual_global_radiation ;
         double extraterrestrial_radiation ;
         double clear_day_radiation ;
         double overcast_day_radiation ;
@@ -33,7 +31,9 @@ class ETAuxiliary
         double internal_et0 ;
         double saturated_vapor_pressure ;
         double saturation_vapor_pressure_deficit ;
+        double stomata_resistance ;
         double calculated_stomata_resistance ;
+        double net_radiation ;
         double et0 ;
     public:
         ETAuxiliary();
@@ -47,10 +47,6 @@ class ETAuxiliary
         void setfixed_stomata_resistance(double _fixed_stomata_resistance);
         double getgross_photosynthesis_reference_mol();
         void setgross_photosynthesis_reference_mol(double _gross_photosynthesis_reference_mol);
-        double getstomata_resistance();
-        void setstomata_resistance(double _stomata_resistance);
-        double getnet_radiation();
-        void setnet_radiation(double _net_radiation);
         bool getuse_external_et0();
         void setuse_external_et0(bool _use_external_et0);
         double getexternal_et0();
@@ -63,8 +59,8 @@ class ETAuxiliary
         void seteffective_daylength(double _effective_daylength);
         double getphotoperiodic_daylength();
         void setphotoperiodic_daylength(double _photoperiodic_daylength);
-        double getsunshine_hours_global_radiation();
-        void setsunshine_hours_global_radiation(double _sunshine_hours_global_radiation);
+        double getactual_global_radiation();
+        void setactual_global_radiation(double _actual_global_radiation);
         double getextraterrestrial_radiation();
         void setextraterrestrial_radiation(double _extraterrestrial_radiation);
         double getclear_day_radiation();
@@ -87,8 +83,12 @@ class ETAuxiliary
         void setsaturated_vapor_pressure(double _saturated_vapor_pressure);
         double getsaturation_vapor_pressure_deficit();
         void setsaturation_vapor_pressure_deficit(double _saturation_vapor_pressure_deficit);
+        double getstomata_resistance();
+        void setstomata_resistance(double _stomata_resistance);
         double getcalculated_stomata_resistance();
         void setcalculated_stomata_resistance(double _calculated_stomata_resistance);
+        double getnet_radiation();
+        void setnet_radiation(double _net_radiation);
         double getet0();
         void setet0(double _et0);
 

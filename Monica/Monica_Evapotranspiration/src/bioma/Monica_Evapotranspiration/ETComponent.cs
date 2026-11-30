@@ -147,193 +147,181 @@ namespace ET.Strategies
             pd15.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.wind_speed_height);
             _inputs0_0.Add(pd15);
             PropertyDescription pd16 = new PropertyDescription();
-            pd16.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd16.PropertyName = "stomata_resistance";
-            pd16.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.stomata_resistance).ValueType.TypeForCurrentValue;
-            pd16.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.stomata_resistance);
+            pd16.DomainClassType = typeof(ET.DomainClass.ETExogenous);
+            pd16.PropertyName = "kc_factor";
+            pd16.PropertyType = (ET.DomainClass.ETExogenousVarInfo.kc_factor).ValueType.TypeForCurrentValue;
+            pd16.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.kc_factor);
             _inputs0_0.Add(pd16);
             PropertyDescription pd17 = new PropertyDescription();
-            pd17.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd17.PropertyName = "net_radiation";
-            pd17.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.net_radiation).ValueType.TypeForCurrentValue;
-            pd17.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.net_radiation);
+            pd17.DomainClassType = typeof(ET.DomainClass.ETExogenous);
+            pd17.PropertyName = "developmental_stage";
+            pd17.PropertyType = (ET.DomainClass.ETExogenousVarInfo.developmental_stage).ValueType.TypeForCurrentValue;
+            pd17.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.developmental_stage);
             _inputs0_0.Add(pd17);
             PropertyDescription pd18 = new PropertyDescription();
             pd18.DomainClassType = typeof(ET.DomainClass.ETExogenous);
-            pd18.PropertyName = "kc_factor";
-            pd18.PropertyType = (ET.DomainClass.ETExogenousVarInfo.kc_factor).ValueType.TypeForCurrentValue;
-            pd18.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.kc_factor);
+            pd18.PropertyName = "crop_remaining_evapotranspiration";
+            pd18.PropertyType = (ET.DomainClass.ETExogenousVarInfo.crop_remaining_evapotranspiration).ValueType.TypeForCurrentValue;
+            pd18.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.crop_remaining_evapotranspiration);
             _inputs0_0.Add(pd18);
             PropertyDescription pd19 = new PropertyDescription();
             pd19.DomainClassType = typeof(ET.DomainClass.ETExogenous);
-            pd19.PropertyName = "developmental_stage";
-            pd19.PropertyType = (ET.DomainClass.ETExogenousVarInfo.developmental_stage).ValueType.TypeForCurrentValue;
-            pd19.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.developmental_stage);
+            pd19.PropertyName = "has_snow_cover";
+            pd19.PropertyType = (ET.DomainClass.ETExogenousVarInfo.has_snow_cover).ValueType.TypeForCurrentValue;
+            pd19.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.has_snow_cover);
             _inputs0_0.Add(pd19);
             PropertyDescription pd20 = new PropertyDescription();
             pd20.DomainClassType = typeof(ET.DomainClass.ETExogenous);
-            pd20.PropertyName = "crop_remaining_evapotranspiration";
-            pd20.PropertyType = (ET.DomainClass.ETExogenousVarInfo.crop_remaining_evapotranspiration).ValueType.TypeForCurrentValue;
-            pd20.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.crop_remaining_evapotranspiration);
+            pd20.PropertyName = "crop_transpiration";
+            pd20.PropertyType = (ET.DomainClass.ETExogenousVarInfo.crop_transpiration).ValueType.TypeForCurrentValue;
+            pd20.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.crop_transpiration);
             _inputs0_0.Add(pd20);
             PropertyDescription pd21 = new PropertyDescription();
             pd21.DomainClassType = typeof(ET.DomainClass.ETExogenous);
-            pd21.PropertyName = "has_snow_cover";
-            pd21.PropertyType = (ET.DomainClass.ETExogenousVarInfo.has_snow_cover).ValueType.TypeForCurrentValue;
-            pd21.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.has_snow_cover);
+            pd21.PropertyName = "crop_evaporated_from_intercepted";
+            pd21.PropertyType = (ET.DomainClass.ETExogenousVarInfo.crop_evaporated_from_intercepted).ValueType.TypeForCurrentValue;
+            pd21.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.crop_evaporated_from_intercepted);
             _inputs0_0.Add(pd21);
             PropertyDescription pd22 = new PropertyDescription();
             pd22.DomainClassType = typeof(ET.DomainClass.ETExogenous);
-            pd22.PropertyName = "crop_transpiration";
-            pd22.PropertyType = (ET.DomainClass.ETExogenousVarInfo.crop_transpiration).ValueType.TypeForCurrentValue;
-            pd22.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.crop_transpiration);
+            pd22.PropertyName = "percentage_soil_coverage";
+            pd22.PropertyType = (ET.DomainClass.ETExogenousVarInfo.percentage_soil_coverage).ValueType.TypeForCurrentValue;
+            pd22.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.percentage_soil_coverage);
             _inputs0_0.Add(pd22);
             PropertyDescription pd23 = new PropertyDescription();
-            pd23.DomainClassType = typeof(ET.DomainClass.ETExogenous);
-            pd23.PropertyName = "crop_evaporated_from_intercepted";
-            pd23.PropertyType = (ET.DomainClass.ETExogenousVarInfo.crop_evaporated_from_intercepted).ValueType.TypeForCurrentValue;
-            pd23.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.crop_evaporated_from_intercepted);
+            pd23.DomainClassType = typeof(ET.DomainClass.ETState);
+            pd23.PropertyName = "surface_water_storage";
+            pd23.PropertyType = (ET.DomainClass.ETStateVarInfo.surface_water_storage).ValueType.TypeForCurrentValue;
+            pd23.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.surface_water_storage);
             _inputs0_0.Add(pd23);
             PropertyDescription pd24 = new PropertyDescription();
-            pd24.DomainClassType = typeof(ET.DomainClass.ETExogenous);
-            pd24.PropertyName = "percentage_soil_coverage";
-            pd24.PropertyType = (ET.DomainClass.ETExogenousVarInfo.percentage_soil_coverage).ValueType.TypeForCurrentValue;
-            pd24.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.percentage_soil_coverage);
+            pd24.DomainClassType = typeof(ET.DomainClass.ETState);
+            pd24.PropertyName = "evaporated_from_surface";
+            pd24.PropertyType = (ET.DomainClass.ETStateVarInfo.evaporated_from_surface).ValueType.TypeForCurrentValue;
+            pd24.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.evaporated_from_surface);
             _inputs0_0.Add(pd24);
             PropertyDescription pd25 = new PropertyDescription();
             pd25.DomainClassType = typeof(ET.DomainClass.ETState);
-            pd25.PropertyName = "surface_water_storage";
-            pd25.PropertyType = (ET.DomainClass.ETStateVarInfo.surface_water_storage).ValueType.TypeForCurrentValue;
-            pd25.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.surface_water_storage);
+            pd25.PropertyName = "actual_evaporation";
+            pd25.PropertyType = (ET.DomainClass.ETStateVarInfo.actual_evaporation).ValueType.TypeForCurrentValue;
+            pd25.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.actual_evaporation);
             _inputs0_0.Add(pd25);
             PropertyDescription pd26 = new PropertyDescription();
             pd26.DomainClassType = typeof(ET.DomainClass.ETState);
-            pd26.PropertyName = "evaporated_from_surface";
-            pd26.PropertyType = (ET.DomainClass.ETStateVarInfo.evaporated_from_surface).ValueType.TypeForCurrentValue;
-            pd26.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.evaporated_from_surface);
+            pd26.PropertyName = "actual_transpiration";
+            pd26.PropertyType = (ET.DomainClass.ETStateVarInfo.actual_transpiration).ValueType.TypeForCurrentValue;
+            pd26.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.actual_transpiration);
             _inputs0_0.Add(pd26);
             PropertyDescription pd27 = new PropertyDescription();
             pd27.DomainClassType = typeof(ET.DomainClass.ETState);
-            pd27.PropertyName = "actual_evaporation";
-            pd27.PropertyType = (ET.DomainClass.ETStateVarInfo.actual_evaporation).ValueType.TypeForCurrentValue;
-            pd27.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.actual_evaporation);
+            pd27.PropertyName = "soil_moisture";
+            pd27.PropertyType = (ET.DomainClass.ETStateVarInfo.soil_moisture).ValueType.TypeForCurrentValue;
+            pd27.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.soil_moisture);
             _inputs0_0.Add(pd27);
             PropertyDescription pd28 = new PropertyDescription();
             pd28.DomainClassType = typeof(ET.DomainClass.ETState);
-            pd28.PropertyName = "actual_transpiration";
-            pd28.PropertyType = (ET.DomainClass.ETStateVarInfo.actual_transpiration).ValueType.TypeForCurrentValue;
-            pd28.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.actual_transpiration);
+            pd28.PropertyName = "evaporation";
+            pd28.PropertyType = (ET.DomainClass.ETStateVarInfo.evaporation).ValueType.TypeForCurrentValue;
+            pd28.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.evaporation);
             _inputs0_0.Add(pd28);
             PropertyDescription pd29 = new PropertyDescription();
             pd29.DomainClassType = typeof(ET.DomainClass.ETState);
-            pd29.PropertyName = "soil_moisture";
-            pd29.PropertyType = (ET.DomainClass.ETStateVarInfo.soil_moisture).ValueType.TypeForCurrentValue;
-            pd29.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.soil_moisture);
+            pd29.PropertyName = "transpiration";
+            pd29.PropertyType = (ET.DomainClass.ETStateVarInfo.transpiration).ValueType.TypeForCurrentValue;
+            pd29.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.transpiration);
             _inputs0_0.Add(pd29);
             PropertyDescription pd30 = new PropertyDescription();
             pd30.DomainClassType = typeof(ET.DomainClass.ETState);
-            pd30.PropertyName = "evaporation";
-            pd30.PropertyType = (ET.DomainClass.ETStateVarInfo.evaporation).ValueType.TypeForCurrentValue;
-            pd30.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.evaporation);
+            pd30.PropertyName = "evapotranspiration";
+            pd30.PropertyType = (ET.DomainClass.ETStateVarInfo.evapotranspiration).ValueType.TypeForCurrentValue;
+            pd30.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.evapotranspiration);
             _inputs0_0.Add(pd30);
             PropertyDescription pd31 = new PropertyDescription();
             pd31.DomainClassType = typeof(ET.DomainClass.ETState);
-            pd31.PropertyName = "transpiration";
-            pd31.PropertyType = (ET.DomainClass.ETStateVarInfo.transpiration).ValueType.TypeForCurrentValue;
-            pd31.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.transpiration);
+            pd31.PropertyName = "actual_evapotranspiration";
+            pd31.PropertyType = (ET.DomainClass.ETStateVarInfo.actual_evapotranspiration).ValueType.TypeForCurrentValue;
+            pd31.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.actual_evapotranspiration);
             _inputs0_0.Add(pd31);
             PropertyDescription pd32 = new PropertyDescription();
-            pd32.DomainClassType = typeof(ET.DomainClass.ETState);
-            pd32.PropertyName = "evapotranspiration";
-            pd32.PropertyType = (ET.DomainClass.ETStateVarInfo.evapotranspiration).ValueType.TypeForCurrentValue;
-            pd32.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.evapotranspiration);
+            pd32.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd32.PropertyName = "use_external_et0";
+            pd32.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.use_external_et0).ValueType.TypeForCurrentValue;
+            pd32.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.use_external_et0);
             _inputs0_0.Add(pd32);
             PropertyDescription pd33 = new PropertyDescription();
-            pd33.DomainClassType = typeof(ET.DomainClass.ETState);
-            pd33.PropertyName = "actual_evapotranspiration";
-            pd33.PropertyType = (ET.DomainClass.ETStateVarInfo.actual_evapotranspiration).ValueType.TypeForCurrentValue;
-            pd33.PropertyVarInfo =(ET.DomainClass.ETStateVarInfo.actual_evapotranspiration);
+            pd33.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd33.PropertyName = "external_et0";
+            pd33.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.external_et0).ValueType.TypeForCurrentValue;
+            pd33.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.external_et0);
             _inputs0_0.Add(pd33);
-            PropertyDescription pd34 = new PropertyDescription();
-            pd34.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd34.PropertyName = "use_external_et0";
-            pd34.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.use_external_et0).ValueType.TypeForCurrentValue;
-            pd34.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.use_external_et0);
-            _inputs0_0.Add(pd34);
-            PropertyDescription pd35 = new PropertyDescription();
-            pd35.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd35.PropertyName = "external_et0";
-            pd35.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.external_et0).ValueType.TypeForCurrentValue;
-            pd35.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.external_et0);
-            _inputs0_0.Add(pd35);
             mo0_0.Inputs=_inputs0_0;
             List<PropertyDescription> _outputs0_0 = new List<PropertyDescription>();
+            PropertyDescription pd34 = new PropertyDescription();
+            pd34.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd34.PropertyName = "declination";
+            pd34.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.declination).ValueType.TypeForCurrentValue;
+            pd34.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.declination);
+            _outputs0_0.Add(pd34);
+            PropertyDescription pd35 = new PropertyDescription();
+            pd35.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd35.PropertyName = "astronomic_daylength";
+            pd35.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength).ValueType.TypeForCurrentValue;
+            pd35.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength);
+            _outputs0_0.Add(pd35);
             PropertyDescription pd36 = new PropertyDescription();
             pd36.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd36.PropertyName = "declination";
-            pd36.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.declination).ValueType.TypeForCurrentValue;
-            pd36.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.declination);
+            pd36.PropertyName = "effective_daylength";
+            pd36.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength).ValueType.TypeForCurrentValue;
+            pd36.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength);
             _outputs0_0.Add(pd36);
             PropertyDescription pd37 = new PropertyDescription();
             pd37.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd37.PropertyName = "astronomic_daylength";
-            pd37.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength).ValueType.TypeForCurrentValue;
-            pd37.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength);
+            pd37.PropertyName = "photoperiodic_daylength";
+            pd37.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength).ValueType.TypeForCurrentValue;
+            pd37.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength);
             _outputs0_0.Add(pd37);
             PropertyDescription pd38 = new PropertyDescription();
             pd38.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd38.PropertyName = "effective_daylength";
-            pd38.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength).ValueType.TypeForCurrentValue;
-            pd38.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength);
+            pd38.PropertyName = "actual_global_radiation";
+            pd38.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
+            pd38.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation);
             _outputs0_0.Add(pd38);
             PropertyDescription pd39 = new PropertyDescription();
             pd39.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd39.PropertyName = "photoperiodic_daylength";
-            pd39.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength).ValueType.TypeForCurrentValue;
-            pd39.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength);
+            pd39.PropertyName = "extraterrestrial_radiation";
+            pd39.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation).ValueType.TypeForCurrentValue;
+            pd39.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation);
             _outputs0_0.Add(pd39);
             PropertyDescription pd40 = new PropertyDescription();
             pd40.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd40.PropertyName = "sunshine_hours_global_radiation";
-            pd40.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation).ValueType.TypeForCurrentValue;
-            pd40.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation);
+            pd40.PropertyName = "clear_day_radiation";
+            pd40.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation).ValueType.TypeForCurrentValue;
+            pd40.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation);
             _outputs0_0.Add(pd40);
             PropertyDescription pd41 = new PropertyDescription();
             pd41.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd41.PropertyName = "extraterrestrial_radiation";
-            pd41.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation).ValueType.TypeForCurrentValue;
-            pd41.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation);
+            pd41.PropertyName = "overcast_day_radiation";
+            pd41.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation).ValueType.TypeForCurrentValue;
+            pd41.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation);
             _outputs0_0.Add(pd41);
             PropertyDescription pd42 = new PropertyDescription();
             pd42.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd42.PropertyName = "clear_day_radiation";
-            pd42.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation).ValueType.TypeForCurrentValue;
-            pd42.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation);
+            pd42.PropertyName = "phot_act_radiation_mean";
+            pd42.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean).ValueType.TypeForCurrentValue;
+            pd42.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean);
             _outputs0_0.Add(pd42);
             PropertyDescription pd43 = new PropertyDescription();
             pd43.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd43.PropertyName = "overcast_day_radiation";
-            pd43.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation).ValueType.TypeForCurrentValue;
-            pd43.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation);
+            pd43.PropertyName = "reference_evapotranspiration";
+            pd43.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration).ValueType.TypeForCurrentValue;
+            pd43.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration);
             _outputs0_0.Add(pd43);
             PropertyDescription pd44 = new PropertyDescription();
             pd44.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd44.PropertyName = "phot_act_radiation_mean";
-            pd44.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean).ValueType.TypeForCurrentValue;
-            pd44.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean);
+            pd44.PropertyName = "potential_evapotranspiration";
+            pd44.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.potential_evapotranspiration).ValueType.TypeForCurrentValue;
+            pd44.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.potential_evapotranspiration);
             _outputs0_0.Add(pd44);
-            PropertyDescription pd45 = new PropertyDescription();
-            pd45.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd45.PropertyName = "reference_evapotranspiration";
-            pd45.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration).ValueType.TypeForCurrentValue;
-            pd45.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration);
-            _outputs0_0.Add(pd45);
-            PropertyDescription pd46 = new PropertyDescription();
-            pd46.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
-            pd46.PropertyName = "potential_evapotranspiration";
-            pd46.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.potential_evapotranspiration).ValueType.TypeForCurrentValue;
-            pd46.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.potential_evapotranspiration);
-            _outputs0_0.Add(pd46);
             mo0_0.Outputs=_outputs0_0;
             List<string> lAssStrat0_0 = new List<string>();
             lAssStrat0_0.Add(typeof(ET.Strategies.Radiation).FullName);
@@ -827,7 +815,7 @@ namespace ET.Strategies
                 ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength.CurrentValue=a.astronomic_daylength;
                 ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength.CurrentValue=a.effective_daylength;
                 ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength.CurrentValue=a.photoperiodic_daylength;
-                ET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation.CurrentValue=a.sunshine_hours_global_radiation;
+                ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
                 ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
                 ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation.CurrentValue=a.clear_day_radiation;
                 ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation.CurrentValue=a.overcast_day_radiation;
@@ -838,28 +826,28 @@ namespace ET.Strategies
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
 
-                RangeBasedCondition r52 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.declination);
-                if(r52.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.declination.ValueType)){prc.AddCondition(r52);}
-                RangeBasedCondition r53 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength);
-                if(r53.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength.ValueType)){prc.AddCondition(r53);}
-                RangeBasedCondition r54 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength);
-                if(r54.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength.ValueType)){prc.AddCondition(r54);}
-                RangeBasedCondition r55 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength);
-                if(r55.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength.ValueType)){prc.AddCondition(r55);}
-                RangeBasedCondition r56 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation);
-                if(r56.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.sunshine_hours_global_radiation.ValueType)){prc.AddCondition(r56);}
-                RangeBasedCondition r57 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation);
-                if(r57.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r57);}
-                RangeBasedCondition r58 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation);
-                if(r58.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation.ValueType)){prc.AddCondition(r58);}
-                RangeBasedCondition r59 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation);
-                if(r59.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation.ValueType)){prc.AddCondition(r59);}
-                RangeBasedCondition r60 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean);
-                if(r60.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean.ValueType)){prc.AddCondition(r60);}
-                RangeBasedCondition r61 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration);
-                if(r61.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration.ValueType)){prc.AddCondition(r61);}
-                RangeBasedCondition r62 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.potential_evapotranspiration);
-                if(r62.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.potential_evapotranspiration.ValueType)){prc.AddCondition(r62);}
+                RangeBasedCondition r50 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.declination);
+                if(r50.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.declination.ValueType)){prc.AddCondition(r50);}
+                RangeBasedCondition r51 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength);
+                if(r51.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength.ValueType)){prc.AddCondition(r51);}
+                RangeBasedCondition r52 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength);
+                if(r52.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength.ValueType)){prc.AddCondition(r52);}
+                RangeBasedCondition r53 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength);
+                if(r53.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength.ValueType)){prc.AddCondition(r53);}
+                RangeBasedCondition r54 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation);
+                if(r54.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r54);}
+                RangeBasedCondition r55 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation);
+                if(r55.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r55);}
+                RangeBasedCondition r56 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation);
+                if(r56.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation.ValueType)){prc.AddCondition(r56);}
+                RangeBasedCondition r57 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation);
+                if(r57.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation.ValueType)){prc.AddCondition(r57);}
+                RangeBasedCondition r58 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean);
+                if(r58.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean.ValueType)){prc.AddCondition(r58);}
+                RangeBasedCondition r59 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration);
+                if(r59.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration.ValueType)){prc.AddCondition(r59);}
+                RangeBasedCondition r60 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.potential_evapotranspiration);
+                if(r60.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.potential_evapotranspiration.ValueType)){prc.AddCondition(r60);}
 
                 string ret = "";
                 ret += _Radiation.TestPostConditions(s, s1, r, a, ex, " strategy ET.Strategies.ET");
@@ -904,8 +892,6 @@ namespace ET.Strategies
                 ET.DomainClass.ETExogenousVarInfo.mean_air_temperature.CurrentValue=ex.mean_air_temperature;
                 ET.DomainClass.ETExogenousVarInfo.wind_speed.CurrentValue=ex.wind_speed;
                 ET.DomainClass.ETExogenousVarInfo.wind_speed_height.CurrentValue=ex.wind_speed_height;
-                ET.DomainClass.ETAuxiliaryVarInfo.stomata_resistance.CurrentValue=a.stomata_resistance;
-                ET.DomainClass.ETAuxiliaryVarInfo.net_radiation.CurrentValue=a.net_radiation;
                 ET.DomainClass.ETExogenousVarInfo.kc_factor.CurrentValue=ex.kc_factor;
                 ET.DomainClass.ETExogenousVarInfo.developmental_stage.CurrentValue=ex.developmental_stage;
                 ET.DomainClass.ETExogenousVarInfo.crop_remaining_evapotranspiration.CurrentValue=ex.crop_remaining_evapotranspiration;
@@ -956,46 +942,42 @@ namespace ET.Strategies
                 if(r14.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.wind_speed.ValueType)){prc.AddCondition(r14);}
                 RangeBasedCondition r15 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.wind_speed_height);
                 if(r15.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.wind_speed_height.ValueType)){prc.AddCondition(r15);}
-                RangeBasedCondition r16 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.stomata_resistance);
-                if(r16.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.stomata_resistance.ValueType)){prc.AddCondition(r16);}
-                RangeBasedCondition r17 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.net_radiation);
-                if(r17.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.net_radiation.ValueType)){prc.AddCondition(r17);}
-                RangeBasedCondition r18 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.kc_factor);
-                if(r18.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.kc_factor.ValueType)){prc.AddCondition(r18);}
-                RangeBasedCondition r19 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.developmental_stage);
-                if(r19.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.developmental_stage.ValueType)){prc.AddCondition(r19);}
-                RangeBasedCondition r20 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.crop_remaining_evapotranspiration);
-                if(r20.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.crop_remaining_evapotranspiration.ValueType)){prc.AddCondition(r20);}
-                RangeBasedCondition r21 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.has_snow_cover);
-                if(r21.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.has_snow_cover.ValueType)){prc.AddCondition(r21);}
-                RangeBasedCondition r22 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.crop_transpiration);
-                if(r22.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.crop_transpiration.ValueType)){prc.AddCondition(r22);}
-                RangeBasedCondition r23 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.crop_evaporated_from_intercepted);
-                if(r23.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.crop_evaporated_from_intercepted.ValueType)){prc.AddCondition(r23);}
-                RangeBasedCondition r24 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.percentage_soil_coverage);
-                if(r24.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.percentage_soil_coverage.ValueType)){prc.AddCondition(r24);}
-                RangeBasedCondition r25 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.surface_water_storage);
-                if(r25.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.surface_water_storage.ValueType)){prc.AddCondition(r25);}
-                RangeBasedCondition r26 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.evaporated_from_surface);
-                if(r26.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.evaporated_from_surface.ValueType)){prc.AddCondition(r26);}
-                RangeBasedCondition r27 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.actual_evaporation);
-                if(r27.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.actual_evaporation.ValueType)){prc.AddCondition(r27);}
-                RangeBasedCondition r28 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.actual_transpiration);
-                if(r28.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.actual_transpiration.ValueType)){prc.AddCondition(r28);}
-                RangeBasedCondition r29 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.soil_moisture);
-                if(r29.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.soil_moisture.ValueType)){prc.AddCondition(r29);}
-                RangeBasedCondition r30 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.evaporation);
-                if(r30.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.evaporation.ValueType)){prc.AddCondition(r30);}
-                RangeBasedCondition r31 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.transpiration);
-                if(r31.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.transpiration.ValueType)){prc.AddCondition(r31);}
-                RangeBasedCondition r32 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.evapotranspiration);
-                if(r32.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.evapotranspiration.ValueType)){prc.AddCondition(r32);}
-                RangeBasedCondition r33 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.actual_evapotranspiration);
-                if(r33.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.actual_evapotranspiration.ValueType)){prc.AddCondition(r33);}
-                RangeBasedCondition r34 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.use_external_et0);
-                if(r34.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.use_external_et0.ValueType)){prc.AddCondition(r34);}
-                RangeBasedCondition r35 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.external_et0);
-                if(r35.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.external_et0.ValueType)){prc.AddCondition(r35);}
+                RangeBasedCondition r16 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.kc_factor);
+                if(r16.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.kc_factor.ValueType)){prc.AddCondition(r16);}
+                RangeBasedCondition r17 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.developmental_stage);
+                if(r17.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.developmental_stage.ValueType)){prc.AddCondition(r17);}
+                RangeBasedCondition r18 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.crop_remaining_evapotranspiration);
+                if(r18.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.crop_remaining_evapotranspiration.ValueType)){prc.AddCondition(r18);}
+                RangeBasedCondition r19 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.has_snow_cover);
+                if(r19.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.has_snow_cover.ValueType)){prc.AddCondition(r19);}
+                RangeBasedCondition r20 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.crop_transpiration);
+                if(r20.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.crop_transpiration.ValueType)){prc.AddCondition(r20);}
+                RangeBasedCondition r21 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.crop_evaporated_from_intercepted);
+                if(r21.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.crop_evaporated_from_intercepted.ValueType)){prc.AddCondition(r21);}
+                RangeBasedCondition r22 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.percentage_soil_coverage);
+                if(r22.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.percentage_soil_coverage.ValueType)){prc.AddCondition(r22);}
+                RangeBasedCondition r23 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.surface_water_storage);
+                if(r23.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.surface_water_storage.ValueType)){prc.AddCondition(r23);}
+                RangeBasedCondition r24 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.evaporated_from_surface);
+                if(r24.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.evaporated_from_surface.ValueType)){prc.AddCondition(r24);}
+                RangeBasedCondition r25 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.actual_evaporation);
+                if(r25.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.actual_evaporation.ValueType)){prc.AddCondition(r25);}
+                RangeBasedCondition r26 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.actual_transpiration);
+                if(r26.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.actual_transpiration.ValueType)){prc.AddCondition(r26);}
+                RangeBasedCondition r27 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.soil_moisture);
+                if(r27.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.soil_moisture.ValueType)){prc.AddCondition(r27);}
+                RangeBasedCondition r28 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.evaporation);
+                if(r28.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.evaporation.ValueType)){prc.AddCondition(r28);}
+                RangeBasedCondition r29 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.transpiration);
+                if(r29.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.transpiration.ValueType)){prc.AddCondition(r29);}
+                RangeBasedCondition r30 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.evapotranspiration);
+                if(r30.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.evapotranspiration.ValueType)){prc.AddCondition(r30);}
+                RangeBasedCondition r31 = new RangeBasedCondition(ET.DomainClass.ETStateVarInfo.actual_evapotranspiration);
+                if(r31.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETStateVarInfo.actual_evapotranspiration.ValueType)){prc.AddCondition(r31);}
+                RangeBasedCondition r32 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.use_external_et0);
+                if(r32.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.use_external_et0.ValueType)){prc.AddCondition(r32);}
+                RangeBasedCondition r33 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.external_et0);
+                if(r33.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.external_et0.ValueType)){prc.AddCondition(r33);}
 
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("latitude")));
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("reference_albedo")));
