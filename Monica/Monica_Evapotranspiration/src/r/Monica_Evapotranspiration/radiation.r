@@ -10,14 +10,14 @@ library(gsubfn)
 #'
 #' @return
 #' \describe{
-#'   \item{declination ()}{declination auxiliary (0-24)} 
-#'   \item{astronomic_daylength (mm)}{astronomic_daylength auxiliary (0-24)} 
-#'   \item{effective_daylength (mm)}{effective_daylength auxiliary (0-24)} 
-#'   \item{photoperiodic_daylength (mm)}{photoperiodic_daylength auxiliary (0-24)} 
-#'   \item{sunshine_hours_global_radiation (MJ/m2)}{global radiation calculated from sunshine hours auxiliary (0-24)} 
+#'   \item{declination (degree)}{declination auxiliary (-23.45-24)} 
+#'   \item{astronomic_daylength (h)}{astronomic_daylength auxiliary (0-24)} 
+#'   \item{effective_daylength (h)}{effective_daylength auxiliary (0-24)} 
+#'   \item{photoperiodic_daylength (h)}{photoperiodic_daylength auxiliary (0-24)} 
+#'   \item{actual_global_radiation (MJ/m2)}{global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation auxiliary (0-24)} 
 #'   \item{extraterrestrial_radiation (MJ/m2)}{extraterrestrial_radiation auxiliary (0-24)} 
-#'   \item{clear_day_radiation (MJ/m2)}{clear_day_radiation auxiliary (0-24)} 
-#'   \item{overcast_day_radiation (MJ/m2)}{overcast_day_radiation auxiliary (0-24)} 
+#'   \item{clear_day_radiation (J/m2)}{clear_day_radiation auxiliary (0-24)} 
+#'   \item{overcast_day_radiation (J/m2)}{overcast_day_radiation auxiliary (0-24)} 
 #'   \item{phot_act_radiation_mean (J/m2)}{phot_act_radiation_mean auxiliary (0-24)} 
 #' }
 #' @export
@@ -29,7 +29,7 @@ model_radiation <- function (latitude,
     astronomic_daylength <- 0.0
     effective_daylength <- 0.0
     photoperiodic_daylength <- 0.0
-    sunshine_hours_global_radiation <- 0.0
+    actual_global_radiation <- 0.0
     extraterrestrial_radiation <- 0.0
     clear_day_radiation <- 0.0
     overcast_day_radiation <- 0.0
@@ -50,6 +50,10 @@ model_radiation <- function (latitude,
     {
         clear_day_radiation <- 0.5 * 1300.0 * phot_act_radiation_mean * exp(-0.14 / (phot_act_radiation_mean / (astronomic_daylength * 3600.0)))
     }
+    else
+    {
+        clear_day_radiation <- 0.0
+    }
     overcast_day_radiation <- 0.2 * clear_day_radiation
     solar_constant <- 0.0
     solar_constant <- 0.082
@@ -61,18 +65,19 @@ model_radiation <- function (latitude,
     sunset_solar_angle <- 0.0
     sunset_solar_angle <- acos(solar_angle)
     extraterrestrial_radiation <- SC * (sunset_solar_angle * decl_sin + (decl_cos * sin(sunset_solar_angle)))
-    if (sunshine_hours > 0.0)
+    if (global_radiation > 0.0)
     {
-        if (global_radiation <= 0.0 && astronomic_daylength > 0.0)
-        {
-            sunshine_hours_global_radiation <- extraterrestrial_radiation * (0.19 + (0.55 * sunshine_hours / astronomic_daylength))
-        }
-        else
-        {
-            sunshine_hours_global_radiation <- 0.0
-        }
+        actual_global_radiation <- global_radiation
     }
-    return (list ("declination" = declination,"astronomic_daylength" = astronomic_daylength,"effective_daylength" = effective_daylength,"photoperiodic_daylength" = photoperiodic_daylength,"sunshine_hours_global_radiation" = sunshine_hours_global_radiation,"extraterrestrial_radiation" = extraterrestrial_radiation,"clear_day_radiation" = clear_day_radiation,"overcast_day_radiation" = overcast_day_radiation,"phot_act_radiation_mean" = phot_act_radiation_mean))
+    else if ( astronomic_daylength > 0.0)
+    {
+        actual_global_radiation <- extraterrestrial_radiation * (0.19 + (0.55 * sunshine_hours / astronomic_daylength))
+    }
+    else
+    {
+        actual_global_radiation <- 0.0
+    }
+    return (list ("declination" = declination,"astronomic_daylength" = astronomic_daylength,"effective_daylength" = effective_daylength,"photoperiodic_daylength" = photoperiodic_daylength,"actual_global_radiation" = actual_global_radiation,"extraterrestrial_radiation" = extraterrestrial_radiation,"clear_day_radiation" = clear_day_radiation,"overcast_day_radiation" = overcast_day_radiation,"phot_act_radiation_mean" = phot_act_radiation_mean))
 }
 
 bound <- function (lower,

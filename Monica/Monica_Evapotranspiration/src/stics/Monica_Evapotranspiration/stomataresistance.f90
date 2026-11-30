@@ -85,10 +85,10 @@ CONTAINS
     !                          ** unit : [mol m-2 s-1] or [cm3 cm-2 s-1]
         !- outputs:
     !            * name: stomata_resistance
-    !                          ** description : stomata resistance (FAO default value is 100)
+    !                          ** description : stomata resistance (FAO default value is 100, 0 if there is no crop)
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
-    !                          ** max : 10000
+    !                          ** max : 1000000
     !                          ** min : 0
     !                          ** unit : s/m
         IF(carboxylation_pathway .GT. 0) THEN
@@ -103,6 +103,8 @@ CONTAINS
                         (saturation_vapor_pressure_deficit / saturation_beta)) /  &
                         (stomata_conductance_alpha * gross_photosynthesis_reference_mol)
             END IF
+        ELSE
+            stomata_resistance = 0.0
         END IF
     END SUBROUTINE model_stomataresistance
 

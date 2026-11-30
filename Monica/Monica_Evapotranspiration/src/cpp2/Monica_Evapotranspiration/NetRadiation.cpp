@@ -46,10 +46,10 @@ void NetRadiation::Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAuxilia
     //                          ** min : 0
     //                          ** default : 0
     //                          ** unit : dimensionless
-    //            * name: global_radiation
-    //                          ** description : global radiation
+    //            * name: actual_global_radiation
+    //                          ** description : global radiation (measured or estimated from sunshine hours, see Radiation)
     //                          ** inputtype : variable
-    //                          ** variablecategory : exogenous
+    //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
     //                          ** max : 50
     //                          ** min : 0
@@ -102,10 +102,10 @@ void NetRadiation::Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAuxilia
     double clear_sky_solar_radiation;
     clear_sky_solar_radiation = (0.75 + (0.00002 * height_nn)) * a.extraterrestrial_radiation;
     double relative_shortwave_radiation;
-    relative_shortwave_radiation = clear_sky_solar_radiation > 0.0 ? std::min(ex.global_radiation / clear_sky_solar_radiation, 1.0) : 1.0;
+    relative_shortwave_radiation = clear_sky_solar_radiation > 0.0 ? std::min(a.actual_global_radiation / clear_sky_solar_radiation, 1.0) : 1.0;
     double bolzmann_constant = 0.0000000049;
     double shortwave_radiation;
-    shortwave_radiation = (1.0 - reference_albedo) * ex.global_radiation;
+    shortwave_radiation = (1.0 - reference_albedo) * a.actual_global_radiation;
     double longwave_radiation;
     longwave_radiation = bolzmann_constant * ((std::pow(ex.min_air_temperature + 273.16, 4.0) + std::pow(ex.max_air_temperature + 273.16, 4.0)) / 2.0) * (1.35 * relative_shortwave_radiation - 0.35) * (0.34 - (0.14 * std::sqrt(a.vapor_pressure)));
     a.net_radiation = shortwave_radiation - longwave_radiation;

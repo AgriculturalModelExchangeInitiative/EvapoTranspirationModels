@@ -68,32 +68,32 @@ def model_radiation(latitude:float,
                                ** description : declination
                                ** variablecategory : auxiliary
                                ** datatype : DOUBLE
-                               ** max : 
-                               ** min : 0
-                               ** unit : 
+                               ** max : 23.45
+                               ** min : -23.45
+                               ** unit : degree
                  * name: astronomic_daylength
                                ** description : astronomic_daylength
                                ** variablecategory : auxiliary
                                ** datatype : DOUBLE
-                               ** max : 
+                               ** max : 24
                                ** min : 0
-                               ** unit : mm
+                               ** unit : h
                  * name: effective_daylength
                                ** description : effective_daylength
                                ** variablecategory : auxiliary
                                ** datatype : DOUBLE
-                               ** max : 
+                               ** max : 24
                                ** min : 0
-                               ** unit : mm
+                               ** unit : h
                  * name: photoperiodic_daylength
                                ** description : photoperiodic_daylength
                                ** variablecategory : auxiliary
                                ** datatype : DOUBLE
-                               ** max : 
+                               ** max : 24
                                ** min : 0
-                               ** unit : mm
-                 * name: sunshine_hours_global_radiation
-                               ** description : global radiation calculated from sunshine hours
+                               ** unit : h
+                 * name: actual_global_radiation
+                               ** description : global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation
                                ** variablecategory : auxiliary
                                ** datatype : DOUBLE
                                ** max : 
@@ -112,14 +112,14 @@ def model_radiation(latitude:float,
                                ** datatype : DOUBLE
                                ** max : 
                                ** min : 0
-                               ** unit : MJ/m2
+                               ** unit : J/m2
                  * name: overcast_day_radiation
                                ** description : overcast_day_radiation
                                ** variablecategory : auxiliary
                                ** datatype : DOUBLE
                                ** max : 
                                ** min : 0
-                               ** unit : MJ/m2
+                               ** unit : J/m2
                  * name: phot_act_radiation_mean
                                ** description : phot_act_radiation_mean
                                ** variablecategory : auxiliary
@@ -133,7 +133,7 @@ def model_radiation(latitude:float,
     astronomic_daylength:float
     effective_daylength:float
     photoperiodic_daylength:float
-    sunshine_hours_global_radiation:float
+    actual_global_radiation:float
     extraterrestrial_radiation:float
     clear_day_radiation:float
     overcast_day_radiation:float
@@ -149,6 +149,8 @@ def model_radiation(latitude:float,
     phot_act_radiation_mean = 3600.0 * (decl_sin * astronomic_daylength + (24.0 / pi * decl_cos * sqrt((1.0 - arg_phot_act))))
     if phot_act_radiation_mean > 0.0 and astronomic_daylength > 0.0:
         clear_day_radiation = 0.5 * 1300.0 * phot_act_radiation_mean * exp(-0.14 / (phot_act_radiation_mean / (astronomic_daylength * 3600.0)))
+    else:
+        clear_day_radiation = 0.0
     overcast_day_radiation = 0.2 * clear_day_radiation
     solar_constant:float
     solar_constant = 0.082
@@ -160,12 +162,13 @@ def model_radiation(latitude:float,
     sunset_solar_angle:float
     sunset_solar_angle = acos(solar_angle)
     extraterrestrial_radiation = SC * (sunset_solar_angle * decl_sin + (decl_cos * sin(sunset_solar_angle)))
-    if sunshine_hours > 0.0:
-        if global_radiation <= 0.0 and astronomic_daylength > 0.0:
-            sunshine_hours_global_radiation = extraterrestrial_radiation * (0.19 + (0.55 * sunshine_hours / astronomic_daylength))
-        else:
-            sunshine_hours_global_radiation = 0.0
-    return (declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, sunshine_hours_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean)
+    if global_radiation > 0.0:
+        actual_global_radiation = global_radiation
+    elif astronomic_daylength > 0.0:
+        actual_global_radiation = extraterrestrial_radiation * (0.19 + (0.55 * sunshine_hours / astronomic_daylength))
+    else:
+        actual_global_radiation = 0.0
+    return (declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, actual_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean)
 #%%CyML Model End%%
 
 def bound(lower:float,

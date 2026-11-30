@@ -22,7 +22,7 @@ public class Radiation extends FWSimComponent
     private FWSimVariable<Double> astronomic_daylength;
     private FWSimVariable<Double> effective_daylength;
     private FWSimVariable<Double> photoperiodic_daylength;
-    private FWSimVariable<Double> sunshine_hours_global_radiation;
+    private FWSimVariable<Double> actual_global_radiation;
     private FWSimVariable<Double> extraterrestrial_radiation;
     private FWSimVariable<Double> clear_day_radiation;
     private FWSimVariable<Double> overcast_day_radiation;
@@ -44,14 +44,14 @@ public class Radiation extends FWSimComponent
         addVariable(FWSimVariable.createSimVariable("global_radiation", "global radiation", DATA_TYPE.DOUBLE, CONTENT_TYPE.input,"MJ/m2", 0.0, 50.0, 0.0, this));
         addVariable(FWSimVariable.createSimVariable("julian_day", "day of year", DATA_TYPE.INT, CONTENT_TYPE.input,"day", 1, 366, 1, this));
         addVariable(FWSimVariable.createSimVariable("sunshine_hours", "number of sunshine hours", DATA_TYPE.DOUBLE, CONTENT_TYPE.input,"h", 0.0, 24.0, 0.0, this));
-        addVariable(FWSimVariable.createSimVariable("declination", "declination", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"", 0.0, 0.0, 0.0, this));
-        addVariable(FWSimVariable.createSimVariable("astronomic_daylength", "astronomic_daylength", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"mm", 0.0, 0.0, 0.0, this));
-        addVariable(FWSimVariable.createSimVariable("effective_daylength", "effective_daylength", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"mm", 0.0, 0.0, 0.0, this));
-        addVariable(FWSimVariable.createSimVariable("photoperiodic_daylength", "photoperiodic_daylength", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"mm", 0.0, 0.0, 0.0, this));
-        addVariable(FWSimVariable.createSimVariable("sunshine_hours_global_radiation", "global radiation calculated from sunshine hours", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"MJ/m2", 0.0, 0.0, 0.0, this));
+        addVariable(FWSimVariable.createSimVariable("declination", "declination", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"degree", -23.45, 23.45, 0.0, this));
+        addVariable(FWSimVariable.createSimVariable("astronomic_daylength", "astronomic_daylength", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"h", 0.0, 24.0, 0.0, this));
+        addVariable(FWSimVariable.createSimVariable("effective_daylength", "effective_daylength", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"h", 0.0, 24.0, 0.0, this));
+        addVariable(FWSimVariable.createSimVariable("photoperiodic_daylength", "photoperiodic_daylength", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"h", 0.0, 24.0, 0.0, this));
+        addVariable(FWSimVariable.createSimVariable("actual_global_radiation", "global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"MJ/m2", 0.0, 0.0, 0.0, this));
         addVariable(FWSimVariable.createSimVariable("extraterrestrial_radiation", "extraterrestrial_radiation", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"MJ/m2", 0.0, 0.0, 0.0, this));
-        addVariable(FWSimVariable.createSimVariable("clear_day_radiation", "clear_day_radiation", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"MJ/m2", 0.0, 0.0, 0.0, this));
-        addVariable(FWSimVariable.createSimVariable("overcast_day_radiation", "overcast_day_radiation", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"MJ/m2", 0.0, 0.0, 0.0, this));
+        addVariable(FWSimVariable.createSimVariable("clear_day_radiation", "clear_day_radiation", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"J/m2", 0.0, 0.0, 0.0, this));
+        addVariable(FWSimVariable.createSimVariable("overcast_day_radiation", "overcast_day_radiation", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"J/m2", 0.0, 0.0, 0.0, this));
         addVariable(FWSimVariable.createSimVariable("phot_act_radiation_mean", "phot_act_radiation_mean", DATA_TYPE.DOUBLE, CONTENT_TYPE.out,"J/m2", 0.0, 0.0, 0.0, this));
 
         return iFieldMap;
@@ -68,7 +68,7 @@ public class Radiation extends FWSimComponent
         double t_astronomic_daylength = astronomic_daylength.getDefault();
         double t_effective_daylength = effective_daylength.getDefault();
         double t_photoperiodic_daylength = photoperiodic_daylength.getDefault();
-        double t_sunshine_hours_global_radiation = sunshine_hours_global_radiation.getDefault();
+        double t_actual_global_radiation = actual_global_radiation.getDefault();
         double t_extraterrestrial_radiation = extraterrestrial_radiation.getDefault();
         double t_clear_day_radiation = clear_day_radiation.getDefault();
         double t_overcast_day_radiation = overcast_day_radiation.getDefault();
@@ -89,6 +89,10 @@ public class Radiation extends FWSimComponent
         {
             t_clear_day_radiation = 0.5d * 1300.0d * t_phot_act_radiation_mean * Math.exp(-0.14d / (t_phot_act_radiation_mean / (t_astronomic_daylength * 3600.0d)));
         }
+        else
+        {
+            t_clear_day_radiation = 0.0d;
+        }
         t_overcast_day_radiation = 0.2d * t_clear_day_radiation;
         double solar_constant;
         solar_constant = 0.082d;
@@ -100,22 +104,23 @@ public class Radiation extends FWSimComponent
         double sunset_solar_angle;
         sunset_solar_angle = Math.acos(solar_angle);
         t_extraterrestrial_radiation = SC * (sunset_solar_angle * decl_sin + (decl_cos * Math.sin(sunset_solar_angle)));
-        if (t_sunshine_hours > 0.0d)
+        if (t_global_radiation > 0.0d)
         {
-            if (t_global_radiation <= 0.0d && t_astronomic_daylength > 0.0d)
-            {
-                t_sunshine_hours_global_radiation = t_extraterrestrial_radiation * (0.19d + (0.55d * t_sunshine_hours / t_astronomic_daylength));
-            }
-            else
-            {
-                t_sunshine_hours_global_radiation = 0.0d;
-            }
+            t_actual_global_radiation = t_global_radiation;
+        }
+        else if ( t_astronomic_daylength > 0.0d)
+        {
+            t_actual_global_radiation = t_extraterrestrial_radiation * (0.19d + (0.55d * t_sunshine_hours / t_astronomic_daylength));
+        }
+        else
+        {
+            t_actual_global_radiation = 0.0d;
         }
         declination.setValue(t_declination, this);
         astronomic_daylength.setValue(t_astronomic_daylength, this);
         effective_daylength.setValue(t_effective_daylength, this);
         photoperiodic_daylength.setValue(t_photoperiodic_daylength, this);
-        sunshine_hours_global_radiation.setValue(t_sunshine_hours_global_radiation, this);
+        actual_global_radiation.setValue(t_actual_global_radiation, this);
         extraterrestrial_radiation.setValue(t_extraterrestrial_radiation, this);
         clear_day_radiation.setValue(t_clear_day_radiation, this);
         overcast_day_radiation.setValue(t_overcast_day_radiation, this);

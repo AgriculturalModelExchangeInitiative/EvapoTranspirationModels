@@ -23,7 +23,7 @@ def model_radiation(float latitude,
     cdef float astronomic_daylength
     cdef float effective_daylength
     cdef float photoperiodic_daylength
-    cdef float sunshine_hours_global_radiation
+    cdef float actual_global_radiation
     cdef float extraterrestrial_radiation
     cdef float clear_day_radiation
     cdef float overcast_day_radiation
@@ -43,10 +43,11 @@ def model_radiation(float latitude,
     #cdef float phot_act_radiation_mean
     phot_act_radiation_mean = 3600.0 * (decl_sin * astronomic_daylength + 24.0
                                         / pi * decl_cos * sqrt(1.0 - arg_phot_act))
-    #cdef float clear_day_radiation = 0.0
     if phot_act_radiation_mean > 0.0 and astronomic_daylength > 0.0:
         clear_day_radiation = (0.5 * 1300.0 * phot_act_radiation_mean
                                * exp(-0.14 / (phot_act_radiation_mean / (astronomic_daylength * 3600.0))))
+    else:
+        clear_day_radiation = 0.0
     # Calculation of radiation on an overcast day [J m-2] - old DRO
     #cdef float overcast_day_radiation
     overcast_day_radiation = 0.2 * clear_day_radiation
@@ -62,12 +63,15 @@ def model_radiation(float latitude,
     sunset_solar_angle = acos(solar_angle)
     #cdef float extraterrestrial_radiation # [MJ m - 2]
     extraterrestrial_radiation = SC * (sunset_solar_angle * decl_sin + decl_cos * sin(sunset_solar_angle))
-    if sunshine_hours > 0.0:
-        if global_radiation <= 0.0 and astronomic_daylength > 0.0:
-            sunshine_hours_global_radiation = extraterrestrial_radiation * (0.19 + 0.55 * sunshine_hours / astronomic_daylength)
-        else:
-            sunshine_hours_global_radiation = 0.0
-    return  declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, sunshine_hours_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean
+    # Use the measured global radiation if there is one, otherwise estimate it from the
+    # sunshine hours (Angstrom formula, 0 sunshine hours = overcast day)
+    if global_radiation > 0.0:
+        actual_global_radiation = global_radiation
+    elif astronomic_daylength > 0.0:
+        actual_global_radiation = extraterrestrial_radiation * (0.19 + 0.55 * sunshine_hours / astronomic_daylength)
+    else:
+        actual_global_radiation = 0.0
+    return  declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, actual_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean
 
 
 

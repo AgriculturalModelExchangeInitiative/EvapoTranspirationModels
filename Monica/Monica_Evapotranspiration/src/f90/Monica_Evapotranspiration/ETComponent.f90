@@ -35,8 +35,6 @@ CONTAINS
         mean_air_temperature, &
         wind_speed, &
         wind_speed_height, &
-        stomata_resistance, &
-        net_radiation, &
         kc_factor, &
         developmental_stage, &
         crop_remaining_evapotranspiration, &
@@ -68,7 +66,7 @@ CONTAINS
         astronomic_daylength, &
         effective_daylength, &
         photoperiodic_daylength, &
-        sunshine_hours_global_radiation, &
+        actual_global_radiation, &
         extraterrestrial_radiation, &
         clear_day_radiation, &
         overcast_day_radiation, &
@@ -99,8 +97,6 @@ CONTAINS
         REAL, INTENT(IN) :: mean_air_temperature
         REAL, INTENT(IN) :: wind_speed
         REAL, INTENT(IN) :: wind_speed_height
-        REAL, INTENT(IN) :: stomata_resistance
-        REAL, INTENT(IN) :: net_radiation
         REAL, INTENT(IN) :: kc_factor
         INTEGER, INTENT(IN) :: developmental_stage
         REAL, INTENT(IN) :: crop_remaining_evapotranspiration
@@ -140,13 +136,15 @@ CONTAINS
         REAL, INTENT(OUT) :: astronomic_daylength
         REAL, INTENT(OUT) :: effective_daylength
         REAL, INTENT(OUT) :: photoperiodic_daylength
-        REAL, INTENT(OUT) :: sunshine_hours_global_radiation
+        REAL, INTENT(OUT) :: actual_global_radiation
         REAL, INTENT(OUT) :: extraterrestrial_radiation
         REAL, INTENT(OUT) :: clear_day_radiation
         REAL, INTENT(OUT) :: overcast_day_radiation
         REAL, INTENT(OUT) :: phot_act_radiation_mean
         REAL:: vapor_pressure
+        REAL:: net_radiation
         REAL:: saturation_vapor_pressure_deficit
+        REAL:: stomata_resistance
         REAL:: calculated_stomata_resistance
         REAL:: saturated_vapor_pressure
         REAL, INTENT(OUT) :: reference_evapotranspiration
@@ -358,24 +356,6 @@ CONTAINS
     !                          ** min : 0.1
     !                          ** default : 2
     !                          ** unit : m
-    !            * name: stomata_resistance
-    !                          ** description : stomata resistance (FAO default value is 100)
-    !                          ** inputtype : variable
-    !                          ** variablecategory : auxiliary
-    !                          ** datatype : DOUBLE
-    !                          ** max : 10000
-    !                          ** min : 0
-    !                          ** default : 100
-    !                          ** unit : s/m
-    !            * name: net_radiation
-    !                          ** description : net radiation
-    !                          ** inputtype : variable
-    !                          ** variablecategory : auxiliary
-    !                          ** datatype : DOUBLE
-    !                          ** max : 
-    !                          ** min : 0
-    !                          ** default : 0
-    !                          ** unit : MJ/m2
     !            * name: kc_factor
     !                          ** description : crop coefficient ETc/ET0
     !                          ** inputtype : variable
@@ -628,32 +608,32 @@ CONTAINS
     !                          ** description : declination
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
-    !                          ** max : 
-    !                          ** min : 0
-    !                          ** unit : 
+    !                          ** max : 23.45
+    !                          ** min : -23.45
+    !                          ** unit : degree
     !            * name: astronomic_daylength
     !                          ** description : astronomic_daylength
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
-    !                          ** max : 
+    !                          ** max : 24
     !                          ** min : 0
-    !                          ** unit : mm
+    !                          ** unit : h
     !            * name: effective_daylength
     !                          ** description : effective_daylength
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
-    !                          ** max : 
+    !                          ** max : 24
     !                          ** min : 0
-    !                          ** unit : mm
+    !                          ** unit : h
     !            * name: photoperiodic_daylength
     !                          ** description : photoperiodic_daylength
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
-    !                          ** max : 
+    !                          ** max : 24
     !                          ** min : 0
-    !                          ** unit : mm
-    !            * name: sunshine_hours_global_radiation
-    !                          ** description : global radiation calculated from sunshine hours
+    !                          ** unit : h
+    !            * name: actual_global_radiation
+    !                          ** description : global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
     !                          ** max : 
@@ -672,14 +652,14 @@ CONTAINS
     !                          ** datatype : DOUBLE
     !                          ** max : 
     !                          ** min : 0
-    !                          ** unit : MJ/m2
+    !                          ** unit : J/m2
     !            * name: overcast_day_radiation
     !                          ** description : overcast_day_radiation
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
     !                          ** max : 
     !                          ** min : 0
-    !                          ** unit : MJ/m2
+    !                          ** unit : J/m2
     !            * name: phot_act_radiation_mean
     !                          ** description : phot_act_radiation_mean
     !                          ** variablecategory : auxiliary
@@ -702,7 +682,7 @@ CONTAINS
     !                          ** min : 0
     !                          ** unit : mm
         call model_radiation(latitude, global_radiation, julian_day,  &
-                sunshine_hours,declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,sunshine_hours_global_radiation,extraterrestrial_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean)
+                sunshine_hours,declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,actual_global_radiation,extraterrestrial_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean)
         call model_saturatedvaporpressure(max_air_temperature,  &
                 min_air_temperature,  &
                 relative_humidity,saturated_vapor_pressure,vapor_pressure)
@@ -710,7 +690,7 @@ CONTAINS
         call model_useextvaporpressure(use_external_vapor_pressure,  &
                 external_vapor_pressure, internal_vapor_pressure,vapor_pressure)
         call model_netradiation(height_nn, reference_albedo,  &
-                global_radiation, max_air_temperature, min_air_temperature,  &
+                actual_global_radiation, max_air_temperature, min_air_temperature,  &
                 extraterrestrial_radiation, vapor_pressure,net_radiation)
         call model_saturationvaporpressuredeficit(saturated_vapor_pressure,  &
                 vapor_pressure,saturation_vapor_pressure_deficit)

@@ -16,10 +16,11 @@ arg_phot_act = min(1.0, ((decl_sin / decl_cos) * (decl_sin / decl_cos)))
 phot_act_radiation_mean = 3600.0 * (decl_sin * astronomic_daylength + 24.0
                                     / pi * decl_cos * sqrt(1.0 - arg_phot_act))
 
-#cdef float clear_day_radiation = 0.0
 if phot_act_radiation_mean > 0.0 and astronomic_daylength > 0.0:
     clear_day_radiation = (0.5 * 1300.0 * phot_act_radiation_mean
                            * exp(-0.14 / (phot_act_radiation_mean / (astronomic_daylength * 3600.0))))
+else:
+    clear_day_radiation = 0.0
 
 # Calculation of radiation on an overcast day [J m-2] - old DRO
 #cdef float overcast_day_radiation
@@ -38,8 +39,11 @@ sunset_solar_angle = acos(solar_angle)
 #cdef float extraterrestrial_radiation # [MJ m - 2]
 extraterrestrial_radiation = SC * (sunset_solar_angle * decl_sin + decl_cos * sin(sunset_solar_angle))
 
-if sunshine_hours > 0.0:
-    if global_radiation <= 0.0 and astronomic_daylength > 0.0:
-        sunshine_hours_global_radiation = extraterrestrial_radiation * (0.19 + 0.55 * sunshine_hours / astronomic_daylength)
-    else:
-        sunshine_hours_global_radiation = 0.0
+# Use the measured global radiation if there is one, otherwise estimate it from the
+# sunshine hours (Angstrom formula, 0 sunshine hours = overcast day)
+if global_radiation > 0.0:
+    actual_global_radiation = global_radiation
+elif astronomic_daylength > 0.0:
+    actual_global_radiation = extraterrestrial_radiation * (0.19 + 0.55 * sunshine_hours / astronomic_daylength)
+else:
+    actual_global_radiation = 0.0

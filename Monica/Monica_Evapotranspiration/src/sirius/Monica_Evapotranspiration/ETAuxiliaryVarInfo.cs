@@ -14,15 +14,13 @@ namespace SiriusQualityET.DomainClass
                                         static VarInfo _calc_stomata_resistance = new VarInfo();
                                         static VarInfo _fixed_stomata_resistance = new VarInfo();
                                         static VarInfo _gross_photosynthesis_reference_mol = new VarInfo();
-                                        static VarInfo _stomata_resistance = new VarInfo();
-                                        static VarInfo _net_radiation = new VarInfo();
                                         static VarInfo _use_external_et0 = new VarInfo();
                                         static VarInfo _external_et0 = new VarInfo();
                                         static VarInfo _declination = new VarInfo();
                                         static VarInfo _astronomic_daylength = new VarInfo();
                                         static VarInfo _effective_daylength = new VarInfo();
                                         static VarInfo _photoperiodic_daylength = new VarInfo();
-                                        static VarInfo _sunshine_hours_global_radiation = new VarInfo();
+                                        static VarInfo _actual_global_radiation = new VarInfo();
                                         static VarInfo _extraterrestrial_radiation = new VarInfo();
                                         static VarInfo _clear_day_radiation = new VarInfo();
                                         static VarInfo _overcast_day_radiation = new VarInfo();
@@ -34,7 +32,9 @@ namespace SiriusQualityET.DomainClass
                                         static VarInfo _internal_et0 = new VarInfo();
                                         static VarInfo _saturated_vapor_pressure = new VarInfo();
                                         static VarInfo _saturation_vapor_pressure_deficit = new VarInfo();
+                                        static VarInfo _stomata_resistance = new VarInfo();
                                         static VarInfo _calculated_stomata_resistance = new VarInfo();
+                                        static VarInfo _net_radiation = new VarInfo();
                                         static VarInfo _et0 = new VarInfo();
 
                                         static ETAuxiliaryVarInfo()
@@ -82,16 +82,6 @@ namespace SiriusQualityET.DomainClass
                                             get { return _gross_photosynthesis_reference_mol;}
                                         }
 
-                                        public static  VarInfo stomata_resistance
-                                        {
-                                            get { return _stomata_resistance;}
-                                        }
-
-                                        public static  VarInfo net_radiation
-                                        {
-                                            get { return _net_radiation;}
-                                        }
-
                                         public static  VarInfo use_external_et0
                                         {
                                             get { return _use_external_et0;}
@@ -122,9 +112,9 @@ namespace SiriusQualityET.DomainClass
                                             get { return _photoperiodic_daylength;}
                                         }
 
-                                        public static  VarInfo sunshine_hours_global_radiation
+                                        public static  VarInfo actual_global_radiation
                                         {
-                                            get { return _sunshine_hours_global_radiation;}
+                                            get { return _actual_global_radiation;}
                                         }
 
                                         public static  VarInfo extraterrestrial_radiation
@@ -182,9 +172,19 @@ namespace SiriusQualityET.DomainClass
                                             get { return _saturation_vapor_pressure_deficit;}
                                         }
 
+                                        public static  VarInfo stomata_resistance
+                                        {
+                                            get { return _stomata_resistance;}
+                                        }
+
                                         public static  VarInfo calculated_stomata_resistance
                                         {
                                             get { return _calculated_stomata_resistance;}
+                                        }
+
+                                        public static  VarInfo net_radiation
+                                        {
+                                            get { return _net_radiation;}
                                         }
 
                                         public static  VarInfo et0
@@ -234,22 +234,6 @@ namespace SiriusQualityET.DomainClass
                                             _gross_photosynthesis_reference_mol.Units = "[mol m-2 s-1] or [cm3 cm-2 s-1]";
                                             _gross_photosynthesis_reference_mol.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
 
-                                            _stomata_resistance.Name = "stomata_resistance";
-                                            _stomata_resistance.Description = "stomata resistance (FAO default value is 100)";
-                                            _stomata_resistance.MaxValue = 10000;
-                                            _stomata_resistance.MinValue = 0;
-                                            _stomata_resistance.DefaultValue = 100;
-                                            _stomata_resistance.Units = "s/m";
-                                            _stomata_resistance.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
-
-                                            _net_radiation.Name = "net_radiation";
-                                            _net_radiation.Description = "net radiation";
-                                            _net_radiation.MaxValue = -1D;
-                                            _net_radiation.MinValue = 0;
-                                            _net_radiation.DefaultValue = 0;
-                                            _net_radiation.Units = "MJ/m2";
-                                            _net_radiation.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
-
                                             _use_external_et0.Name = "use_external_et0";
                                             _use_external_et0.Description = "boolean condition to be met";
                                             _use_external_et0.MaxValue = -1D;
@@ -268,43 +252,43 @@ namespace SiriusQualityET.DomainClass
 
                                             _declination.Name = "declination";
                                             _declination.Description = "declination";
-                                            _declination.MaxValue = -1D;
-                                            _declination.MinValue = 0;
+                                            _declination.MaxValue = 23.45;
+                                            _declination.MinValue = -23.45;
                                             _declination.DefaultValue = -1D;
-                                            _declination.Units = "";
+                                            _declination.Units = "degree";
                                             _declination.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
 
                                             _astronomic_daylength.Name = "astronomic_daylength";
                                             _astronomic_daylength.Description = "astronomic_daylength";
-                                            _astronomic_daylength.MaxValue = -1D;
+                                            _astronomic_daylength.MaxValue = 24;
                                             _astronomic_daylength.MinValue = 0;
                                             _astronomic_daylength.DefaultValue = -1D;
-                                            _astronomic_daylength.Units = "mm";
+                                            _astronomic_daylength.Units = "h";
                                             _astronomic_daylength.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
 
                                             _effective_daylength.Name = "effective_daylength";
                                             _effective_daylength.Description = "effective_daylength";
-                                            _effective_daylength.MaxValue = -1D;
+                                            _effective_daylength.MaxValue = 24;
                                             _effective_daylength.MinValue = 0;
                                             _effective_daylength.DefaultValue = -1D;
-                                            _effective_daylength.Units = "mm";
+                                            _effective_daylength.Units = "h";
                                             _effective_daylength.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
 
                                             _photoperiodic_daylength.Name = "photoperiodic_daylength";
                                             _photoperiodic_daylength.Description = "photoperiodic_daylength";
-                                            _photoperiodic_daylength.MaxValue = -1D;
+                                            _photoperiodic_daylength.MaxValue = 24;
                                             _photoperiodic_daylength.MinValue = 0;
                                             _photoperiodic_daylength.DefaultValue = -1D;
-                                            _photoperiodic_daylength.Units = "mm";
+                                            _photoperiodic_daylength.Units = "h";
                                             _photoperiodic_daylength.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
 
-                                            _sunshine_hours_global_radiation.Name = "sunshine_hours_global_radiation";
-                                            _sunshine_hours_global_radiation.Description = "global radiation calculated from sunshine hours";
-                                            _sunshine_hours_global_radiation.MaxValue = -1D;
-                                            _sunshine_hours_global_radiation.MinValue = 0;
-                                            _sunshine_hours_global_radiation.DefaultValue = -1D;
-                                            _sunshine_hours_global_radiation.Units = "MJ/m2";
-                                            _sunshine_hours_global_radiation.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
+                                            _actual_global_radiation.Name = "actual_global_radiation";
+                                            _actual_global_radiation.Description = "global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation";
+                                            _actual_global_radiation.MaxValue = -1D;
+                                            _actual_global_radiation.MinValue = 0;
+                                            _actual_global_radiation.DefaultValue = -1D;
+                                            _actual_global_radiation.Units = "MJ/m2";
+                                            _actual_global_radiation.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
 
                                             _extraterrestrial_radiation.Name = "extraterrestrial_radiation";
                                             _extraterrestrial_radiation.Description = "extraterrestrial_radiation";
@@ -319,7 +303,7 @@ namespace SiriusQualityET.DomainClass
                                             _clear_day_radiation.MaxValue = -1D;
                                             _clear_day_radiation.MinValue = 0;
                                             _clear_day_radiation.DefaultValue = -1D;
-                                            _clear_day_radiation.Units = "MJ/m2";
+                                            _clear_day_radiation.Units = "J/m2";
                                             _clear_day_radiation.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
 
                                             _overcast_day_radiation.Name = "overcast_day_radiation";
@@ -327,7 +311,7 @@ namespace SiriusQualityET.DomainClass
                                             _overcast_day_radiation.MaxValue = -1D;
                                             _overcast_day_radiation.MinValue = 0;
                                             _overcast_day_radiation.DefaultValue = -1D;
-                                            _overcast_day_radiation.Units = "MJ/m2";
+                                            _overcast_day_radiation.Units = "J/m2";
                                             _overcast_day_radiation.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
 
                                             _phot_act_radiation_mean.Name = "phot_act_radiation_mean";
@@ -394,6 +378,14 @@ namespace SiriusQualityET.DomainClass
                                             _saturation_vapor_pressure_deficit.Units = "kPa";
                                             _saturation_vapor_pressure_deficit.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
 
+                                            _stomata_resistance.Name = "stomata_resistance";
+                                            _stomata_resistance.Description = "stomata resistance (FAO default value is 100, 0 if there is no crop)";
+                                            _stomata_resistance.MaxValue = 1000000;
+                                            _stomata_resistance.MinValue = 0;
+                                            _stomata_resistance.DefaultValue = -1D;
+                                            _stomata_resistance.Units = "s/m";
+                                            _stomata_resistance.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
+
                                             _calculated_stomata_resistance.Name = "calculated_stomata_resistance";
                                             _calculated_stomata_resistance.Description = "value to be returned if condition is true";
                                             _calculated_stomata_resistance.MaxValue = 10000;
@@ -401,6 +393,14 @@ namespace SiriusQualityET.DomainClass
                                             _calculated_stomata_resistance.DefaultValue = 100;
                                             _calculated_stomata_resistance.Units = "s/m";
                                             _calculated_stomata_resistance.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
+
+                                            _net_radiation.Name = "net_radiation";
+                                            _net_radiation.Description = "net_radiation";
+                                            _net_radiation.MaxValue = -1D;
+                                            _net_radiation.MinValue = 0;
+                                            _net_radiation.DefaultValue = -1D;
+                                            _net_radiation.Units = "MJ/m2";
+                                            _net_radiation.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
 
                                             _et0.Name = "et0";
                                             _et0.Description = "the output value";

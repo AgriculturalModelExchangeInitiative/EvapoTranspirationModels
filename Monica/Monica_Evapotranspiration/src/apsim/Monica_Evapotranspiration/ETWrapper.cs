@@ -46,7 +46,7 @@ class ETWrapper :  Model
     ///  The get method of the declination output variable
     /// </summary>
     [Description("declination")]
-    [Units("")]
+    [Units("degree")]
     public double declination{ get { return a.declination;}} 
      
 
@@ -54,7 +54,7 @@ class ETWrapper :  Model
     ///  The get method of the astronomic_daylength output variable
     /// </summary>
     [Description("astronomic_daylength")]
-    [Units("mm")]
+    [Units("h")]
     public double astronomic_daylength{ get { return a.astronomic_daylength;}} 
      
 
@@ -62,7 +62,7 @@ class ETWrapper :  Model
     ///  The get method of the effective_daylength output variable
     /// </summary>
     [Description("effective_daylength")]
-    [Units("mm")]
+    [Units("h")]
     public double effective_daylength{ get { return a.effective_daylength;}} 
      
 
@@ -70,16 +70,16 @@ class ETWrapper :  Model
     ///  The get method of the photoperiodic_daylength output variable
     /// </summary>
     [Description("photoperiodic_daylength")]
-    [Units("mm")]
+    [Units("h")]
     public double photoperiodic_daylength{ get { return a.photoperiodic_daylength;}} 
      
 
     /// <summary>
-    ///  The get method of the global radiation calculated from sunshine hours output variable
+    ///  The get method of the global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation output variable
     /// </summary>
-    [Description("global radiation calculated from sunshine hours")]
+    [Description("global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation")]
     [Units("MJ/m2")]
-    public double sunshine_hours_global_radiation{ get { return a.sunshine_hours_global_radiation;}} 
+    public double actual_global_radiation{ get { return a.actual_global_radiation;}} 
      
 
     /// <summary>
@@ -94,7 +94,7 @@ class ETWrapper :  Model
     ///  The get method of the clear_day_radiation output variable
     /// </summary>
     [Description("clear_day_radiation")]
-    [Units("MJ/m2")]
+    [Units("J/m2")]
     public double clear_day_radiation{ get { return a.clear_day_radiation;}} 
      
 
@@ -102,7 +102,7 @@ class ETWrapper :  Model
     ///  The get method of the overcast_day_radiation output variable
     /// </summary>
     [Description("overcast_day_radiation")]
-    [Units("MJ/m2")]
+    [Units("J/m2")]
     public double overcast_day_radiation{ get { return a.overcast_day_radiation;}} 
      
 

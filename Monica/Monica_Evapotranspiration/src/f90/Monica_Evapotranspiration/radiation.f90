@@ -10,7 +10,7 @@ CONTAINS
         astronomic_daylength, &
         effective_daylength, &
         photoperiodic_daylength, &
-        sunshine_hours_global_radiation, &
+        actual_global_radiation, &
         extraterrestrial_radiation, &
         clear_day_radiation, &
         overcast_day_radiation, &
@@ -25,7 +25,7 @@ CONTAINS
         REAL, INTENT(OUT) :: astronomic_daylength
         REAL, INTENT(OUT) :: effective_daylength
         REAL, INTENT(OUT) :: photoperiodic_daylength
-        REAL, INTENT(OUT) :: sunshine_hours_global_radiation
+        REAL, INTENT(OUT) :: actual_global_radiation
         REAL, INTENT(OUT) :: extraterrestrial_radiation
         REAL, INTENT(OUT) :: clear_day_radiation
         REAL, INTENT(OUT) :: overcast_day_radiation
@@ -92,32 +92,32 @@ CONTAINS
     !                          ** description : declination
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
-    !                          ** max : 
-    !                          ** min : 0
-    !                          ** unit : 
+    !                          ** max : 23.45
+    !                          ** min : -23.45
+    !                          ** unit : degree
     !            * name: astronomic_daylength
     !                          ** description : astronomic_daylength
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
-    !                          ** max : 
+    !                          ** max : 24
     !                          ** min : 0
-    !                          ** unit : mm
+    !                          ** unit : h
     !            * name: effective_daylength
     !                          ** description : effective_daylength
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
-    !                          ** max : 
+    !                          ** max : 24
     !                          ** min : 0
-    !                          ** unit : mm
+    !                          ** unit : h
     !            * name: photoperiodic_daylength
     !                          ** description : photoperiodic_daylength
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
-    !                          ** max : 
+    !                          ** max : 24
     !                          ** min : 0
-    !                          ** unit : mm
-    !            * name: sunshine_hours_global_radiation
-    !                          ** description : global radiation calculated from sunshine hours
+    !                          ** unit : h
+    !            * name: actual_global_radiation
+    !                          ** description : global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
     !                          ** max : 
@@ -136,14 +136,14 @@ CONTAINS
     !                          ** datatype : DOUBLE
     !                          ** max : 
     !                          ** min : 0
-    !                          ** unit : MJ/m2
+    !                          ** unit : J/m2
     !            * name: overcast_day_radiation
     !                          ** description : overcast_day_radiation
     !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
     !                          ** max : 
     !                          ** min : 0
-    !                          ** unit : MJ/m2
+    !                          ** unit : J/m2
     !            * name: phot_act_radiation_mean
     !                          ** description : phot_act_radiation_mean
     !                          ** variablecategory : auxiliary
@@ -165,6 +165,8 @@ CONTAINS
             clear_day_radiation = 0.5 * 1300.0 * phot_act_radiation_mean *  &
                     EXP((-0.14) / (phot_act_radiation_mean / (astronomic_daylength *  &
                     3600.0)))
+        ELSE
+            clear_day_radiation = 0.0
         END IF
         overcast_day_radiation = 0.2 * clear_day_radiation
         solar_constant = 0.082
@@ -176,13 +178,13 @@ CONTAINS
         sunset_solar_angle = ACOS(solar_angle)
         extraterrestrial_radiation = SC * (sunset_solar_angle * decl_sin +  &
                 (decl_cos * SIN(sunset_solar_angle)))
-        IF(sunshine_hours .GT. 0.0) THEN
-            IF(global_radiation .LE. 0.0 .AND. astronomic_daylength .GT. 0.0) THEN
-                sunshine_hours_global_radiation = extraterrestrial_radiation * (0.19  &
-                        + (0.55 * sunshine_hours / astronomic_daylength))
-            ELSE
-                sunshine_hours_global_radiation = 0.0
-            END IF
+        IF(global_radiation .GT. 0.0) THEN
+            actual_global_radiation = global_radiation
+        ELSE IF ( astronomic_daylength .GT. 0.0) THEN
+            actual_global_radiation = extraterrestrial_radiation * (0.19 + (0.55  &
+                    * sunshine_hours / astronomic_daylength))
+        ELSE
+            actual_global_radiation = 0.0
         END IF
     END SUBROUTINE model_radiation
 

@@ -1,5 +1,5 @@
 Source,Target,Weight
-Radiation,NetRadiation,1
+Radiation,NetRadiation,2
 NetRadiation,ReferenceEvapotranspiration,1
 ReferenceEvapotranspiration,UseExtET0,1
 StomataResistance,CalcStomataResistance,1

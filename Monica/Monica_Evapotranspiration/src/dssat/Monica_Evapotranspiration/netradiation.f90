@@ -4,7 +4,7 @@ CONTAINS
 
     SUBROUTINE model_netradiation(height_nn, &
         reference_albedo, &
-        global_radiation, &
+        actual_global_radiation, &
         max_air_temperature, &
         min_air_temperature, &
         extraterrestrial_radiation, &
@@ -14,7 +14,7 @@ CONTAINS
         INTEGER:: i_cyml_r
         REAL, INTENT(IN) :: height_nn
         REAL, INTENT(IN) :: reference_albedo
-        REAL, INTENT(IN) :: global_radiation
+        REAL, INTENT(IN) :: actual_global_radiation
         REAL, INTENT(IN) :: max_air_temperature
         REAL, INTENT(IN) :: min_air_temperature
         REAL, INTENT(IN) :: extraterrestrial_radiation
@@ -55,10 +55,10 @@ CONTAINS
     !                          ** min : 0
     !                          ** default : 0
     !                          ** unit : dimensionless
-    !            * name: global_radiation
-    !                          ** description : global radiation
+    !            * name: actual_global_radiation
+    !                          ** description : global radiation (measured or estimated from sunshine hours, see Radiation)
     !                          ** inputtype : variable
-    !                          ** variablecategory : exogenous
+    !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
     !                          ** max : 50
     !                          ** min : 0
@@ -111,12 +111,13 @@ CONTAINS
         clear_sky_solar_radiation = (0.75 + (0.00002 * height_nn)) *  &
                 extraterrestrial_radiation
         IF (clear_sky_solar_radiation .GT. 0.0) THEN
-            relative_shortwave_radiation=MIN(global_radiation /  &
+            relative_shortwave_radiation=MIN(actual_global_radiation /  &
                     clear_sky_solar_radiation, 1.0)
         ELSE
             relative_shortwave_radiation=1.0
         END IF
-        shortwave_radiation = (1.0 - reference_albedo) * global_radiation
+        shortwave_radiation = (1.0 - reference_albedo) *  &
+                actual_global_radiation
         longwave_radiation = bolzmann_constant * (( ((min_air_temperature +  &
                 273.16) ** 4.0) +  ((max_air_temperature + 273.16) ** 4.0)) / 2.0) *  &
                 (1.35 * relative_shortwave_radiation - 0.35) * (0.34 - (0.14 *  &

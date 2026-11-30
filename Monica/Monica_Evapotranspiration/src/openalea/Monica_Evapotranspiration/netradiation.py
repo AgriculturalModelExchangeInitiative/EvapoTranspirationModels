@@ -10,7 +10,7 @@ import numpy
 #%%CyML Model Begin%%
 def model_netradiation(height_nn:float,
          reference_albedo:float,
-         global_radiation:float,
+         actual_global_radiation:float,
          max_air_temperature:float,
          min_air_temperature:float,
          extraterrestrial_radiation:float,
@@ -45,10 +45,10 @@ def model_netradiation(height_nn:float,
                                ** min : 0
                                ** default : 0
                                ** unit : dimensionless
-                 * name: global_radiation
-                               ** description : global radiation
+                 * name: actual_global_radiation
+                               ** description : global radiation (measured or estimated from sunshine hours, see Radiation)
                                ** inputtype : variable
-                               ** variablecategory : exogenous
+                               ** variablecategory : auxiliary
                                ** datatype : DOUBLE
                                ** max : 50
                                ** min : 0
@@ -104,10 +104,10 @@ def model_netradiation(height_nn:float,
     clear_sky_solar_radiation:float
     clear_sky_solar_radiation = (0.75 + (0.00002 * height_nn)) * extraterrestrial_radiation
     relative_shortwave_radiation:float
-    relative_shortwave_radiation = min(global_radiation / clear_sky_solar_radiation, 1.0) if clear_sky_solar_radiation > 0.0 else 1.0
+    relative_shortwave_radiation = min(actual_global_radiation / clear_sky_solar_radiation, 1.0) if clear_sky_solar_radiation > 0.0 else 1.0
     bolzmann_constant:float = 0.0000000049
     shortwave_radiation:float
-    shortwave_radiation = (1.0 - reference_albedo) * global_radiation
+    shortwave_radiation = (1.0 - reference_albedo) * actual_global_radiation
     longwave_radiation:float
     longwave_radiation = bolzmann_constant * ((pow(min_air_temperature + 273.16, 4.0) + pow(max_air_temperature + 273.16, 4.0)) / 2.0) * (1.35 * relative_shortwave_radiation - 0.35) * (0.34 - (0.14 * sqrt(vapor_pressure)))
     net_radiation = shortwave_radiation - longwave_radiation

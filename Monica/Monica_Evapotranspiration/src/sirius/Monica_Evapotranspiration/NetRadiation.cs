@@ -51,10 +51,10 @@ namespace SiriusQualityET.Strategies
             //Inputs
             List<PropertyDescription> _inputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd1 = new PropertyDescription();
-            pd1.DomainClassType = typeof(SiriusQualityET.DomainClass.ETExogenous);
-            pd1.PropertyName = "global_radiation";
-            pd1.PropertyType = (SiriusQualityET.DomainClass.ETExogenousVarInfo.global_radiation).ValueType.TypeForCurrentValue;
-            pd1.PropertyVarInfo =(SiriusQualityET.DomainClass.ETExogenousVarInfo.global_radiation);
+            pd1.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
+            pd1.PropertyName = "actual_global_radiation";
+            pd1.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
+            pd1.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation);
             _inputs0_0.Add(pd1);
             PropertyDescription pd2 = new PropertyDescription();
             pd2.DomainClassType = typeof(SiriusQualityET.DomainClass.ETExogenous);
@@ -248,15 +248,15 @@ namespace SiriusQualityET.Strategies
             try
             {
                 //Set current values of the inputs to the static VarInfo representing the inputs properties of the domain classes
-                SiriusQualityET.DomainClass.ETExogenousVarInfo.global_radiation.CurrentValue=ex.global_radiation;
+                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
                 SiriusQualityET.DomainClass.ETExogenousVarInfo.max_air_temperature.CurrentValue=ex.max_air_temperature;
                 SiriusQualityET.DomainClass.ETExogenousVarInfo.min_air_temperature.CurrentValue=ex.min_air_temperature;
                 SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
                 SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.vapor_pressure.CurrentValue=a.vapor_pressure;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r1 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETExogenousVarInfo.global_radiation);
-                if(r1.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETExogenousVarInfo.global_radiation.ValueType)){prc.AddCondition(r1);}
+                RangeBasedCondition r1 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation);
+                if(r1.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r1);}
                 RangeBasedCondition r2 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETExogenousVarInfo.max_air_temperature);
                 if(r2.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETExogenousVarInfo.max_air_temperature.ValueType)){prc.AddCondition(r2);}
                 RangeBasedCondition r3 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETExogenousVarInfo.min_air_temperature);
@@ -337,10 +337,10 @@ namespace SiriusQualityET.Strategies
     //                          ** min : 0
     //                          ** default : 0
     //                          ** unit : dimensionless
-    //            * name: global_radiation
-    //                          ** description : global radiation
+    //            * name: actual_global_radiation
+    //                          ** description : global radiation (measured or estimated from sunshine hours, see Radiation)
     //                          ** inputtype : variable
-    //                          ** variablecategory : exogenous
+    //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
     //                          ** max : 50
     //                          ** min : 0
@@ -390,7 +390,7 @@ namespace SiriusQualityET.Strategies
     //                          ** max : 
     //                          ** min : 0
     //                          ** unit : MJ/m2
-            double global_radiation = ex.global_radiation;
+            double actual_global_radiation = a.actual_global_radiation;
             double max_air_temperature = ex.max_air_temperature;
             double min_air_temperature = ex.min_air_temperature;
             double extraterrestrial_radiation = a.extraterrestrial_radiation;
@@ -399,10 +399,10 @@ namespace SiriusQualityET.Strategies
             double clear_sky_solar_radiation;
             clear_sky_solar_radiation = (0.75 + (0.00002 * height_nn)) * extraterrestrial_radiation;
             double relative_shortwave_radiation;
-            relative_shortwave_radiation = clear_sky_solar_radiation > 0.0 ? Math.Min(global_radiation / clear_sky_solar_radiation, 1.0) : 1.0;
+            relative_shortwave_radiation = clear_sky_solar_radiation > 0.0 ? Math.Min(actual_global_radiation / clear_sky_solar_radiation, 1.0) : 1.0;
             double bolzmann_constant = 0.0000000049;
             double shortwave_radiation;
-            shortwave_radiation = (1.0 - reference_albedo) * global_radiation;
+            shortwave_radiation = (1.0 - reference_albedo) * actual_global_radiation;
             double longwave_radiation;
             longwave_radiation = bolzmann_constant * ((Math.Pow(min_air_temperature + 273.16, 4.0) + Math.Pow(max_air_temperature + 273.16, 4.0)) / 2.0) * (1.35 * relative_shortwave_radiation - 0.35) * (0.34 - (0.14 * Math.Sqrt(vapor_pressure)));
             net_radiation = shortwave_radiation - longwave_radiation;
