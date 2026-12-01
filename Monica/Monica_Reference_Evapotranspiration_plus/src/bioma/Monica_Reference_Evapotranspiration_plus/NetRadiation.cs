@@ -10,10 +10,10 @@ using System.Reflection;
 using VarInfo=CRA.ModelLayer.Core.VarInfo;
 using Preconditions=CRA.ModelLayer.Core.Preconditions;
 using CRA.AgroManagement;       
-using AMEIRefETplus.DomainClass;
-namespace AMEIRefETplus.Strategies
+using AMEIRefETPlus.DomainClass;
+namespace AMEIRefETPlus.Strategies
 {
-    public class NetRadiation : IStrategyAMEIRefETplus
+    public class NetRadiation : IStrategyAMEIRefETPlus
     {
         public NetRadiation()
         {
@@ -51,44 +51,44 @@ namespace AMEIRefETplus.Strategies
             //Inputs
             List<PropertyDescription> _inputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd1 = new PropertyDescription();
-            pd1.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd1.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd1.PropertyName = "actual_global_radiation";
-            pd1.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
-            pd1.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation);
+            pd1.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
+            pd1.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation);
             _inputs0_0.Add(pd1);
             PropertyDescription pd2 = new PropertyDescription();
-            pd2.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusExogenous);
+            pd2.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous);
             pd2.PropertyName = "max_air_temperature";
-            pd2.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.max_air_temperature).ValueType.TypeForCurrentValue;
-            pd2.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.max_air_temperature);
+            pd2.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.max_air_temperature).ValueType.TypeForCurrentValue;
+            pd2.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.max_air_temperature);
             _inputs0_0.Add(pd2);
             PropertyDescription pd3 = new PropertyDescription();
-            pd3.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusExogenous);
+            pd3.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous);
             pd3.PropertyName = "min_air_temperature";
-            pd3.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.min_air_temperature).ValueType.TypeForCurrentValue;
-            pd3.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.min_air_temperature);
+            pd3.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.min_air_temperature).ValueType.TypeForCurrentValue;
+            pd3.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.min_air_temperature);
             _inputs0_0.Add(pd3);
             PropertyDescription pd4 = new PropertyDescription();
-            pd4.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd4.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd4.PropertyName = "extraterrestrial_radiation";
-            pd4.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation).ValueType.TypeForCurrentValue;
-            pd4.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation);
+            pd4.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation).ValueType.TypeForCurrentValue;
+            pd4.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation);
             _inputs0_0.Add(pd4);
             PropertyDescription pd5 = new PropertyDescription();
-            pd5.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd5.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd5.PropertyName = "vapor_pressure";
-            pd5.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.vapor_pressure).ValueType.TypeForCurrentValue;
-            pd5.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.vapor_pressure);
+            pd5.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.vapor_pressure).ValueType.TypeForCurrentValue;
+            pd5.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.vapor_pressure);
             _inputs0_0.Add(pd5);
             mo0_0.Inputs=_inputs0_0;
 
             //Outputs
             List<PropertyDescription> _outputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd6 = new PropertyDescription();
-            pd6.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd6.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd6.PropertyName = "net_radiation";
-            pd6.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.net_radiation).ValueType.TypeForCurrentValue;
-            pd6.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.net_radiation);
+            pd6.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.net_radiation).ValueType.TypeForCurrentValue;
+            pd6.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.net_radiation);
             _outputs0_0.Add(pd6);
             mo0_0.Outputs=_outputs0_0;
             //Associated strategies
@@ -157,7 +157,7 @@ namespace AMEIRefETplus.Strategies
 
         public IEnumerable<Type> GetStrategyDomainClassesTypes()
         {
-            return new List<Type>() {  typeof(AMEIRefETplus.DomainClass.AMEIRefETplusState),  typeof(AMEIRefETplus.DomainClass.AMEIRefETplusState), typeof(AMEIRefETplus.DomainClass.AMEIRefETplusRate), typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary), typeof(AMEIRefETplus.DomainClass.AMEIRefETplusExogenous)};
+            return new List<Type>() {  typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusState),  typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusState), typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusRate), typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary), typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous)};
         }
 
         // Getter and setters for the value of the parameters of the strategy. The actual parameters are stored into the ModelingOptionsManager of the strategy.
@@ -224,59 +224,59 @@ namespace AMEIRefETplus.Strategies
             get { return _reference_albedoVarInfo;} 
         }
 
-        public string TestPostConditions(AMEIRefETplus.DomainClass.AMEIRefETplusState s,AMEIRefETplus.DomainClass.AMEIRefETplusState s1,AMEIRefETplus.DomainClass.AMEIRefETplusRate r,AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary a,AMEIRefETplus.DomainClass.AMEIRefETplusExogenous ex,string callID)
+        public string TestPostConditions(AMEIRefETPlus.DomainClass.AMEIRefETPlusState s,AMEIRefETPlus.DomainClass.AMEIRefETPlusState s1,AMEIRefETPlus.DomainClass.AMEIRefETPlusRate r,AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary a,AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the outputs to the static VarInfo representing the output properties of the domain classes
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.net_radiation.CurrentValue=a.net_radiation;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.net_radiation.CurrentValue=a.net_radiation;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r8 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.net_radiation);
-                if(r8.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.net_radiation.ValueType)){prc.AddCondition(r8);}
+                RangeBasedCondition r8 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.net_radiation);
+                if(r8.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.net_radiation.ValueType)){prc.AddCondition(r8);}
                 string postConditionsResult = pre.VerifyPostconditions(prc, callID); if (!string.IsNullOrEmpty(postConditionsResult)) { pre.TestsOut(postConditionsResult, true, "PostConditions errors in strategy " + this.GetType().Name); } return postConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = ".AMEIRefETplus, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
+                string msg = ".AMEIRefETPlus, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public string TestPreConditions(AMEIRefETplus.DomainClass.AMEIRefETplusState s,AMEIRefETplus.DomainClass.AMEIRefETplusState s1,AMEIRefETplus.DomainClass.AMEIRefETplusRate r,AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary a,AMEIRefETplus.DomainClass.AMEIRefETplusExogenous ex,string callID)
+        public string TestPreConditions(AMEIRefETPlus.DomainClass.AMEIRefETPlusState s,AMEIRefETPlus.DomainClass.AMEIRefETPlusState s1,AMEIRefETPlus.DomainClass.AMEIRefETPlusRate r,AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary a,AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the inputs to the static VarInfo representing the inputs properties of the domain classes
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
-                AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.max_air_temperature.CurrentValue=ex.max_air_temperature;
-                AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.min_air_temperature.CurrentValue=ex.min_air_temperature;
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.vapor_pressure.CurrentValue=a.vapor_pressure;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.max_air_temperature.CurrentValue=ex.max_air_temperature;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.min_air_temperature.CurrentValue=ex.min_air_temperature;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.vapor_pressure.CurrentValue=a.vapor_pressure;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r1 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation);
-                if(r1.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r1);}
-                RangeBasedCondition r2 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.max_air_temperature);
-                if(r2.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.max_air_temperature.ValueType)){prc.AddCondition(r2);}
-                RangeBasedCondition r3 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.min_air_temperature);
-                if(r3.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.min_air_temperature.ValueType)){prc.AddCondition(r3);}
-                RangeBasedCondition r4 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation);
-                if(r4.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r4);}
-                RangeBasedCondition r5 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.vapor_pressure);
-                if(r5.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.vapor_pressure.ValueType)){prc.AddCondition(r5);}
+                RangeBasedCondition r1 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation);
+                if(r1.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r1);}
+                RangeBasedCondition r2 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.max_air_temperature);
+                if(r2.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.max_air_temperature.ValueType)){prc.AddCondition(r2);}
+                RangeBasedCondition r3 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.min_air_temperature);
+                if(r3.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.min_air_temperature.ValueType)){prc.AddCondition(r3);}
+                RangeBasedCondition r4 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation);
+                if(r4.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r4);}
+                RangeBasedCondition r5 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.vapor_pressure);
+                if(r5.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.vapor_pressure.ValueType)){prc.AddCondition(r5);}
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("height_nn")));
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("reference_albedo")));
                 string preConditionsResult = pre.VerifyPreconditions(prc, callID); if (!string.IsNullOrEmpty(preConditionsResult)) { pre.TestsOut(preConditionsResult, true, "PreConditions errors in strategy " + this.GetType().Name); } return preConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = ".AMEIRefETplus, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
+                string msg = ".AMEIRefETPlus, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public void Estimate(AMEIRefETplus.DomainClass.AMEIRefETplusState s,AMEIRefETplus.DomainClass.AMEIRefETplusState s1,AMEIRefETplus.DomainClass.AMEIRefETplusRate r,AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary a,AMEIRefETplus.DomainClass.AMEIRefETplusExogenous ex)
+        public void Estimate(AMEIRefETPlus.DomainClass.AMEIRefETPlusState s,AMEIRefETPlus.DomainClass.AMEIRefETPlusState s1,AMEIRefETPlus.DomainClass.AMEIRefETPlusRate r,AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary a,AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous ex)
         {
             try
             {
@@ -284,12 +284,12 @@ namespace AMEIRefETplus.Strategies
             }
             catch (Exception exception)
             {
-                string msg = "Error in component AMEIRefETplus, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
+                string msg = "Error in component AMEIRefETPlus, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
                 throw new Exception(msg, exception);
             }
         }
 
-        private void CalculateModel(AMEIRefETplus.DomainClass.AMEIRefETplusState s, AMEIRefETplus.DomainClass.AMEIRefETplusState s1, AMEIRefETplus.DomainClass.AMEIRefETplusRate r, AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary a, AMEIRefETplus.DomainClass.AMEIRefETplusExogenous ex)
+        private void CalculateModel(AMEIRefETPlus.DomainClass.AMEIRefETPlusState s, AMEIRefETPlus.DomainClass.AMEIRefETPlusState s1, AMEIRefETPlus.DomainClass.AMEIRefETPlusRate r, AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary a, AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous ex)
         {
             double actual_global_radiation = a.actual_global_radiation;
             double max_air_temperature = ex.max_air_temperature;

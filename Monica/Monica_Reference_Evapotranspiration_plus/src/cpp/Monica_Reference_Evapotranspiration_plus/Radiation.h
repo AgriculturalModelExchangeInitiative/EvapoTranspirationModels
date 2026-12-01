@@ -5,10 +5,10 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include "AMEIRefETplusState.h"
-#include "AMEIRefETplusRate.h"
-#include "AMEIRefETplusAuxiliary.h"
-#include "AMEIRefETplusExogenous.h"
+#include "AMEIRefETPlusState.h"
+#include "AMEIRefETPlusRate.h"
+#include "AMEIRefETPlusAuxiliary.h"
+#include "AMEIRefETPlusExogenous.h"
 namespace Monica_Reference_Evapotranspiration_plus {
 class Radiation
 {
@@ -16,7 +16,7 @@ class Radiation
         double latitude ;
     public:
         Radiation();
-        void Calculate_Model(AMEIRefETplusState &s, AMEIRefETplusState &s1, AMEIRefETplusRate &r, AMEIRefETplusAuxiliary &a, AMEIRefETplusExogenous &ex);
+        void Calculate_Model(AMEIRefETPlusState &s, AMEIRefETPlusState &s1, AMEIRefETPlusRate &r, AMEIRefETPlusAuxiliary &a, AMEIRefETPlusExogenous &ex);
         double bound(double lower, double value, double upper);
         std::tuple<double,double,double> calc_declinations(double latitude, int julian_day);
         double calc_astronomic_daylength(double latitude, int julian_day);

@@ -55,7 +55,7 @@ public class SaturationVaporPressureDeficit
     /// <summary>
     /// Algorithm of the SaturationVaporPressureDeficit component
     /// </summary>
-    public void  CalculateModel(AMEIRefETplusState s, AMEIRefETplusState s1, AMEIRefETplusRate r, AMEIRefETplusAuxiliary a, AMEIRefETplusExogenous ex)
+    public void  CalculateModel(AMEIRefETPlusState s, AMEIRefETPlusState s1, AMEIRefETPlusRate r, AMEIRefETPlusAuxiliary a, AMEIRefETPlusExogenous ex)
     {
         double saturated_vapor_pressure = a.saturated_vapor_pressure;
         double vapor_pressure = a.vapor_pressure;

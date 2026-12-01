@@ -10,10 +10,10 @@ using System.Reflection;
 using VarInfo=CRA.ModelLayer.Core.VarInfo;
 using Preconditions=CRA.ModelLayer.Core.Preconditions;
 using CRA.AgroManagement;       
-using AMEIRefETplus.DomainClass;
-namespace AMEIRefETplus.Strategies
+using AMEIRefETPlus.DomainClass;
+namespace AMEIRefETPlus.Strategies
 {
-    public class Radiation : IStrategyAMEIRefETplus
+    public class Radiation : IStrategyAMEIRefETPlus
     {
         public Radiation()
         {
@@ -38,80 +38,80 @@ namespace AMEIRefETplus.Strategies
             //Inputs
             List<PropertyDescription> _inputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd1 = new PropertyDescription();
-            pd1.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusExogenous);
+            pd1.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous);
             pd1.PropertyName = "global_radiation";
-            pd1.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.global_radiation).ValueType.TypeForCurrentValue;
-            pd1.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.global_radiation);
+            pd1.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.global_radiation).ValueType.TypeForCurrentValue;
+            pd1.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.global_radiation);
             _inputs0_0.Add(pd1);
             PropertyDescription pd2 = new PropertyDescription();
-            pd2.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusExogenous);
+            pd2.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous);
             pd2.PropertyName = "julian_day";
-            pd2.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.julian_day).ValueType.TypeForCurrentValue;
-            pd2.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.julian_day);
+            pd2.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.julian_day).ValueType.TypeForCurrentValue;
+            pd2.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.julian_day);
             _inputs0_0.Add(pd2);
             PropertyDescription pd3 = new PropertyDescription();
-            pd3.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusExogenous);
+            pd3.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous);
             pd3.PropertyName = "sunshine_hours";
-            pd3.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.sunshine_hours).ValueType.TypeForCurrentValue;
-            pd3.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.sunshine_hours);
+            pd3.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.sunshine_hours).ValueType.TypeForCurrentValue;
+            pd3.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.sunshine_hours);
             _inputs0_0.Add(pd3);
             mo0_0.Inputs=_inputs0_0;
 
             //Outputs
             List<PropertyDescription> _outputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd4 = new PropertyDescription();
-            pd4.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd4.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd4.PropertyName = "declination";
-            pd4.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.declination).ValueType.TypeForCurrentValue;
-            pd4.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.declination);
+            pd4.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.declination).ValueType.TypeForCurrentValue;
+            pd4.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.declination);
             _outputs0_0.Add(pd4);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd5 = new PropertyDescription();
-            pd5.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd5.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd5.PropertyName = "astronomic_daylength";
-            pd5.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.astronomic_daylength).ValueType.TypeForCurrentValue;
-            pd5.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.astronomic_daylength);
+            pd5.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.astronomic_daylength).ValueType.TypeForCurrentValue;
+            pd5.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.astronomic_daylength);
             _outputs0_0.Add(pd5);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd6 = new PropertyDescription();
-            pd6.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd6.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd6.PropertyName = "effective_daylength";
-            pd6.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.effective_daylength).ValueType.TypeForCurrentValue;
-            pd6.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.effective_daylength);
+            pd6.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.effective_daylength).ValueType.TypeForCurrentValue;
+            pd6.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.effective_daylength);
             _outputs0_0.Add(pd6);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd7 = new PropertyDescription();
-            pd7.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd7.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd7.PropertyName = "photoperiodic_daylength";
-            pd7.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.photoperiodic_daylength).ValueType.TypeForCurrentValue;
-            pd7.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.photoperiodic_daylength);
+            pd7.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.photoperiodic_daylength).ValueType.TypeForCurrentValue;
+            pd7.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.photoperiodic_daylength);
             _outputs0_0.Add(pd7);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd8 = new PropertyDescription();
-            pd8.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd8.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd8.PropertyName = "actual_global_radiation";
-            pd8.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
-            pd8.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation);
+            pd8.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
+            pd8.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation);
             _outputs0_0.Add(pd8);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd9 = new PropertyDescription();
-            pd9.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd9.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd9.PropertyName = "extraterrestrial_radiation";
-            pd9.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation).ValueType.TypeForCurrentValue;
-            pd9.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation);
+            pd9.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation).ValueType.TypeForCurrentValue;
+            pd9.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation);
             _outputs0_0.Add(pd9);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd10 = new PropertyDescription();
-            pd10.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd10.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd10.PropertyName = "clear_day_radiation";
-            pd10.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.clear_day_radiation).ValueType.TypeForCurrentValue;
-            pd10.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.clear_day_radiation);
+            pd10.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.clear_day_radiation).ValueType.TypeForCurrentValue;
+            pd10.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.clear_day_radiation);
             _outputs0_0.Add(pd10);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd11 = new PropertyDescription();
-            pd11.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd11.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd11.PropertyName = "overcast_day_radiation";
-            pd11.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.overcast_day_radiation).ValueType.TypeForCurrentValue;
-            pd11.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.overcast_day_radiation);
+            pd11.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.overcast_day_radiation).ValueType.TypeForCurrentValue;
+            pd11.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.overcast_day_radiation);
             _outputs0_0.Add(pd11);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd12 = new PropertyDescription();
-            pd12.DomainClassType = typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd12.DomainClassType = typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd12.PropertyName = "phot_act_radiation_mean";
-            pd12.PropertyType = (AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.phot_act_radiation_mean).ValueType.TypeForCurrentValue;
-            pd12.PropertyVarInfo =(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.phot_act_radiation_mean);
+            pd12.PropertyType = (AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.phot_act_radiation_mean).ValueType.TypeForCurrentValue;
+            pd12.PropertyVarInfo =(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.phot_act_radiation_mean);
             _outputs0_0.Add(pd12);
             mo0_0.Outputs=_outputs0_0;
             //Associated strategies
@@ -180,7 +180,7 @@ namespace AMEIRefETplus.Strategies
 
         public IEnumerable<Type> GetStrategyDomainClassesTypes()
         {
-            return new List<Type>() {  typeof(AMEIRefETplus.DomainClass.AMEIRefETplusState),  typeof(AMEIRefETplus.DomainClass.AMEIRefETplusState), typeof(AMEIRefETplus.DomainClass.AMEIRefETplusRate), typeof(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary), typeof(AMEIRefETplus.DomainClass.AMEIRefETplusExogenous)};
+            return new List<Type>() {  typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusState),  typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusState), typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusRate), typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary), typeof(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous)};
         }
 
         // Getter and setters for the value of the parameters of the strategy. The actual parameters are stored into the ModelingOptionsManager of the strategy.
@@ -221,76 +221,76 @@ namespace AMEIRefETplus.Strategies
             get { return _latitudeVarInfo;} 
         }
 
-        public string TestPostConditions(AMEIRefETplus.DomainClass.AMEIRefETplusState s,AMEIRefETplus.DomainClass.AMEIRefETplusState s1,AMEIRefETplus.DomainClass.AMEIRefETplusRate r,AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary a,AMEIRefETplus.DomainClass.AMEIRefETplusExogenous ex,string callID)
+        public string TestPostConditions(AMEIRefETPlus.DomainClass.AMEIRefETPlusState s,AMEIRefETPlus.DomainClass.AMEIRefETPlusState s1,AMEIRefETPlus.DomainClass.AMEIRefETPlusRate r,AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary a,AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the outputs to the static VarInfo representing the output properties of the domain classes
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.declination.CurrentValue=a.declination;
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.astronomic_daylength.CurrentValue=a.astronomic_daylength;
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.effective_daylength.CurrentValue=a.effective_daylength;
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.photoperiodic_daylength.CurrentValue=a.photoperiodic_daylength;
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.clear_day_radiation.CurrentValue=a.clear_day_radiation;
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.overcast_day_radiation.CurrentValue=a.overcast_day_radiation;
-                AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.phot_act_radiation_mean.CurrentValue=a.phot_act_radiation_mean;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.declination.CurrentValue=a.declination;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.astronomic_daylength.CurrentValue=a.astronomic_daylength;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.effective_daylength.CurrentValue=a.effective_daylength;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.photoperiodic_daylength.CurrentValue=a.photoperiodic_daylength;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.clear_day_radiation.CurrentValue=a.clear_day_radiation;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.overcast_day_radiation.CurrentValue=a.overcast_day_radiation;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.phot_act_radiation_mean.CurrentValue=a.phot_act_radiation_mean;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r5 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.declination);
-                if(r5.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.declination.ValueType)){prc.AddCondition(r5);}
-                RangeBasedCondition r6 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.astronomic_daylength);
-                if(r6.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.astronomic_daylength.ValueType)){prc.AddCondition(r6);}
-                RangeBasedCondition r7 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.effective_daylength);
-                if(r7.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.effective_daylength.ValueType)){prc.AddCondition(r7);}
-                RangeBasedCondition r8 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.photoperiodic_daylength);
-                if(r8.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.photoperiodic_daylength.ValueType)){prc.AddCondition(r8);}
-                RangeBasedCondition r9 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation);
-                if(r9.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r9);}
-                RangeBasedCondition r10 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation);
-                if(r10.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r10);}
-                RangeBasedCondition r11 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.clear_day_radiation);
-                if(r11.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.clear_day_radiation.ValueType)){prc.AddCondition(r11);}
-                RangeBasedCondition r12 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.overcast_day_radiation);
-                if(r12.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.overcast_day_radiation.ValueType)){prc.AddCondition(r12);}
-                RangeBasedCondition r13 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.phot_act_radiation_mean);
-                if(r13.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.phot_act_radiation_mean.ValueType)){prc.AddCondition(r13);}
+                RangeBasedCondition r5 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.declination);
+                if(r5.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.declination.ValueType)){prc.AddCondition(r5);}
+                RangeBasedCondition r6 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.astronomic_daylength);
+                if(r6.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.astronomic_daylength.ValueType)){prc.AddCondition(r6);}
+                RangeBasedCondition r7 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.effective_daylength);
+                if(r7.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.effective_daylength.ValueType)){prc.AddCondition(r7);}
+                RangeBasedCondition r8 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.photoperiodic_daylength);
+                if(r8.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.photoperiodic_daylength.ValueType)){prc.AddCondition(r8);}
+                RangeBasedCondition r9 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation);
+                if(r9.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r9);}
+                RangeBasedCondition r10 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation);
+                if(r10.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r10);}
+                RangeBasedCondition r11 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.clear_day_radiation);
+                if(r11.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.clear_day_radiation.ValueType)){prc.AddCondition(r11);}
+                RangeBasedCondition r12 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.overcast_day_radiation);
+                if(r12.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.overcast_day_radiation.ValueType)){prc.AddCondition(r12);}
+                RangeBasedCondition r13 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.phot_act_radiation_mean);
+                if(r13.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.phot_act_radiation_mean.ValueType)){prc.AddCondition(r13);}
                 string postConditionsResult = pre.VerifyPostconditions(prc, callID); if (!string.IsNullOrEmpty(postConditionsResult)) { pre.TestsOut(postConditionsResult, true, "PostConditions errors in strategy " + this.GetType().Name); } return postConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = ".AMEIRefETplus, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
+                string msg = ".AMEIRefETPlus, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public string TestPreConditions(AMEIRefETplus.DomainClass.AMEIRefETplusState s,AMEIRefETplus.DomainClass.AMEIRefETplusState s1,AMEIRefETplus.DomainClass.AMEIRefETplusRate r,AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary a,AMEIRefETplus.DomainClass.AMEIRefETplusExogenous ex,string callID)
+        public string TestPreConditions(AMEIRefETPlus.DomainClass.AMEIRefETPlusState s,AMEIRefETPlus.DomainClass.AMEIRefETPlusState s1,AMEIRefETPlus.DomainClass.AMEIRefETPlusRate r,AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary a,AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the inputs to the static VarInfo representing the inputs properties of the domain classes
-                AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.global_radiation.CurrentValue=ex.global_radiation;
-                AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.julian_day.CurrentValue=ex.julian_day;
-                AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.sunshine_hours.CurrentValue=ex.sunshine_hours;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.global_radiation.CurrentValue=ex.global_radiation;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.julian_day.CurrentValue=ex.julian_day;
+                AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.sunshine_hours.CurrentValue=ex.sunshine_hours;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r1 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.global_radiation);
-                if(r1.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.global_radiation.ValueType)){prc.AddCondition(r1);}
-                RangeBasedCondition r2 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.julian_day);
-                if(r2.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.julian_day.ValueType)){prc.AddCondition(r2);}
-                RangeBasedCondition r3 = new RangeBasedCondition(AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.sunshine_hours);
-                if(r3.ApplicableVarInfoValueTypes.Contains( AMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.sunshine_hours.ValueType)){prc.AddCondition(r3);}
+                RangeBasedCondition r1 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.global_radiation);
+                if(r1.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.global_radiation.ValueType)){prc.AddCondition(r1);}
+                RangeBasedCondition r2 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.julian_day);
+                if(r2.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.julian_day.ValueType)){prc.AddCondition(r2);}
+                RangeBasedCondition r3 = new RangeBasedCondition(AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.sunshine_hours);
+                if(r3.ApplicableVarInfoValueTypes.Contains( AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.sunshine_hours.ValueType)){prc.AddCondition(r3);}
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("latitude")));
                 string preConditionsResult = pre.VerifyPreconditions(prc, callID); if (!string.IsNullOrEmpty(preConditionsResult)) { pre.TestsOut(preConditionsResult, true, "PreConditions errors in strategy " + this.GetType().Name); } return preConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = ".AMEIRefETplus, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
+                string msg = ".AMEIRefETPlus, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public void Estimate(AMEIRefETplus.DomainClass.AMEIRefETplusState s,AMEIRefETplus.DomainClass.AMEIRefETplusState s1,AMEIRefETplus.DomainClass.AMEIRefETplusRate r,AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary a,AMEIRefETplus.DomainClass.AMEIRefETplusExogenous ex)
+        public void Estimate(AMEIRefETPlus.DomainClass.AMEIRefETPlusState s,AMEIRefETPlus.DomainClass.AMEIRefETPlusState s1,AMEIRefETPlus.DomainClass.AMEIRefETPlusRate r,AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary a,AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous ex)
         {
             try
             {
@@ -298,12 +298,12 @@ namespace AMEIRefETplus.Strategies
             }
             catch (Exception exception)
             {
-                string msg = "Error in component AMEIRefETplus, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
+                string msg = "Error in component AMEIRefETPlus, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
                 throw new Exception(msg, exception);
             }
         }
 
-        private void CalculateModel(AMEIRefETplus.DomainClass.AMEIRefETplusState s, AMEIRefETplus.DomainClass.AMEIRefETplusState s1, AMEIRefETplus.DomainClass.AMEIRefETplusRate r, AMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary a, AMEIRefETplus.DomainClass.AMEIRefETplusExogenous ex)
+        private void CalculateModel(AMEIRefETPlus.DomainClass.AMEIRefETPlusState s, AMEIRefETPlus.DomainClass.AMEIRefETPlusState s1, AMEIRefETPlus.DomainClass.AMEIRefETPlusRate r, AMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary a, AMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous ex)
         {
             double global_radiation = ex.global_radiation;
             int julian_day = ex.julian_day;

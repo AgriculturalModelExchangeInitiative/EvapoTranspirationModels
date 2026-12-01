@@ -1,4 +1,4 @@
-from . import AMEIRefETplusComponent
+from . import AMEIRefETPlusComponent
 import pandas as pd
 import os
 
@@ -42,7 +42,7 @@ def simulation(datafile, vardata, params, init):
         wind_speed = t_wind_speed[i]
         wind_speed_height = t_wind_speed_height[i]
         stomata_resistance = t_stomata_resistance[i]
-        declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,actual_global_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean,reference_evapotranspiration= AMEIRefETplusComponent.model_ameirefetplus(latitude,global_radiation,julian_day,sunshine_hours,reference_albedo,height_nn,max_air_temperature,min_air_temperature,relative_humidity,latent_heat_of_vaporization,mean_air_temperature,wind_speed,wind_speed_height,stomata_resistance)
+        declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,actual_global_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean,reference_evapotranspiration= AMEIRefETPlusComponent.model_ameirefetplus(latitude,global_radiation,julian_day,sunshine_hours,reference_albedo,height_nn,max_air_temperature,min_air_temperature,relative_humidity,latent_heat_of_vaporization,mean_air_temperature,wind_speed,wind_speed_height,stomata_resistance)
 
         df_out.loc[i] = [declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,actual_global_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean,reference_evapotranspiration]
     df_out.insert(0, 'date', pd.to_datetime(df.year*10000 + df.month*100 + df.day, format='%Y%m%d'), True)

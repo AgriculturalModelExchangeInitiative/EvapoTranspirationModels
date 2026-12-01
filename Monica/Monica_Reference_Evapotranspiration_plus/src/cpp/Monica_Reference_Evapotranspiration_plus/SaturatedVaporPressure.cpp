@@ -12,7 +12,7 @@
 #include "SaturatedVaporPressure.h"
 using namespace Monica_Reference_Evapotranspiration_plus;
 SaturatedVaporPressure::SaturatedVaporPressure() {}
-void SaturatedVaporPressure::Calculate_Model(AMEIRefETplusState &s, AMEIRefETplusState &s1, AMEIRefETplusRate &r, AMEIRefETplusAuxiliary &a, AMEIRefETplusExogenous &ex)
+void SaturatedVaporPressure::Calculate_Model(AMEIRefETPlusState &s, AMEIRefETPlusState &s1, AMEIRefETPlusRate &r, AMEIRefETPlusAuxiliary &a, AMEIRefETPlusExogenous &ex)
 {
     //- Name: SaturatedVaporPressure -Version: 1, -Time step: 1
     //- Description:

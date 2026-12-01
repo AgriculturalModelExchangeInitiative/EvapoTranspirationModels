@@ -126,7 +126,7 @@ public class NetRadiation
     /// <summary>
     /// Algorithm of the NetRadiation component
     /// </summary>
-    public void  CalculateModel(AMEIRefETplusState s, AMEIRefETplusState s1, AMEIRefETplusRate r, AMEIRefETplusAuxiliary a, AMEIRefETplusExogenous ex)
+    public void  CalculateModel(AMEIRefETPlusState s, AMEIRefETPlusState s1, AMEIRefETPlusRate r, AMEIRefETPlusAuxiliary a, AMEIRefETPlusExogenous ex)
     {
         double actual_global_radiation = a.actual_global_radiation;
         double max_air_temperature = ex.max_air_temperature;

@@ -15,7 +15,7 @@ double ReferenceEvapotranspiration::getheight_nn() { return this->height_nn; }
 double ReferenceEvapotranspiration::getlatent_heat_of_vaporization() { return this->latent_heat_of_vaporization; }
 void ReferenceEvapotranspiration::setheight_nn(double _height_nn) { this->height_nn = _height_nn; }
 void ReferenceEvapotranspiration::setlatent_heat_of_vaporization(double _latent_heat_of_vaporization) { this->latent_heat_of_vaporization = _latent_heat_of_vaporization; }
-void ReferenceEvapotranspiration::Calculate_Model(AMEIRefETplusState &s, AMEIRefETplusState &s1, AMEIRefETplusRate &r, AMEIRefETplusAuxiliary &a, AMEIRefETplusExogenous &ex)
+void ReferenceEvapotranspiration::Calculate_Model(AMEIRefETPlusState &s, AMEIRefETPlusState &s1, AMEIRefETPlusRate &r, AMEIRefETPlusAuxiliary &a, AMEIRefETPlusExogenous &ex)
 {
     //- Name: ReferenceEvapotranspiration -Version: 1, -Time step: 1
     //- Description:

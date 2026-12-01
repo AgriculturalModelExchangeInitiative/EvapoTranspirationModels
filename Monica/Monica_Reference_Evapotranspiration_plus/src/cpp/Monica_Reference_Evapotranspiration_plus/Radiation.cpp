@@ -14,7 +14,7 @@ using namespace Monica_Reference_Evapotranspiration_plus;
 Radiation::Radiation() {}
 double Radiation::getlatitude() { return this->latitude; }
 void Radiation::setlatitude(double _latitude) { this->latitude = _latitude; }
-void Radiation::Calculate_Model(AMEIRefETplusState &s, AMEIRefETplusState &s1, AMEIRefETplusRate &r, AMEIRefETplusAuxiliary &a, AMEIRefETplusExogenous &ex)
+void Radiation::Calculate_Model(AMEIRefETPlusState &s, AMEIRefETPlusState &s1, AMEIRefETPlusRate &r, AMEIRefETPlusAuxiliary &a, AMEIRefETPlusExogenous &ex)
 {
     //- Name: Radiation -Version: 1, -Time step: 1
     //- Description:

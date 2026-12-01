@@ -141,7 +141,7 @@ public class ReferenceEvapotranspiration
     /// <summary>
     /// Algorithm of the ReferenceEvapotranspiration component
     /// </summary>
-    public void  CalculateModel(AMEIRefETplusState s, AMEIRefETplusState s1, AMEIRefETplusRate r, AMEIRefETplusAuxiliary a, AMEIRefETplusExogenous ex)
+    public void  CalculateModel(AMEIRefETPlusState s, AMEIRefETPlusState s1, AMEIRefETPlusRate r, AMEIRefETPlusAuxiliary a, AMEIRefETPlusExogenous ex)
     {
         double mean_air_temperature = ex.mean_air_temperature;
         double wind_speed = ex.wind_speed;

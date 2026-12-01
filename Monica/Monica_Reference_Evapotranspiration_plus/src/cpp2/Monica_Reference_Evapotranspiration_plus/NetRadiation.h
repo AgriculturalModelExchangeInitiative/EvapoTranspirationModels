@@ -5,10 +5,10 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include "AMEIRefETplusState.h"
-#include "AMEIRefETplusRate.h"
-#include "AMEIRefETplusAuxiliary.h"
-#include "AMEIRefETplusExogenous.h"
+#include "AMEIRefETPlusState.h"
+#include "AMEIRefETPlusRate.h"
+#include "AMEIRefETPlusAuxiliary.h"
+#include "AMEIRefETPlusExogenous.h"
 namespace Monica_Reference_Evapotranspiration_plus {
 class NetRadiation
 {
@@ -18,7 +18,7 @@ private:
 public:
     NetRadiation();
 
-    void Calculate_Model(AMEIRefETplusState &s, AMEIRefETplusState &s1, AMEIRefETplusRate &r, AMEIRefETplusAuxiliary &a, AMEIRefETplusExogenous &ex);
+    void Calculate_Model(AMEIRefETPlusState &s, AMEIRefETPlusState &s1, AMEIRefETPlusRate &r, AMEIRefETPlusAuxiliary &a, AMEIRefETPlusExogenous &ex);
 
     double getheight_nn();
     void setheight_nn(double _height_nn);

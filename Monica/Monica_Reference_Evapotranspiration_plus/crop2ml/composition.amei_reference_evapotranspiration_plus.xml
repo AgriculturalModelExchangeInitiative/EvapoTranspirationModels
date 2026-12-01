@@ -2,8 +2,8 @@
 <!DOCTYPE ModelComposition PUBLIC " "
     "https://raw.githubusercontent.com/AgriculturalModelExchangeInitiative/crop2ml/master/ModelComposition.dtd">
 <ModelComposition
-    id="Monica_Evapotranspiration.AMEIRefETplus"
-    name="AMEIRefETplus"
+    id="Monica_Evapotranspiration.AMEIRefETPlus"
+    name="AMEIRefETPlus"
     version="1"
     timestep="1"
 >
