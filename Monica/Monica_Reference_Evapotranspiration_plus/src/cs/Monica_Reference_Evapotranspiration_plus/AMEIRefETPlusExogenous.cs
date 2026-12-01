@@ -1,0 +1,83 @@
+using System;
+using System.Collections.Generic;
+
+public class AMEIRefETPlusExogenous 
+{
+    private double _global_radiation;
+    private int _julian_day;
+    private double _sunshine_hours;
+    private double _max_air_temperature;
+    private double _min_air_temperature;
+    private double _relative_humidity;
+    private double _mean_air_temperature;
+    private double _wind_speed;
+    private double _wind_speed_height;
+    
+    /// <summary>
+    /// Constructor of the AMEIRefETPlusExogenous component")
+    /// </summary>  
+    public AMEIRefETPlusExogenous() { }
+    
+    
+    public AMEIRefETPlusExogenous(AMEIRefETPlusExogenous toCopy, bool copyAll) // copy constructor 
+    {
+        if (copyAll)
+        {
+    
+            global_radiation = toCopy.global_radiation;
+            julian_day = toCopy.julian_day;
+            sunshine_hours = toCopy.sunshine_hours;
+            max_air_temperature = toCopy.max_air_temperature;
+            min_air_temperature = toCopy.min_air_temperature;
+            relative_humidity = toCopy.relative_humidity;
+            mean_air_temperature = toCopy.mean_air_temperature;
+            wind_speed = toCopy.wind_speed;
+            wind_speed_height = toCopy.wind_speed_height;
+        }
+    }
+    public double global_radiation
+    {
+        get { return this._global_radiation; }
+        set { this._global_radiation= value; } 
+    }
+    public int julian_day
+    {
+        get { return this._julian_day; }
+        set { this._julian_day= value; } 
+    }
+    public double sunshine_hours
+    {
+        get { return this._sunshine_hours; }
+        set { this._sunshine_hours= value; } 
+    }
+    public double max_air_temperature
+    {
+        get { return this._max_air_temperature; }
+        set { this._max_air_temperature= value; } 
+    }
+    public double min_air_temperature
+    {
+        get { return this._min_air_temperature; }
+        set { this._min_air_temperature= value; } 
+    }
+    public double relative_humidity
+    {
+        get { return this._relative_humidity; }
+        set { this._relative_humidity= value; } 
+    }
+    public double mean_air_temperature
+    {
+        get { return this._mean_air_temperature; }
+        set { this._mean_air_temperature= value; } 
+    }
+    public double wind_speed
+    {
+        get { return this._wind_speed; }
+        set { this._wind_speed= value; } 
+    }
+    public double wind_speed_height
+    {
+        get { return this._wind_speed_height; }
+        set { this._wind_speed_height= value; } 
+    }
+}

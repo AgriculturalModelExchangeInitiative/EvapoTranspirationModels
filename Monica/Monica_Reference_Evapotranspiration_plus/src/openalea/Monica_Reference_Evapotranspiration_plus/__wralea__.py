@@ -1,6 +1,6 @@
 
 # -*- coding: latin-1 -*-
-# This file has been generated at Mon Nov 30 18:49:38 2026
+# This file has been generated at Tue Dec  1 09:43:46 2026
 
 from openalea.core import *
 
@@ -15,10 +15,10 @@ __institutes__ = ''
 __description__ = 'CropML Model library.'
 __url__ = 'http://crop2ml.org'
 __icon__ = ''
-__alias__ = ['AMEIRefETplus']
+__alias__ = ['AMEIRefETPlus']
 
 
-__all__ = ['radiation_model_radiation', 'netradiation_model_netradiation', 'saturatedvaporpressure_model_saturatedvaporpressure', 'saturationvaporpressuredeficit_model_saturationvaporpressuredeficit', 'referenceevapotranspiration_model_referenceevapotranspiration', 'AMEIRefETplus']
+__all__ = ['radiation_model_radiation', 'netradiation_model_netradiation', 'saturatedvaporpressure_model_saturatedvaporpressure', 'saturationvaporpressuredeficit_model_saturationvaporpressuredeficit', 'referenceevapotranspiration_model_referenceevapotranspiration', 'AMEIRefETPlus']
 
 
 
@@ -97,7 +97,7 @@ referenceevapotranspiration_model_referenceevapotranspiration = Factory(name='Re
 
 
 
-AMEIRefETplus = CompositeNodeFactory(name='AMEIRefETplus',
+AMEIRefETPlus = CompositeNodeFactory(name='AMEIRefETPlus',
                              description=('\n'
  '\n'
  '    AMEI ET MONICA reference evapotranspiration model including net '
@@ -166,39 +166,39 @@ AMEIRefETplus = CompositeNodeFactory(name='AMEIRefETplus',
          'SaturationVaporPressureDeficit'),
    6: (  'amei.monica_evapotranspiration.ameirefetplus',
          'ReferenceEvapotranspiration')},
-                             elt_connections={  94313591255464: (2, 0, '__out__', 0),
-   94313591255496: (2, 1, '__out__', 1),
-   94313591255528: (2, 2, '__out__', 2),
-   94313591255560: (2, 3, '__out__', 3),
-   94313591255592: (2, 4, '__out__', 4),
-   94313591255624: (2, 6, '__out__', 5),
-   94313591255656: (2, 7, '__out__', 6),
-   94313591255688: (2, 8, '__out__', 7),
-   94313591255720: (6, 0, '__out__', 8),
-   94313591255752: ('__in__', 0, 2, 0),
-   94313591255784: ('__in__', 1, 2, 1),
-   94313591255816: ('__in__', 2, 2, 2),
-   94313591255848: ('__in__', 3, 2, 3),
-   94313591255880: ('__in__', 4, 3, 1),
-   94313591255912: ('__in__', 5, 3, 0),
-   94313591255944: ('__in__', 6, 3, 3),
-   94313591255976: ('__in__', 7, 3, 4),
-   94313591256008: ('__in__', 6, 4, 0),
-   94313591256040: ('__in__', 7, 4, 1),
-   94313591256072: ('__in__', 8, 4, 2),
-   94313591256104: ('__in__', 5, 6, 0),
-   94313591256136: ('__in__', 9, 6, 1),
-   94313591256168: ('__in__', 10, 6, 2),
-   94313591256200: ('__in__', 11, 6, 3),
-   94313591256232: ('__in__', 12, 6, 4),
-   94313591256264: ('__in__', 13, 6, 6),
-   94313591256296: (2, 4, 3, 2),
-   94313591256328: (2, 5, 3, 5),
-   94313591256360: (4, 0, 5, 0),
-   94313591256392: (4, 1, 3, 6),
-   94313591256424: (3, 0, 6, 5),
-   94313591256456: (4, 1, 5, 1),
-   94313591256488: (5, 0, 6, 7)},
+                             elt_connections={  110660901241256: (2, 0, '__out__', 0),
+   110660901241288: (2, 1, '__out__', 1),
+   110660901241320: (2, 2, '__out__', 2),
+   110660901241352: (2, 3, '__out__', 3),
+   110660901241384: (2, 4, '__out__', 4),
+   110660901241416: (2, 6, '__out__', 5),
+   110660901241448: (2, 7, '__out__', 6),
+   110660901241480: (2, 8, '__out__', 7),
+   110660901241512: (6, 0, '__out__', 8),
+   110660901241544: ('__in__', 0, 2, 0),
+   110660901241576: ('__in__', 1, 2, 1),
+   110660901241608: ('__in__', 2, 2, 2),
+   110660901241640: ('__in__', 3, 2, 3),
+   110660901241672: ('__in__', 4, 3, 1),
+   110660901241704: ('__in__', 5, 3, 0),
+   110660901241736: ('__in__', 6, 3, 3),
+   110660901241768: ('__in__', 7, 3, 4),
+   110660901241800: ('__in__', 6, 4, 0),
+   110660901241832: ('__in__', 7, 4, 1),
+   110660901241864: ('__in__', 8, 4, 2),
+   110660901241896: ('__in__', 5, 6, 0),
+   110660901241928: ('__in__', 9, 6, 1),
+   110660901241960: ('__in__', 10, 6, 2),
+   110660901241992: ('__in__', 11, 6, 3),
+   110660901242024: ('__in__', 12, 6, 4),
+   110660901242056: ('__in__', 13, 6, 6),
+   110660901242088: (2, 4, 3, 2),
+   110660901242120: (2, 5, 3, 5),
+   110660901242152: (4, 0, 5, 0),
+   110660901242184: (4, 1, 3, 6),
+   110660901242216: (3, 0, 6, 5),
+   110660901242248: (4, 1, 5, 1),
+   110660901242280: (5, 0, 6, 7)},
                              elt_data={  2: {  'block': False,
          'caption': 'Radiation',
          'delay': 0,

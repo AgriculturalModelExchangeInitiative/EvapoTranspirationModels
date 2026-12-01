@@ -10,10 +10,10 @@ using System.Reflection;
 using VarInfo=CRA.ModelLayer.Core.VarInfo;
 using Preconditions=CRA.ModelLayer.Core.Preconditions;
 using CRA.AgroManagement;       
-using SiriusQualityAMEIRefETplus.DomainClass;
-namespace SiriusQualityAMEIRefETplus.Strategies
+using SiriusQualityAMEIRefETPlus.DomainClass;
+namespace SiriusQualityAMEIRefETPlus.Strategies
 {
-    public class NetRadiation : IStrategySiriusQualityAMEIRefETplus
+    public class NetRadiation : IStrategySiriusQualityAMEIRefETPlus
     {
         public NetRadiation()
         {
@@ -51,44 +51,44 @@ namespace SiriusQualityAMEIRefETplus.Strategies
             //Inputs
             List<PropertyDescription> _inputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd1 = new PropertyDescription();
-            pd1.DomainClassType = typeof(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd1.DomainClassType = typeof(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd1.PropertyName = "actual_global_radiation";
-            pd1.PropertyType = (SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
-            pd1.PropertyVarInfo =(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation);
+            pd1.PropertyType = (SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
+            pd1.PropertyVarInfo =(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation);
             _inputs0_0.Add(pd1);
             PropertyDescription pd2 = new PropertyDescription();
-            pd2.DomainClassType = typeof(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenous);
+            pd2.DomainClassType = typeof(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous);
             pd2.PropertyName = "max_air_temperature";
-            pd2.PropertyType = (SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.max_air_temperature).ValueType.TypeForCurrentValue;
-            pd2.PropertyVarInfo =(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.max_air_temperature);
+            pd2.PropertyType = (SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.max_air_temperature).ValueType.TypeForCurrentValue;
+            pd2.PropertyVarInfo =(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.max_air_temperature);
             _inputs0_0.Add(pd2);
             PropertyDescription pd3 = new PropertyDescription();
-            pd3.DomainClassType = typeof(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenous);
+            pd3.DomainClassType = typeof(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous);
             pd3.PropertyName = "min_air_temperature";
-            pd3.PropertyType = (SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.min_air_temperature).ValueType.TypeForCurrentValue;
-            pd3.PropertyVarInfo =(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.min_air_temperature);
+            pd3.PropertyType = (SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.min_air_temperature).ValueType.TypeForCurrentValue;
+            pd3.PropertyVarInfo =(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.min_air_temperature);
             _inputs0_0.Add(pd3);
             PropertyDescription pd4 = new PropertyDescription();
-            pd4.DomainClassType = typeof(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd4.DomainClassType = typeof(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd4.PropertyName = "extraterrestrial_radiation";
-            pd4.PropertyType = (SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation).ValueType.TypeForCurrentValue;
-            pd4.PropertyVarInfo =(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation);
+            pd4.PropertyType = (SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation).ValueType.TypeForCurrentValue;
+            pd4.PropertyVarInfo =(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation);
             _inputs0_0.Add(pd4);
             PropertyDescription pd5 = new PropertyDescription();
-            pd5.DomainClassType = typeof(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd5.DomainClassType = typeof(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd5.PropertyName = "vapor_pressure";
-            pd5.PropertyType = (SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.vapor_pressure).ValueType.TypeForCurrentValue;
-            pd5.PropertyVarInfo =(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.vapor_pressure);
+            pd5.PropertyType = (SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.vapor_pressure).ValueType.TypeForCurrentValue;
+            pd5.PropertyVarInfo =(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.vapor_pressure);
             _inputs0_0.Add(pd5);
             mo0_0.Inputs=_inputs0_0;
 
             //Outputs
             List<PropertyDescription> _outputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd6 = new PropertyDescription();
-            pd6.DomainClassType = typeof(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary);
+            pd6.DomainClassType = typeof(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary);
             pd6.PropertyName = "net_radiation";
-            pd6.PropertyType = (SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.net_radiation).ValueType.TypeForCurrentValue;
-            pd6.PropertyVarInfo =(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.net_radiation);
+            pd6.PropertyType = (SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.net_radiation).ValueType.TypeForCurrentValue;
+            pd6.PropertyVarInfo =(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.net_radiation);
             _outputs0_0.Add(pd6);
             mo0_0.Outputs=_outputs0_0;
             //Associated strategies
@@ -157,7 +157,7 @@ namespace SiriusQualityAMEIRefETplus.Strategies
 
         public IEnumerable<Type> GetStrategyDomainClassesTypes()
         {
-            return new List<Type>() {  typeof(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusState),  typeof(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusState), typeof(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusRate), typeof(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary), typeof(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenous)};
+            return new List<Type>() {  typeof(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusState),  typeof(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusState), typeof(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusRate), typeof(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary), typeof(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous)};
         }
 
         // Getter and setters for the value of the parameters of the strategy. The actual parameters are stored into the ModelingOptionsManager of the strategy.
@@ -224,59 +224,59 @@ namespace SiriusQualityAMEIRefETplus.Strategies
             get { return _reference_albedoVarInfo;} 
         }
 
-        public string TestPostConditions(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusState s,SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusState s1,SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusRate r,SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary a,SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenous ex,string callID)
+        public string TestPostConditions(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusState s,SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusState s1,SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusRate r,SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary a,SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the outputs to the static VarInfo representing the output properties of the domain classes
-                SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.net_radiation.CurrentValue=a.net_radiation;
+                SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.net_radiation.CurrentValue=a.net_radiation;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r8 = new RangeBasedCondition(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.net_radiation);
-                if(r8.ApplicableVarInfoValueTypes.Contains( SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.net_radiation.ValueType)){prc.AddCondition(r8);}
+                RangeBasedCondition r8 = new RangeBasedCondition(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.net_radiation);
+                if(r8.ApplicableVarInfoValueTypes.Contains( SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.net_radiation.ValueType)){prc.AddCondition(r8);}
                 string postConditionsResult = pre.VerifyPostconditions(prc, callID); if (!string.IsNullOrEmpty(postConditionsResult)) { pre.TestsOut(postConditionsResult, true, "PostConditions errors in strategy " + this.GetType().Name); } return postConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = "SiriusQuality.AMEIRefETplus, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
+                string msg = "SiriusQuality.AMEIRefETPlus, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public string TestPreConditions(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusState s,SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusState s1,SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusRate r,SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary a,SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenous ex,string callID)
+        public string TestPreConditions(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusState s,SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusState s1,SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusRate r,SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary a,SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the inputs to the static VarInfo representing the inputs properties of the domain classes
-                SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
-                SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.max_air_temperature.CurrentValue=ex.max_air_temperature;
-                SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.min_air_temperature.CurrentValue=ex.min_air_temperature;
-                SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
-                SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.vapor_pressure.CurrentValue=a.vapor_pressure;
+                SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
+                SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.max_air_temperature.CurrentValue=ex.max_air_temperature;
+                SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.min_air_temperature.CurrentValue=ex.min_air_temperature;
+                SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
+                SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.vapor_pressure.CurrentValue=a.vapor_pressure;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r1 = new RangeBasedCondition(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation);
-                if(r1.ApplicableVarInfoValueTypes.Contains( SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r1);}
-                RangeBasedCondition r2 = new RangeBasedCondition(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.max_air_temperature);
-                if(r2.ApplicableVarInfoValueTypes.Contains( SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.max_air_temperature.ValueType)){prc.AddCondition(r2);}
-                RangeBasedCondition r3 = new RangeBasedCondition(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.min_air_temperature);
-                if(r3.ApplicableVarInfoValueTypes.Contains( SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenousVarInfo.min_air_temperature.ValueType)){prc.AddCondition(r3);}
-                RangeBasedCondition r4 = new RangeBasedCondition(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation);
-                if(r4.ApplicableVarInfoValueTypes.Contains( SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r4);}
-                RangeBasedCondition r5 = new RangeBasedCondition(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.vapor_pressure);
-                if(r5.ApplicableVarInfoValueTypes.Contains( SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliaryVarInfo.vapor_pressure.ValueType)){prc.AddCondition(r5);}
+                RangeBasedCondition r1 = new RangeBasedCondition(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation);
+                if(r1.ApplicableVarInfoValueTypes.Contains( SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r1);}
+                RangeBasedCondition r2 = new RangeBasedCondition(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.max_air_temperature);
+                if(r2.ApplicableVarInfoValueTypes.Contains( SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.max_air_temperature.ValueType)){prc.AddCondition(r2);}
+                RangeBasedCondition r3 = new RangeBasedCondition(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.min_air_temperature);
+                if(r3.ApplicableVarInfoValueTypes.Contains( SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenousVarInfo.min_air_temperature.ValueType)){prc.AddCondition(r3);}
+                RangeBasedCondition r4 = new RangeBasedCondition(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation);
+                if(r4.ApplicableVarInfoValueTypes.Contains( SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r4);}
+                RangeBasedCondition r5 = new RangeBasedCondition(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.vapor_pressure);
+                if(r5.ApplicableVarInfoValueTypes.Contains( SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliaryVarInfo.vapor_pressure.ValueType)){prc.AddCondition(r5);}
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("height_nn")));
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("reference_albedo")));
                 string preConditionsResult = pre.VerifyPreconditions(prc, callID); if (!string.IsNullOrEmpty(preConditionsResult)) { pre.TestsOut(preConditionsResult, true, "PreConditions errors in strategy " + this.GetType().Name); } return preConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = "SiriusQuality.AMEIRefETplus, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
+                string msg = "SiriusQuality.AMEIRefETPlus, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public void Estimate(SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusState s,SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusState s1,SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusRate r,SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusAuxiliary a,SiriusQualityAMEIRefETplus.DomainClass.AMEIRefETplusExogenous ex)
+        public void Estimate(SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusState s,SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusState s1,SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusRate r,SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusAuxiliary a,SiriusQualityAMEIRefETPlus.DomainClass.AMEIRefETPlusExogenous ex)
         {
             try
             {
@@ -284,7 +284,7 @@ namespace SiriusQualityAMEIRefETplus.Strategies
             }
             catch (Exception exception)
             {
-                string msg = "Error in component SiriusQualityAMEIRefETplus, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
+                string msg = "Error in component SiriusQualityAMEIRefETPlus, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
                 throw new Exception(msg, exception);
             }
         }
@@ -306,7 +306,7 @@ namespace SiriusQualityAMEIRefETplus.Strategies
     /// </summary>  
     public NetRadiation() { }
     
-        public void  CalculateModel(AMEIRefETplusState s, AMEIRefETplusState s1, AMEIRefETplusRate r, AMEIRefETplusAuxiliary a, AMEIRefETplusExogenous ex)
+        public void  CalculateModel(AMEIRefETPlusState s, AMEIRefETPlusState s1, AMEIRefETPlusRate r, AMEIRefETPlusAuxiliary a, AMEIRefETPlusExogenous ex)
         {
             //- Name: NetRadiation -Version: 1, -Time step: 1
             //- Description:

@@ -14,7 +14,7 @@ public class Radiation
     /// </summary>  
     public Radiation() { }
     
-    public void  CalculateModel(AMEIRefETplusState s, AMEIRefETplusState s1, AMEIRefETplusRate r, AMEIRefETplusAuxiliary a, AMEIRefETplusExogenous ex)
+    public void  CalculateModel(AMEIRefETPlusState s, AMEIRefETPlusState s1, AMEIRefETPlusRate r, AMEIRefETPlusAuxiliary a, AMEIRefETPlusExogenous ex)
     {
         //- Name: Radiation -Version: 1, -Time step: 1
         //- Description:

@@ -20,7 +20,7 @@ public class NetRadiation
     { this.reference_albedo= _reference_albedo; } 
     
     public NetRadiation() { }
-    public void  Calculate_Model(AMEIRefETplusState s, AMEIRefETplusState s1, AMEIRefETplusRate r, AMEIRefETplusAuxiliary a,  AMEIRefETplusExogenous ex)
+    public void  Calculate_Model(AMEIRefETPlusState s, AMEIRefETPlusState s1, AMEIRefETPlusRate r, AMEIRefETPlusAuxiliary a,  AMEIRefETPlusExogenous ex)
     {
         //- Name: NetRadiation -Version: 1, -Time step: 1
         //- Description:
