@@ -1,10 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE Package PUBLIC " " "https://raw.githubusercontent.com/AgriculturalModelExchangeInitiative/crop2ml/master/package.dtd">
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE Package PUBLIC " "
+    "https://raw.githubusercontent.com/AgriculturalModelExchangeInitiative/crop2ml/master/package.dtd">
 <!-- crop2mlversion : used to specify which version of crop2ml DTD models are conformed to-->
-<Package name="MONICA_Reference_Evapotranspiration_plus.Reference_Evapotranspiration_plus"
-         version="1.0"
-         license="MPL-2.0"
-         crop2mlVersion="1.0.0">
+<Package
+    name="MONICA_Reference_Evapotranspiration_plus.Reference_Evapotranspiration_plus"
+    version="1.0"
+    license="MPL-2.0"
+    crop2mlVersion="1.0.0"
+>
     <Authors>
         <FirstAndLastName>Michael Berg-Mohnicke</FirstAndLastName>
         <Institution>ZALF e.V.</Institution>
@@ -15,17 +18,19 @@
         <Email>michael.berg-mohnicke@zalf.de</Email>
     </Encoders>
     <Features>
-        <TypeOfModel type="Single"/>
-        <IsPartOfLargerModel YesOrNo="Yes" name="MONICA"/>
-        <ValidatedWithCropMStudio YesOrNo="Yes"/>
-        <SourceRepository src="https://github.com/Crop2ML-Catalog/MONICA_Reference_Evapotranspiration_plus"/>
+        <TypeOfModel type="Single" />
+        <IsPartOfLargerModel YesOrNo="Yes" name="MONICA" />
+        <ValidatedWithCropMStudio YesOrNo="Yes" />
+        <SourceRepository
+            src="https://github.com/Crop2ML-Catalog/MONICA_Reference_Evapotranspiration_plus"
+        />
     </Features>
     <Doc>
-        <file></file>
+        <file />
     </Doc>
     <Transformation path="/src">
         <Languages>
-            <pyx/>
+            <pyx />
         </Languages>
         <Platforms>
         </Platforms>
