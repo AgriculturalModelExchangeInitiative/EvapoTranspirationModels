@@ -1,6 +1,6 @@
 
 # -*- coding: latin-1 -*-
-# This file has been generated at Sun Dec  6 02:11:50 2026
+# This file has been generated at Sun Dec  6 03:35:37 2026
 
 from openalea.core import *
 
@@ -145,7 +145,7 @@ penmanreferenceet_model_penmanreferenceet = Factory(name='PenmanReferenceET',
 SticsPenman = CompositeNodeFactory(name='SticsPenman',
                              description=('\n'
  '\n'
- '    STICS Penman reference evapotranspiration\n'
+ '    STICS Penman potential evapotranspiration\n'
  '    -Version: 1.0  -Time step: 1\n'
  '    Authors: Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)\n'
  '    Reference: Penman H.L. (1948) Proc. R. Soc. London A 193, 120-145; STICS '
@@ -153,14 +153,25 @@ SticsPenman = CompositeNodeFactory(name='SticsPenman',
  'stics/src/: utilities/climate/calpenman.f90 l. 16-77 (the whole subroutine); '
  'call site initializations/iniclim.f90 l. 521, with tvent2m set at l. 324\n'
  '    Institution: INRAE\n'
- '    ExtendedDescription: Reference evapotranspiration after Penman (1948) as '
+ '    ExtendedDescription: Potential evapotranspiration after Penman (1948) as '
  'implemented in STICS (station parameter P_codeetp = 2), with Brunt-type net '
- 'longwave radiation. AgMIP Wheat ET study 2 module code STPXXX.\n'
- '    ShortDescription: Daily inputs: dayOfYear, meanTemperature (degC), '
- 'vapourPressure (mbar), globalRadiation (MJ m-2 d-1), windSpeed (m s-1 at 2 '
- 'm). Parameters: latitude (degree), atmosphericPressure (mbar), albedo, '
- 'prescribeLatentHeat, latentHeatPrescribed. Output: '
- 'referenceEvapotranspiration (mm d-1).\n'),
+ 'longwave radiation. AgMIP Wheat ET study 2 module code STPXXX. This is a '
+ 'potential ET, not a reference-crop ET0: no plant height, LAI or canopy '
+ 'resistance enters it. Twelve inputs: dayOfYear, meanTemperature (degC), '
+ 'vapourPressure (mbar), globalRadiation (MJ m-2 d-1) and windSpeed (m s-1) '
+ 'daily; latitude (degree), atmosphericPressure (mbar), albedo, angstromA, '
+ 'angstromB, prescribeLatentHeat and latentHeatPrescribed (MJ kg-1) as '
+ 'parameters. The wind speed is used as given, at whatever height it was '
+ 'measured; STICS applies no height correction in this path. Eleven outputs, '
+ 'returned in call-chain order, with referenceEvapotranspiration (mm d-1) '
+ 'LAST, not first: psychrometricConstant, slopeVapourPressure, '
+ 'saturationDeficit, saturationVapourPressure, latentHeat, '
+ 'extraterrestrialRadiation, solarDeclination, insolationFraction, '
+ 'netLongwaveRadiation, netRadiation, referenceEvapotranspiration. Call with '
+ 'keyword arguments, or read the order from the OutputLink elements of this '
+ 'composition.\n'
+ '    ShortDescription: Computes the STICS Penman potential evapotranspiration '
+ 'from daily weather, for the AgMIP Wheat ET2 exercise.\n'),
                              category='',
                              doc='',
                              inputs=[  {  'interface': IFloat(min=500, max=1100, step=1.000000),
@@ -224,41 +235,41 @@ SticsPenman = CompositeNodeFactory(name='SticsPenman',
    7: ('amei.stics.et.penman', 'InsolationFraction'),
    8: ('amei.stics.et.penman', 'NetRadiation'),
    9: ('amei.stics.et.penman', 'PenmanReferenceET')},
-                             elt_connections={  105317164700904: (2, 0, '__out__', 0),
-   105317164700936: (3, 0, '__out__', 1),
-   105317164700968: (4, 0, '__out__', 2),
-   105317164701000: (4, 1, '__out__', 3),
-   105317164701032: (5, 0, '__out__', 4),
-   105317164701064: (6, 0, '__out__', 5),
-   105317164701096: (6, 1, '__out__', 6),
-   105317164701128: (7, 0, '__out__', 7),
-   105317164701160: (8, 0, '__out__', 8),
-   105317164701192: (8, 1, '__out__', 9),
-   105317164701224: (9, 0, '__out__', 10),
-   105317164701256: ('__in__', 0, 2, 0),
-   105317164701288: ('__in__', 1, 3, 0),
-   105317164701320: ('__in__', 1, 4, 0),
-   105317164701352: ('__in__', 2, 4, 1),
-   105317164701384: ('__in__', 1, 5, 0),
-   105317164701416: ('__in__', 3, 5, 1),
-   105317164701448: ('__in__', 4, 5, 2),
-   105317164701480: ('__in__', 5, 6, 0),
-   105317164701512: ('__in__', 6, 6, 1),
-   105317164701544: ('__in__', 7, 7, 0),
-   105317164701576: ('__in__', 8, 7, 2),
-   105317164701608: ('__in__', 9, 7, 3),
-   105317164701640: ('__in__', 7, 8, 0),
-   105317164701672: ('__in__', 1, 8, 1),
-   105317164701704: ('__in__', 2, 8, 2),
-   105317164701736: ('__in__', 10, 8, 4),
-   105317164701768: ('__in__', 11, 9, 5),
-   105317164701800: (2, 0, 9, 3),
-   105317164701832: (3, 0, 9, 2),
-   105317164701864: (4, 0, 9, 4),
-   105317164701896: (5, 0, 9, 1),
-   105317164701928: (6, 0, 7, 1),
-   105317164701960: (7, 0, 8, 3),
-   105317164701992: (8, 1, 9, 0)},
+                             elt_connections={  104563497817320: (2, 0, '__out__', 0),
+   104563497817352: (3, 0, '__out__', 1),
+   104563497817384: (4, 0, '__out__', 2),
+   104563497817416: (4, 1, '__out__', 3),
+   104563497817448: (5, 0, '__out__', 4),
+   104563497817480: (6, 0, '__out__', 5),
+   104563497817512: (6, 1, '__out__', 6),
+   104563497817544: (7, 0, '__out__', 7),
+   104563497817576: (8, 0, '__out__', 8),
+   104563497817608: (8, 1, '__out__', 9),
+   104563497817640: (9, 0, '__out__', 10),
+   104563497817672: ('__in__', 0, 2, 0),
+   104563497817704: ('__in__', 1, 3, 0),
+   104563497817736: ('__in__', 1, 4, 0),
+   104563497817768: ('__in__', 2, 4, 1),
+   104563497817800: ('__in__', 1, 5, 0),
+   104563497817832: ('__in__', 3, 5, 1),
+   104563497817864: ('__in__', 4, 5, 2),
+   104563497817896: ('__in__', 5, 6, 0),
+   104563497817928: ('__in__', 6, 6, 1),
+   104563497817960: ('__in__', 7, 7, 0),
+   104563497817992: ('__in__', 8, 7, 2),
+   104563497818024: ('__in__', 9, 7, 3),
+   104563497818056: ('__in__', 7, 8, 0),
+   104563497818088: ('__in__', 1, 8, 1),
+   104563497818120: ('__in__', 2, 8, 2),
+   104563497818152: ('__in__', 10, 8, 4),
+   104563497818184: ('__in__', 11, 9, 5),
+   104563497818216: (2, 0, 9, 3),
+   104563497818248: (3, 0, 9, 2),
+   104563497818280: (4, 0, 9, 4),
+   104563497818312: (5, 0, 9, 1),
+   104563497818344: (6, 0, 7, 1),
+   104563497818376: (7, 0, 8, 3),
+   104563497818408: (8, 1, 9, 0)},
                              elt_data={  2: {  'block': False,
          'caption': 'PsychrometricConstant',
          'delay': 0,

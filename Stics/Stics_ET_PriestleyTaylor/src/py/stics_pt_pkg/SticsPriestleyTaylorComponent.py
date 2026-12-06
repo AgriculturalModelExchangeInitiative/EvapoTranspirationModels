@@ -23,12 +23,12 @@ def model_sticspriestleytaylor(atmosphericPressure:float,
     """
      - Name: SticsPriestleyTaylor -Version: 1.0, -Time step: 1
      - Description:
-                 * Title: STICS Priestley-Taylor reference evapotranspiration
+                 * Title: STICS Priestley-Taylor potential evapotranspiration
                  * Authors: Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)
                  * Reference: Priestley C.H.B. & Taylor R.J. (1972) Mon. Weather Rev. 100, 81-92; STICS source lines are modulostics commit 3d3c5b7 (2026-08-24), paths relative to stics/src/: utilities/climate/calceeq.f90 l. 11-41 (the whole function) and initializations/iniclim.f90 l. 468-483 (call site, alpha and clamp)
                  * Institution: INRAE
-                 * ExtendedDescription: Reference evapotranspiration after Priestley and Taylor as implemented in STICS (station parameter P_codeetp = 4). AgMIP Wheat ET study 2 module code STPTXX.
-                 * ShortDescription: Daily inputs: meanTemperature (degC), globalRadiation (MJ m-2 d-1). Parameters: atmosphericPressure (mbar), alphaPT, albedo, latentHeat. Output: referenceEvapotranspiration (mm d-1).
+                 * ExtendedDescription: Potential evapotranspiration after Priestley and Taylor as implemented in STICS (station parameter P_codeetp = 4). AgMIP Wheat ET study 2 module code STPTXX. This is a potential ET, not a reference-crop ET0: no plant height, LAI or canopy resistance enters it. Inputs: meanTemperature (degC) and globalRadiation (MJ m-2 d-1) daily; atmosphericPressure (mbar), alphaPT, albedo, latentHeat (MJ kg-1), transmissionCoefficient and netLongwaveConstant (MJ m-2 d-1) as parameters. Five outputs, returned in call-chain order, with referenceEvapotranspiration (mm d-1) LAST, not first: psychrometricConstant, slopeVapourPressure, netRadiationEquivalentEvaporation, equilibriumEvaporation, referenceEvapotranspiration. Call with keyword arguments, or read the order from the OutputLink elements of this composition.
+                 * ShortDescription: Computes the STICS Priestley-Taylor potential evapotranspiration from daily weather, for the AgMIP Wheat ET2 exercise.
      - inputs:
                  * name: atmosphericPressure
                                ** description : atmospheric pressure at the altitude of the simulation; STICS station parameter P_patm

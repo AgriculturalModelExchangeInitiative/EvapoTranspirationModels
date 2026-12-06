@@ -1,8 +1,8 @@
 library(gsubfn)
 
-#' STICS Penman reference evapotranspiration
+#' STICS Penman potential evapotranspiration
 #'
-#' This function compute the STICS Penman reference evapotranspiration
+#' This function compute the STICS Penman potential evapotranspiration
 #' @param atmosphericPressure (mbar) atmospheric pressure at the altitude of the simulation; STICS station parameter P_patm constant (1000.0, 500-1100) 
 #' @param meanTemperature (degC) mean air temperature of the day; STICS tmoy, protocol TAVD exogenous (15.0, -50-60) 
 #' @param vapourPressure (mbar) vapour pressure in air; STICS tpm, protocol VPRSD (there in kPa, multiply by 10) exogenous (10.0, 0-100) 

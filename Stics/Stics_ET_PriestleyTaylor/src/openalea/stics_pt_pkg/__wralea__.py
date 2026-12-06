@@ -1,6 +1,6 @@
 
 # -*- coding: latin-1 -*-
-# This file has been generated at Sun Dec  6 02:10:12 2026
+# This file has been generated at Sun Dec  6 03:33:51 2026
 
 from openalea.core import *
 
@@ -100,7 +100,7 @@ priestleytaylorreferenceet_model_priestleytaylorreferenceet = Factory(name='Prie
 SticsPriestleyTaylor = CompositeNodeFactory(name='SticsPriestleyTaylor',
                              description=('\n'
  '\n'
- '    STICS Priestley-Taylor reference evapotranspiration\n'
+ '    STICS Priestley-Taylor potential evapotranspiration\n'
  '    -Version: 1.0  -Time step: 1\n'
  '    Authors: Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)\n'
  '    Reference: Priestley C.H.B. & Taylor R.J. (1972) Mon. Weather Rev. 100, '
@@ -109,12 +109,20 @@ SticsPriestleyTaylor = CompositeNodeFactory(name='SticsPriestleyTaylor',
  'function) and initializations/iniclim.f90 l. 468-483 (call site, alpha and '
  'clamp)\n'
  '    Institution: INRAE\n'
- '    ExtendedDescription: Reference evapotranspiration after Priestley and '
+ '    ExtendedDescription: Potential evapotranspiration after Priestley and '
  'Taylor as implemented in STICS (station parameter P_codeetp = 4). AgMIP '
- 'Wheat ET study 2 module code STPTXX.\n'
- '    ShortDescription: Daily inputs: meanTemperature (degC), globalRadiation '
- '(MJ m-2 d-1). Parameters: atmosphericPressure (mbar), alphaPT, albedo, '
- 'latentHeat. Output: referenceEvapotranspiration (mm d-1).\n'),
+ 'Wheat ET study 2 module code STPTXX. This is a potential ET, not a '
+ 'reference-crop ET0: no plant height, LAI or canopy resistance enters it. '
+ 'Inputs: meanTemperature (degC) and globalRadiation (MJ m-2 d-1) daily; '
+ 'atmosphericPressure (mbar), alphaPT, albedo, latentHeat (MJ kg-1), '
+ 'transmissionCoefficient and netLongwaveConstant (MJ m-2 d-1) as parameters. '
+ 'Five outputs, returned in call-chain order, with referenceEvapotranspiration '
+ '(mm d-1) LAST, not first: psychrometricConstant, slopeVapourPressure, '
+ 'netRadiationEquivalentEvaporation, equilibriumEvaporation, '
+ 'referenceEvapotranspiration. Call with keyword arguments, or read the order '
+ 'from the OutputLink elements of this composition.\n'
+ '    ShortDescription: Computes the STICS Priestley-Taylor potential '
+ 'evapotranspiration from daily weather, for the AgMIP Wheat ET2 exercise.\n'),
                              category='',
                              doc='',
                              inputs=[  {  'interface': IFloat(min=500, max=1100, step=1.000000),
@@ -156,23 +164,23 @@ SticsPriestleyTaylor = CompositeNodeFactory(name='SticsPriestleyTaylor',
    4: ('amei.stics.et.priestleytaylor', 'NetRadiationEquilibrium'),
    5: ('amei.stics.et.priestleytaylor', 'EquilibriumEvaporation'),
    6: ('amei.stics.et.priestleytaylor', 'PriestleyTaylorReferenceET')},
-                             elt_connections={  99064871773416: (2, 0, '__out__', 0),
-   99064871773448: (3, 0, '__out__', 1),
-   99064871773480: (4, 0, '__out__', 2),
-   99064871773512: (5, 0, '__out__', 3),
-   99064871773544: (6, 0, '__out__', 4),
-   99064871773576: ('__in__', 0, 2, 0),
-   99064871773608: ('__in__', 1, 3, 0),
-   99064871773640: ('__in__', 2, 4, 0),
-   99064871773672: ('__in__', 3, 4, 1),
-   99064871773704: ('__in__', 4, 4, 2),
-   99064871773736: ('__in__', 5, 4, 3),
-   99064871773768: ('__in__', 6, 4, 4),
-   99064871773800: ('__in__', 7, 6, 1),
-   99064871773832: (2, 0, 5, 1),
-   99064871773864: (3, 0, 5, 0),
-   99064871773896: (4, 0, 5, 2),
-   99064871773928: (5, 0, 6, 0)},
+                             elt_connections={  102369033934056: (2, 0, '__out__', 0),
+   102369033934088: (3, 0, '__out__', 1),
+   102369033934120: (4, 0, '__out__', 2),
+   102369033934152: (5, 0, '__out__', 3),
+   102369033934184: (6, 0, '__out__', 4),
+   102369033934216: ('__in__', 0, 2, 0),
+   102369033934248: ('__in__', 1, 3, 0),
+   102369033934280: ('__in__', 2, 4, 0),
+   102369033934312: ('__in__', 3, 4, 1),
+   102369033934344: ('__in__', 4, 4, 2),
+   102369033934376: ('__in__', 5, 4, 3),
+   102369033934408: ('__in__', 6, 4, 4),
+   102369033934440: ('__in__', 7, 6, 1),
+   102369033934472: (2, 0, 5, 1),
+   102369033934504: (3, 0, 5, 0),
+   102369033934536: (4, 0, 5, 2),
+   102369033934568: (5, 0, 6, 0)},
                              elt_data={  2: {  'block': False,
          'caption': 'PsychrometricConstant',
          'delay': 0,
