@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ModelUnit PUBLIC " " "https://raw.githubusercontent.com/AgriculturalModelExchangeInitiative/crop2ml/master/ModelUnit.dtd">
+<ModelUnit modelid="STICS.ET.Penman.NetRadiation" name="NetRadiation" timestep="1" version="1.0">
+    <Description>
+        <Title>Net radiation</Title>
+        <Authors>Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)</Authors>
+        <Institution>INRAE</Institution>
+        <URI></URI>
+        <Reference>Penman H.L. (1948) Proc. R. Soc. London A 193, 120-145; STICS source lines are modulostics commit 3d3c5b7 (2026-08-24), paths relative to stics/src/: utilities/climate/calpenman.f90 l. 63 (Brunt net longwave Rglo) and l. 64 (rnetpen = (1 - 0.2) * trg - Rglo)</Reference>
+        <ExtendedDescription></ExtendedDescription>
+        <ShortDescription></ShortDescription>
+        <Abstract>Net radiation as the shortwave balance minus a Brunt-type net longwave loss, which STICS names Rglo. STICS calpenman.f90. Reported as NETRAD in the AgMIP ET2 protocol, in the same unit.</Abstract></Description>
+    <Inputs>
+        <Input name="globalRadiation" description="global incident shortwave radiation; STICS trg, protocol SRAD" inputtype="variable" variablecategory="exogenous" datatype="DOUBLE" min="0" max="50" default="10.0" unit="MJ m-2 d-1" uri="https://github.com/SticsRPacks"/>
+        <Input name="meanTemperature" description="mean air temperature of the day; STICS tmoy, protocol TAVD" inputtype="variable" variablecategory="exogenous" datatype="DOUBLE" min="-50" max="60" default="15.0" unit="degC" uri="https://github.com/SticsRPacks"/>
+        <Input name="vapourPressure" description="vapour pressure in air; STICS tpm, protocol VPRSD (there in kPa, multiply by 10)" inputtype="variable" variablecategory="exogenous" datatype="DOUBLE" min="0" max="100" default="10.0" unit="mbar" uri="https://github.com/SticsRPacks"/>
+        <Input name="insolationFraction" description="relative insolation fraction; STICS fracinsol" inputtype="variable" variablecategory="auxiliary" datatype="DOUBLE" min="0" max="1" default="0.5082" unit="" uri="https://github.com/SticsRPacks"/>
+        <Input name="albedo" description="surface albedo; hard-coded to 0.2 in STICS calpenman.f90, exposed here for the AgMIP ET2 ALBEDO levels 0.12, 0.19 and 0.23" inputtype="parameter" parametercategory="constant" datatype="DOUBLE" min="0" max="1" default="0.2" unit="" uri="https://github.com/SticsRPacks"/></Inputs>
+    <Outputs>
+        <Output name="netLongwaveRadiation" description="net outgoing longwave radiation; STICS Rglo" datatype="DOUBLE" variablecategory="auxiliary" min="0" max="30" unit="MJ m-2 d-1" uri="https://github.com/SticsRPacks"/>
+        <Output name="netRadiation" description="net radiation; STICS rnetpen, protocol NETRAD" datatype="DOUBLE" variablecategory="auxiliary" min="-20" max="40" unit="MJ m-2 d-1" uri="https://github.com/SticsRPacks"/></Outputs>
+    <Algorithm language="cyml" platform="" filename="algo/pyx/NetRadiation.pyx"/>
+    <Parametersets>
+        <Parameterset name="stics_default" description="STICS default values">
+            <Param name="albedo">0.2</Param></Parameterset></Parametersets>
+    <Testsets>
+        <Testset name="stics" parameterset="stics_default" description="values produced by the original STICS code">
+            <Test name="test1">
+                <InputValue name="globalRadiation">10.0</InputValue>
+                <InputValue name="meanTemperature">15.0</InputValue>
+                <InputValue name="vapourPressure">10.0</InputValue>
+                <InputValue name="insolationFraction">0.5082</InputValue>
+                <OutputValue name="netRadiation" precision="4">2.2184</OutputValue>
+                <OutputValue name="netLongwaveRadiation" precision="4">5.7816</OutputValue></Test></Testset></Testsets></ModelUnit>

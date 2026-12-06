@@ -1,0 +1,113 @@
+#define _USE_MATH_DEFINES
+#include <cmath>
+#include <iostream>
+#include <vector>
+#include <string>
+#include <numeric>
+#include <algorithm>
+#include <array>
+#include <map>
+#include <set>
+#include <tuple>
+#include "PenmanReferenceET.h"
+namespace stics_penman_pkg {
+
+PenmanReferenceET::PenmanReferenceET() {}
+void PenmanReferenceET::Calculate_Model(SticsPenmanState &s, SticsPenmanState &s1, SticsPenmanRate &r, SticsPenmanAuxiliary &a, SticsPenmanExogenous &ex)
+{
+    //- Name: PenmanReferenceET -Version: 1.0, -Time step: 1
+    //- Description:
+    //            * Title: Penman reference evapotranspiration
+    //            * Authors: Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)
+    //            * Reference: Penman H.L. (1948) Proc. R. Soc. London A 193, 120-145; STICS source lines are modulostics commit 3d3c5b7 (2026-08-24), paths relative to stics/src/: utilities/climate/calpenman.f90 l. 71 (etpp) and l. 73 (clamp to 0)
+    //            * Institution: INRAE
+    //            * ExtendedDescription: None
+    //            * ShortDescription: None
+    //- inputs:
+    //            * name: netRadiation
+    //                          ** description : net radiation; STICS rnetpen, protocol NETRAD
+    //                          ** inputtype : variable
+    //                          ** variablecategory : auxiliary
+    //                          ** datatype : DOUBLE
+    //                          ** min : -20
+    //                          ** max : 40
+    //                          ** default : 2.2186
+    //                          ** unit : MJ m-2 d-1
+    //                          ** uri : https://github.com/SticsRPacks
+    //            * name: latentHeat
+    //                          ** description : latent heat of vaporisation; STICS L
+    //                          ** inputtype : variable
+    //                          ** variablecategory : auxiliary
+    //                          ** datatype : DOUBLE
+    //                          ** min : 2
+    //                          ** max : 3
+    //                          ** default : 2.4655
+    //                          ** unit : MJ kg-1
+    //                          ** uri : https://github.com/SticsRPacks
+    //            * name: slopeVapourPressure
+    //                          ** description : slope of the saturation vapour pressure curve; STICS deltat
+    //                          ** inputtype : variable
+    //                          ** variablecategory : auxiliary
+    //                          ** datatype : DOUBLE
+    //                          ** min : 0
+    //                          ** max : 100
+    //                          ** default : 1.0975
+    //                          ** unit : mbar degC-1
+    //                          ** uri : https://github.com/SticsRPacks
+    //            * name: psychrometricConstant
+    //                          ** description : psychrometric constant; STICS gamma
+    //                          ** inputtype : variable
+    //                          ** variablecategory : auxiliary
+    //                          ** datatype : DOUBLE
+    //                          ** min : 0
+    //                          ** max : 1
+    //                          ** default : 0.65
+    //                          ** unit : mbar degC-1
+    //                          ** uri : https://github.com/SticsRPacks
+    //            * name: saturationDeficit
+    //                          ** description : saturation vapour pressure deficit; STICS dsat
+    //                          ** inputtype : variable
+    //                          ** variablecategory : auxiliary
+    //                          ** datatype : DOUBLE
+    //                          ** min : 0
+    //                          ** max : 100
+    //                          ** default : 7.0375
+    //                          ** unit : mbar
+    //                          ** uri : https://github.com/SticsRPacks
+    //            * name: windSpeed
+    //                          ** description : wind speed at 2 m; STICS tvent2m, protocol WIND (there in km d-1, divide by 86.4). See the package README on which height STICS actually passes here
+    //                          ** inputtype : variable
+    //                          ** variablecategory : exogenous
+    //                          ** datatype : DOUBLE
+    //                          ** min : 0
+    //                          ** max : 50
+    //                          ** default : 2.0
+    //                          ** unit : m s-1
+    //                          ** uri : https://github.com/SticsRPacks
+    //- outputs:
+    //            * name: referenceEvapotranspiration
+    //                          ** description : Penman reference evapotranspiration; STICS etpp
+    //                          ** datatype : DOUBLE
+    //                          ** variablecategory : rate
+    //                          ** min : 0
+    //                          ** max : 30
+    //                          ** unit : mm d-1
+    //                          ** uri : https://github.com/SticsRPacks
+    double netRadiation = a.getnetRadiation();
+    double latentHeat = a.getlatentHeat();
+    double slopeVapourPressure = a.getslopeVapourPressure();
+    double psychrometricConstant = a.getpsychrometricConstant();
+    double saturationDeficit = a.getsaturationDeficit();
+    double windSpeed = ex.getwindSpeed();
+    double referenceEvapotranspiration;
+    referenceEvapotranspiration = penman_from_intermediates(netRadiation, latentHeat, slopeVapourPressure, psychrometricConstant, saturationDeficit, windSpeed);
+    r.setreferenceEvapotranspiration(referenceEvapotranspiration);
+}
+double PenmanReferenceET::penman_from_intermediates(double net_radiation, double latent_heat, double slope, double psychrometric_constant, double saturation_deficit, double wind_speed)
+{
+    double res_cyml;
+    res_cyml = net_radiation / latent_heat * slope / (slope + psychrometric_constant) + (psychrometric_constant / (slope + psychrometric_constant) * (0.26 * (1.0 + (0.54 * wind_speed))) * saturation_deficit);
+    res_cyml = std::max(res_cyml, 0.0);
+    return res_cyml;
+}
+}

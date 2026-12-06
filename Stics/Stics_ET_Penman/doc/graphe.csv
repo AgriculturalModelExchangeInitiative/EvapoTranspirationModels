@@ -1,0 +1,8 @@
+Source,Target,Weight
+PsychrometricConstant,PenmanReferenceET,1
+SlopeSaturationVapourPressure,PenmanReferenceET,1
+SaturationVapourPressureDeficit,PenmanReferenceET,1
+LatentHeatOfVaporization,PenmanReferenceET,1
+ExtraterrestrialRadiation,InsolationFraction,1
+InsolationFraction,NetRadiation,1
+NetRadiation,PenmanReferenceET,1

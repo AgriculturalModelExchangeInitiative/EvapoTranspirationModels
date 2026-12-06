@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Package PUBLIC " " "https://raw.githubusercontent.com/AgriculturalModelExchangeInitiative/crop2ml/master/package.dtd">
+<Package name="STICS.ET.Penman" version="1.0" license="MIT" crop2mlVersion="1.0.0">
+    <Authors>
+        <FirstAndLastName>Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)</FirstAndLastName>
+        <Institution>INRAE</Institution>
+    </Authors>
+    <Encoders>
+        <FirstAndLastName>Cyrille MIDINGOYI</FirstAndLastName>
+        <Institution>INRAE Montpellier</Institution>
+        <Email>cyrille.midingoyi@inrae.fr</Email>
+    </Encoders>
+    <Features>
+        <TypeOfModel type="Modular"/>
+        <IsPartOfLargerModel YesOrNo="Yes" name="STICS Model"/>
+        <ValidatedWithCropMStudio YesOrNo="No"/>
+        <SourceRepository src="https://github.com/SticsRPacks"/>
+    </Features>
+    <Doc>
+        <file></file>
+    </Doc>
+    <Transformation path="/src">
+        <Languages>
+            <pyx/>
+            <py/>
+            <cs/>
+            <java/>
+            <f90/>
+            <cpp/>
+            <r/>
+        </Languages>
+        <Platforms>
+            <openalea/>
+            <simplace/>
+            <dssat/>
+            <stics/>
+            <bioma/>
+        </Platforms>
+    </Transformation>
+</Package>

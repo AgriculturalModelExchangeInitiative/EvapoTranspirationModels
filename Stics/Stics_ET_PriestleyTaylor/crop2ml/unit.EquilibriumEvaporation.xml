@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ModelUnit PUBLIC " " "https://raw.githubusercontent.com/AgriculturalModelExchangeInitiative/crop2ml/master/ModelUnit.dtd">
+<ModelUnit modelid="STICS.ET.PriestleyTaylor.EquilibriumEvaporation" name="EquilibriumEvaporation" timestep="1" version="1.0">
+    <Description>
+        <Title>Equilibrium evaporation</Title>
+        <Authors>Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)</Authors>
+        <Institution>INRAE</Institution>
+        <URI></URI>
+        <Reference>Priestley C.H.B. &amp; Taylor R.J. (1972) Mon. Weather Rev. 100, 81-92; STICS source lines are modulostics commit 3d3c5b7 (2026-08-24), paths relative to stics/src/: utilities/climate/calceeq.f90 l. 38 (val = delt / (delt + gamma) * rnet)</Reference>
+        <ExtendedDescription></ExtendedDescription>
+        <ShortDescription></ShortDescription>
+        <Abstract>Equilibrium evaporation, the radiative part of the Penman partition: eeq = delt / (delt + gamma) * Rn. STICS function calceeq.f90.</Abstract></Description>
+    <Inputs>
+        <Input name="slopeVapourPressure" description="slope of the saturation vapour pressure curve; STICS delt" inputtype="variable" variablecategory="auxiliary" datatype="DOUBLE" min="0" max="100" default="1.0975" unit="mbar degC-1" uri="https://github.com/SticsRPacks"/>
+        <Input name="psychrometricConstant" description="psychrometric constant; STICS gamma" inputtype="variable" variablecategory="auxiliary" datatype="DOUBLE" min="0" max="1" default="0.65" unit="mbar degC-1" uri="https://github.com/SticsRPacks"/>
+        <Input name="netRadiationEquivalentEvaporation" description="net radiation as a water depth; STICS rnet" inputtype="variable" variablecategory="auxiliary" datatype="DOUBLE" min="-10" max="30" default="1.9238" unit="mm d-1" uri="https://github.com/SticsRPacks"/></Inputs>
+    <Outputs>
+        <Output name="equilibriumEvaporation" description="equilibrium evaporation; STICS eeq" datatype="DOUBLE" variablecategory="auxiliary" min="-10" max="30" unit="mm d-1" uri="https://github.com/SticsRPacks"/></Outputs>
+    <Function name="equilibrium_from_intermediates" description="" language="cyml" type="external" filename="algo/pyx/equilibrium_from_intermediates.pyx"/>
+    <Algorithm language="cyml" platform="" filename="algo/pyx/EquilibriumEvaporation.pyx"/>
+    <Parametersets>
+        <Parameterset name="stics_default" description="STICS default values"></Parameterset></Parametersets>
+    <Testsets>
+        <Testset name="stics" parameterset="stics_default" description="values produced by the original STICS code">
+            <Test name="test1">
+                <InputValue name="slopeVapourPressure">1.0975</InputValue>
+                <InputValue name="psychrometricConstant">0.65</InputValue>
+                <InputValue name="netRadiationEquivalentEvaporation">1.9238</InputValue>
+                <OutputValue name="equilibriumEvaporation" precision="4">1.2082</OutputValue></Test></Testset></Testsets></ModelUnit>
