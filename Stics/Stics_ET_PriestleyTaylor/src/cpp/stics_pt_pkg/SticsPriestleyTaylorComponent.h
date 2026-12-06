@@ -1,0 +1,42 @@
+#include "PsychrometricConstant.h"
+#include "SlopeSaturationVapourPressure.h"
+#include "NetRadiationEquilibrium.h"
+#include "EquilibriumEvaporation.h"
+#include "PriestleyTaylorReferenceET.h"
+
+namespace stics_pt_pkg {
+class SticsPriestleyTaylorComponent
+{
+    private:
+        double atmosphericPressure ;
+        double albedo ;
+        double latentHeat ;
+        double transmissionCoefficient ;
+        double netLongwaveConstant ;
+        double alphaPT ;
+    public:
+        SticsPriestleyTaylorComponent();
+        SticsPriestleyTaylorComponent(SticsPriestleyTaylorComponent& copy);
+        void Calculate_Model(SticsPriestleyTaylorState &s, SticsPriestleyTaylorState &s1, SticsPriestleyTaylorRate &r, SticsPriestleyTaylorAuxiliary &a, SticsPriestleyTaylorExogenous &ex);
+        void Init(SticsPriestleyTaylorState &s, SticsPriestleyTaylorState &s1, SticsPriestleyTaylorRate &r, SticsPriestleyTaylorAuxiliary &a, SticsPriestleyTaylorExogenous &ex);
+        double getatmosphericPressure();
+        void setatmosphericPressure(double _atmosphericPressure);
+        double getalbedo();
+        void setalbedo(double _albedo);
+        double getlatentHeat();
+        void setlatentHeat(double _latentHeat);
+        double gettransmissionCoefficient();
+        void settransmissionCoefficient(double _transmissionCoefficient);
+        double getnetLongwaveConstant();
+        void setnetLongwaveConstant(double _netLongwaveConstant);
+        double getalphaPT();
+        void setalphaPT(double _alphaPT);
+
+        PsychrometricConstant _PsychrometricConstant;
+        SlopeSaturationVapourPressure _SlopeSaturationVapourPressure;
+        NetRadiationEquilibrium _NetRadiationEquilibrium;
+        EquilibriumEvaporation _EquilibriumEvaporation;
+        PriestleyTaylorReferenceET _PriestleyTaylorReferenceET;
+
+};
+}
