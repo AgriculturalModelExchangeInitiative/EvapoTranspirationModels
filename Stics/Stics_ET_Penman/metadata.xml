@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE Package PUBLIC " " "https://raw.githubusercontent.com/AgriculturalModelExchangeInitiative/crop2ml/master/package.dtd">
-<Package name="STICS.ET.Penman" version="1.0" license="MIT" crop2mlVersion="1.0.0">
+<Package name="STICS.ET.Penman" version="1.0" license="CeCILL-C" crop2mlVersion="1.0.0">
     <Authors>
         <FirstAndLastName>Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)</FirstAndLastName>
         <Institution>INRAE</Institution>

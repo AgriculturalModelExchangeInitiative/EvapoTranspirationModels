@@ -1,8 +1,8 @@
 library(gsubfn)
 
-#' STICS Priestley-Taylor reference evapotranspiration
+#' STICS Priestley-Taylor potential evapotranspiration
 #'
-#' This function compute the STICS Priestley-Taylor reference evapotranspiration
+#' This function compute the STICS Priestley-Taylor potential evapotranspiration
 #' @param atmosphericPressure (mbar) atmospheric pressure at the altitude of the simulation; STICS station parameter P_patm constant (1000.0, 500-1100) 
 #' @param meanTemperature (degC) mean air temperature of the day; STICS tmoy, protocol TAVD exogenous (15.0, -50-60) 
 #' @param globalRadiation (MJ m-2 d-1) global incident shortwave radiation; STICS trg, protocol SRAD exogenous (10.0, 0-50) 
