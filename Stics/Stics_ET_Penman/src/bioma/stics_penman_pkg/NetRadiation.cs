@@ -1,0 +1,266 @@
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml;
+using CRA.ModelLayer.MetadataTypes;
+using CRA.ModelLayer.Core;
+using CRA.ModelLayer.Strategy;
+using System.Reflection;
+using VarInfo=CRA.ModelLayer.Core.VarInfo;
+using Preconditions=CRA.ModelLayer.Core.Preconditions;
+using CRA.AgroManagement;       
+using SticsPenman.DomainClass;
+namespace SticsPenman.Strategies
+{
+    public class NetRadiation : IStrategySticsPenman
+    {
+        public NetRadiation()
+        {
+            ModellingOptions mo0_0 = new ModellingOptions();
+            //Parameters
+            List<VarInfo> _parameters0_0 = new List<VarInfo>();
+            VarInfo v1 = new VarInfo();
+            v1.DefaultValue = 0.2;
+            v1.Description = "surface albedo; hard-coded to 0.2 in STICS calpenman.f90, exposed here for the AgMIP ET2 ALBEDO levels 0.12, 0.19 and 0.23";
+            v1.Id = 0;
+            v1.MaxValue = 1;
+            v1.MinValue = 0;
+            v1.Name = "albedo";
+            v1.Size = 1;
+            v1.Units = "";
+            v1.URL = "";
+            v1.VarType = CRA.ModelLayer.Core.VarInfo.Type.PARAMETER;
+            v1.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
+            _parameters0_0.Add(v1);
+            mo0_0.Parameters=_parameters0_0;
+
+            //Inputs
+            List<PropertyDescription> _inputs0_0 = new List<PropertyDescription>();
+            PropertyDescription pd1 = new PropertyDescription();
+            pd1.DomainClassType = typeof(SticsPenman.DomainClass.SticsPenmanExogenous);
+            pd1.PropertyName = "globalRadiation";
+            pd1.PropertyType = (SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.globalRadiation).ValueType.TypeForCurrentValue;
+            pd1.PropertyVarInfo =(SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.globalRadiation);
+            _inputs0_0.Add(pd1);
+            PropertyDescription pd2 = new PropertyDescription();
+            pd2.DomainClassType = typeof(SticsPenman.DomainClass.SticsPenmanExogenous);
+            pd2.PropertyName = "meanTemperature";
+            pd2.PropertyType = (SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.meanTemperature).ValueType.TypeForCurrentValue;
+            pd2.PropertyVarInfo =(SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.meanTemperature);
+            _inputs0_0.Add(pd2);
+            PropertyDescription pd3 = new PropertyDescription();
+            pd3.DomainClassType = typeof(SticsPenman.DomainClass.SticsPenmanExogenous);
+            pd3.PropertyName = "vapourPressure";
+            pd3.PropertyType = (SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.vapourPressure).ValueType.TypeForCurrentValue;
+            pd3.PropertyVarInfo =(SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.vapourPressure);
+            _inputs0_0.Add(pd3);
+            PropertyDescription pd4 = new PropertyDescription();
+            pd4.DomainClassType = typeof(SticsPenman.DomainClass.SticsPenmanAuxiliary);
+            pd4.PropertyName = "insolationFraction";
+            pd4.PropertyType = (SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.insolationFraction).ValueType.TypeForCurrentValue;
+            pd4.PropertyVarInfo =(SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.insolationFraction);
+            _inputs0_0.Add(pd4);
+            mo0_0.Inputs=_inputs0_0;
+
+            //Outputs
+            List<PropertyDescription> _outputs0_0 = new List<PropertyDescription>();
+            PropertyDescription pd5 = new PropertyDescription();
+            pd5.DomainClassType = typeof(SticsPenman.DomainClass.SticsPenmanAuxiliary);
+            pd5.PropertyName = "netLongwaveRadiation";
+            pd5.PropertyType = (SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.netLongwaveRadiation).ValueType.TypeForCurrentValue;
+            pd5.PropertyVarInfo =(SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.netLongwaveRadiation);
+            _outputs0_0.Add(pd5);
+            mo0_0.Outputs=_outputs0_0;PropertyDescription pd6 = new PropertyDescription();
+            pd6.DomainClassType = typeof(SticsPenman.DomainClass.SticsPenmanAuxiliary);
+            pd6.PropertyName = "netRadiation";
+            pd6.PropertyType = (SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.netRadiation).ValueType.TypeForCurrentValue;
+            pd6.PropertyVarInfo =(SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.netRadiation);
+            _outputs0_0.Add(pd6);
+            mo0_0.Outputs=_outputs0_0;
+            //Associated strategies
+            List<string> lAssStrat0_0 = new List<string>();
+            mo0_0.AssociatedStrategies = lAssStrat0_0;
+            //Adding the modeling options to the modeling options manager
+            _modellingOptionsManager = new ModellingOptionsManager(mo0_0);
+            SetStaticParametersVarInfoDefinitions();
+            SetPublisherData();
+
+        }
+
+        public string Description
+        {
+            get { return "" ;}
+        }
+
+        public string URL
+        {
+            get { return "" ;}
+        }
+
+        public string Domain
+        {
+            get { return "";}
+        }
+
+        public string ModelType
+        {
+            get { return "";}
+        }
+
+        public bool IsContext
+        {
+            get { return false;}
+        }
+
+        public IList<int> TimeStep
+        {
+            get
+            {
+                IList<int> ts = new List<int>();
+                return ts;
+            }
+        }
+
+        private  PublisherData _pd;
+        public PublisherData PublisherData
+        {
+            get { return _pd;} 
+        }
+
+        private  void SetPublisherData()
+        {
+            _pd = new CRA.ModelLayer.MetadataTypes.PublisherData();
+            _pd.Add("Creator", "Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)");
+            _pd.Add("Date", "");
+            _pd.Add("Publisher", "INRAE "); 
+        }
+
+        private ModellingOptionsManager _modellingOptionsManager;
+        public ModellingOptionsManager ModellingOptionsManager
+        {
+            get { return _modellingOptionsManager; } 
+        }
+
+        public IEnumerable<Type> GetStrategyDomainClassesTypes()
+        {
+            return new List<Type>() {  typeof(SticsPenman.DomainClass.SticsPenmanState),  typeof(SticsPenman.DomainClass.SticsPenmanState), typeof(SticsPenman.DomainClass.SticsPenmanRate), typeof(SticsPenman.DomainClass.SticsPenmanAuxiliary), typeof(SticsPenman.DomainClass.SticsPenmanExogenous)};
+        }
+
+        // Getter and setters for the value of the parameters of the strategy. The actual parameters are stored into the ModelingOptionsManager of the strategy.
+
+        public double albedo
+        {
+            get { 
+                VarInfo vi= _modellingOptionsManager.GetParameterByName("albedo");
+                if (vi != null && vi.CurrentValue!=null) return (double)vi.CurrentValue ;
+                else throw new Exception("Parameter 'albedo' not found (or found null) in strategy 'NetRadiation'");
+            } set {
+                VarInfo vi = _modellingOptionsManager.GetParameterByName("albedo");
+                if (vi != null)  vi.CurrentValue=value;
+                else throw new Exception("Parameter 'albedo' not found in strategy 'NetRadiation'");
+            }
+        }
+
+        public void SetParametersDefaultValue()
+        {
+            _modellingOptionsManager.SetParametersDefaultValue();
+        }
+
+        private static void SetStaticParametersVarInfoDefinitions()
+        {
+
+            albedoVarInfo.Name = "albedo";
+            albedoVarInfo.Description = "surface albedo; hard-coded to 0.2 in STICS calpenman.f90, exposed here for the AgMIP ET2 ALBEDO levels 0.12, 0.19 and 0.23";
+            albedoVarInfo.MaxValue = 1;
+            albedoVarInfo.MinValue = 0;
+            albedoVarInfo.DefaultValue = 0.2;
+            albedoVarInfo.Units = "";
+            albedoVarInfo.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
+        }
+
+        private static VarInfo _albedoVarInfo = new VarInfo();
+        public static VarInfo albedoVarInfo
+        {
+            get { return _albedoVarInfo;} 
+        }
+
+        public string TestPostConditions(SticsPenman.DomainClass.SticsPenmanState s,SticsPenman.DomainClass.SticsPenmanState s1,SticsPenman.DomainClass.SticsPenmanRate r,SticsPenman.DomainClass.SticsPenmanAuxiliary a,SticsPenman.DomainClass.SticsPenmanExogenous ex,string callID)
+        {
+            try
+            {
+                //Set current values of the outputs to the static VarInfo representing the output properties of the domain classes
+                SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.netLongwaveRadiation.CurrentValue=a.netLongwaveRadiation;
+                SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.netRadiation.CurrentValue=a.netRadiation;
+                ConditionsCollection prc = new ConditionsCollection();
+                Preconditions pre = new Preconditions(); 
+                RangeBasedCondition r6 = new RangeBasedCondition(SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.netLongwaveRadiation);
+                if(r6.ApplicableVarInfoValueTypes.Contains( SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.netLongwaveRadiation.ValueType)){prc.AddCondition(r6);}
+                RangeBasedCondition r7 = new RangeBasedCondition(SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.netRadiation);
+                if(r7.ApplicableVarInfoValueTypes.Contains( SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.netRadiation.ValueType)){prc.AddCondition(r7);}
+                string postConditionsResult = pre.VerifyPostconditions(prc, callID); if (!string.IsNullOrEmpty(postConditionsResult)) { pre.TestsOut(postConditionsResult, true, "PostConditions errors in strategy " + this.GetType().Name); } return postConditionsResult;
+            }
+            catch (Exception exception)
+            {
+                string msg = ".SticsPenman, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
+                throw new Exception(msg, exception);
+            }
+        }
+
+        public string TestPreConditions(SticsPenman.DomainClass.SticsPenmanState s,SticsPenman.DomainClass.SticsPenmanState s1,SticsPenman.DomainClass.SticsPenmanRate r,SticsPenman.DomainClass.SticsPenmanAuxiliary a,SticsPenman.DomainClass.SticsPenmanExogenous ex,string callID)
+        {
+            try
+            {
+                //Set current values of the inputs to the static VarInfo representing the inputs properties of the domain classes
+                SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.globalRadiation.CurrentValue=ex.globalRadiation;
+                SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.meanTemperature.CurrentValue=ex.meanTemperature;
+                SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.vapourPressure.CurrentValue=ex.vapourPressure;
+                SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.insolationFraction.CurrentValue=a.insolationFraction;
+                ConditionsCollection prc = new ConditionsCollection();
+                Preconditions pre = new Preconditions(); 
+                RangeBasedCondition r1 = new RangeBasedCondition(SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.globalRadiation);
+                if(r1.ApplicableVarInfoValueTypes.Contains( SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.globalRadiation.ValueType)){prc.AddCondition(r1);}
+                RangeBasedCondition r2 = new RangeBasedCondition(SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.meanTemperature);
+                if(r2.ApplicableVarInfoValueTypes.Contains( SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.meanTemperature.ValueType)){prc.AddCondition(r2);}
+                RangeBasedCondition r3 = new RangeBasedCondition(SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.vapourPressure);
+                if(r3.ApplicableVarInfoValueTypes.Contains( SticsPenman.DomainClass.SticsPenmanExogenousVarInfo.vapourPressure.ValueType)){prc.AddCondition(r3);}
+                RangeBasedCondition r4 = new RangeBasedCondition(SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.insolationFraction);
+                if(r4.ApplicableVarInfoValueTypes.Contains( SticsPenman.DomainClass.SticsPenmanAuxiliaryVarInfo.insolationFraction.ValueType)){prc.AddCondition(r4);}
+                prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("albedo")));
+                string preConditionsResult = pre.VerifyPreconditions(prc, callID); if (!string.IsNullOrEmpty(preConditionsResult)) { pre.TestsOut(preConditionsResult, true, "PreConditions errors in strategy " + this.GetType().Name); } return preConditionsResult;
+            }
+            catch (Exception exception)
+            {
+                string msg = ".SticsPenman, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
+                throw new Exception(msg, exception);
+            }
+        }
+
+        public void Estimate(SticsPenman.DomainClass.SticsPenmanState s,SticsPenman.DomainClass.SticsPenmanState s1,SticsPenman.DomainClass.SticsPenmanRate r,SticsPenman.DomainClass.SticsPenmanAuxiliary a,SticsPenman.DomainClass.SticsPenmanExogenous ex)
+        {
+            try
+            {
+                CalculateModel(s, s1, r, a, ex);
+            }
+            catch (Exception exception)
+            {
+                string msg = "Error in component SticsPenman, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
+                throw new Exception(msg, exception);
+            }
+        }
+
+        private void CalculateModel(SticsPenman.DomainClass.SticsPenmanState s, SticsPenman.DomainClass.SticsPenmanState s1, SticsPenman.DomainClass.SticsPenmanRate r, SticsPenman.DomainClass.SticsPenmanAuxiliary a, SticsPenman.DomainClass.SticsPenmanExogenous ex)
+        {
+            double globalRadiation = ex.globalRadiation;
+            double meanTemperature = ex.meanTemperature;
+            double vapourPressure = ex.vapourPressure;
+            double insolationFraction = a.insolationFraction;
+            double netLongwaveRadiation;
+            double netRadiation;
+            netLongwaveRadiation = 4.9e-9 * (Math.Pow((meanTemperature + 273.16), 4) * (0.1 + (0.9 * insolationFraction)) * (0.56 - (0.08 * Math.Sqrt(vapourPressure))));
+            netRadiation = (1.0 - albedo) * globalRadiation - netLongwaveRadiation;
+            a.netLongwaveRadiation= netLongwaveRadiation;
+            a.netRadiation= netRadiation;
+        }
+    }
+}

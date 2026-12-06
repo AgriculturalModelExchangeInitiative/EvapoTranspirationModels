@@ -1,0 +1,90 @@
+# coding: utf8
+from copy import copy
+from array import array
+from math import *
+from typing import *
+from datetime import datetime
+
+import numpy
+
+#%%CyML Model Begin%%
+def model_netradiationequilibrium(globalRadiation:float,
+         albedo:float,
+         latentHeat:float,
+         transmissionCoefficient:float,
+         netLongwaveConstant:float):
+    """
+     - Name: NetRadiationEquilibrium -Version: 1.0, -Time step: 1
+     - Description:
+                 * Title: Net radiation for the equilibrium evaporation
+                 * Authors: Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)
+                 * Reference: Priestley C.H.B. & Taylor R.J. (1972) Mon. Weather Rev. 100, 81-92; STICS source lines are modulostics commit 3d3c5b7 (2026-08-24), paths relative to stics/src/: utilities/climate/calceeq.f90 l. 35 (rnet = (rg * (1 - alb) * 0.72 - 0.9504) / 2.5), with alb = 0.20 set at l. 29
+                 * Institution: INRAE
+                 * ExtendedDescription: None
+                 * ShortDescription: None
+     - inputs:
+                 * name: globalRadiation
+                               ** description : global incident shortwave radiation; STICS trg, protocol SRAD
+                               ** inputtype : variable
+                               ** variablecategory : exogenous
+                               ** datatype : DOUBLE
+                               ** min : 0
+                               ** max : 50
+                               ** default : 10.0
+                               ** unit : MJ m-2 d-1
+                               ** uri : https://github.com/SticsRPacks
+                 * name: albedo
+                               ** description : surface albedo; hard-coded to 0.20 in STICS calceeq.f90, exposed here for the AgMIP ET2 ALBEDO levels 0.12, 0.19 and 0.23
+                               ** inputtype : parameter
+                               ** parametercategory : constant
+                               ** datatype : DOUBLE
+                               ** min : 0
+                               ** max : 1
+                               ** default : 0.20
+                               ** unit : 
+                               ** uri : https://github.com/SticsRPacks
+                 * name: latentHeat
+                               ** description : latent heat of vaporisation; hard-coded to 2.5 in STICS calceeq.f90, exposed here for the AgMIP ET2 lambda levels 2.45, 2.49 and 2.43
+                               ** inputtype : parameter
+                               ** parametercategory : constant
+                               ** datatype : DOUBLE
+                               ** min : 2
+                               ** max : 3
+                               ** default : 2.5
+                               ** unit : MJ kg-1
+                               ** uri : https://github.com/SticsRPacks
+                 * name: transmissionCoefficient
+                               ** description : shortwave transmission coefficient of the Antonioletti & Brisson relationship; not a STICS parameter
+                               ** inputtype : parameter
+                               ** parametercategory : constant
+                               ** datatype : DOUBLE
+                               ** min : 0
+                               ** max : 1
+                               ** default : 0.72
+                               ** unit : 
+                               ** uri : https://github.com/SticsRPacks
+                 * name: netLongwaveConstant
+                               ** description : constant net longwave loss of the Antonioletti & Brisson relationship; not a STICS parameter
+                               ** inputtype : parameter
+                               ** parametercategory : constant
+                               ** datatype : DOUBLE
+                               ** min : 0
+                               ** max : 10
+                               ** default : 0.9504
+                               ** unit : MJ m-2 d-1
+                               ** uri : https://github.com/SticsRPacks
+     - outputs:
+                 * name: netRadiationEquivalentEvaporation
+                               ** description : net radiation expressed as a water depth; STICS rnet in calceeq.f90
+                               ** datatype : DOUBLE
+                               ** variablecategory : auxiliary
+                               ** min : -10
+                               ** max : 30
+                               ** unit : mm d-1
+                               ** uri : https://github.com/SticsRPacks
+    """
+
+    netRadiationEquivalentEvaporation:float
+    netRadiationEquivalentEvaporation = (globalRadiation * (1.0 - albedo) * transmissionCoefficient - netLongwaveConstant) / latentHeat
+    return netRadiationEquivalentEvaporation
+#%%CyML Model End%%
