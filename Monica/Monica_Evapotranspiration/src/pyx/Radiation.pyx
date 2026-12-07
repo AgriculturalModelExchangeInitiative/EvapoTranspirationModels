@@ -23,7 +23,7 @@ def model_radiation(float latitude,
     cdef float astronomic_daylength
     cdef float effective_daylength
     cdef float photoperiodic_daylength
-    cdef float sunshine_hours_global_radiation
+    cdef float actual_global_radiation
     cdef float extraterrestrial_radiation
     cdef float clear_day_radiation
     cdef float overcast_day_radiation
@@ -43,10 +43,11 @@ def model_radiation(float latitude,
     #cdef float phot_act_radiation_mean
     phot_act_radiation_mean = 3600.0 * (decl_sin * astronomic_daylength + 24.0
                                         / pi * decl_cos * sqrt(1.0 - arg_phot_act))
-    #cdef float clear_day_radiation = 0.0
     if phot_act_radiation_mean > 0.0 and astronomic_daylength > 0.0:
         clear_day_radiation = (0.5 * 1300.0 * phot_act_radiation_mean
                                * exp(-0.14 / (phot_act_radiation_mean / (astronomic_daylength * 3600.0))))
+    else:
+        clear_day_radiation = 0.0
     # Calculation of radiation on an overcast day [J m-2] - old DRO
     #cdef float overcast_day_radiation
     overcast_day_radiation = 0.2 * clear_day_radiation
@@ -62,14 +63,21 @@ def model_radiation(float latitude,
     sunset_solar_angle = acos(solar_angle)
     #cdef float extraterrestrial_radiation # [MJ m - 2]
     extraterrestrial_radiation = SC * (sunset_solar_angle * decl_sin + decl_cos * sin(sunset_solar_angle))
-    if sunshine_hours > 0.0:
-        if global_radiation <= 0.0 and astronomic_daylength > 0.0:
-            sunshine_hours_global_radiation = extraterrestrial_radiation * (0.19 + 0.55 * sunshine_hours / astronomic_daylength)
-        else:
-            sunshine_hours_global_radiation = 0.0
-    return  declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, sunshine_hours_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean
+    # Use the measured global radiation if there is one, otherwise estimate it from the
+    # sunshine hours (Angstrom formula, 0 sunshine hours = overcast day)
+    if global_radiation > 0.0:
+        actual_global_radiation = global_radiation
+    elif astronomic_daylength > 0.0:
+        actual_global_radiation = extraterrestrial_radiation * (0.19 + 0.55 * sunshine_hours / astronomic_daylength)
+    else:
+        actual_global_radiation = 0.0
+    return  declination, astronomic_daylength, effective_daylength, photoperiodic_daylength, actual_global_radiation, extraterrestrial_radiation, clear_day_radiation, overcast_day_radiation, phot_act_radiation_mean
 
 
+
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 def bound(float lower, float value, float upper):
     if value < lower:
@@ -77,6 +85,14 @@ def bound(float lower, float value, float upper):
     if value > upper:
         return upper
     return value
+
+
+
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+from math import *
 
 def calc_declinations(float latitude, int julian_day):
   # calculation of declination - old DEC
@@ -92,7 +108,6 @@ def calc_declinations(float latitude, int julian_day):
   decl_cos = cos(declination * pi / 180.0) * cos(latitude * pi / 180.0)
 
   return declination, decl_sin, decl_cos
-
 
 
 def calc_astronomic_daylength(float latitude, int julian_day):
@@ -111,7 +126,6 @@ def calc_astronomic_daylength(float latitude, int julian_day):
   return astronomic_daylength
 
 
-
 def calc_effective_daylength(float latitude, int julian_day):
   cdef float declination
   cdef float decl_sin
@@ -128,7 +142,6 @@ def calc_effective_daylength(float latitude, int julian_day):
   return effective_daylength
 
 
-
 def calc_photoperiodic_daylength(float latitude, int julian_day):
   cdef float declination
   cdef float decl_sin
@@ -143,4 +156,5 @@ def calc_photoperiodic_daylength(float latitude, int julian_day):
   photoperiodic_daylength = 12.0 * (pi + 2.0 * asin(photo_daylength)) / pi
 
   return photoperiodic_daylength
+
 

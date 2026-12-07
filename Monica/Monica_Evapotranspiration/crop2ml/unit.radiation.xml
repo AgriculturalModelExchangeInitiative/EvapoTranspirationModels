@@ -38,17 +38,17 @@
     <Outputs>
         <Output name="declination" description="declination"
                 variablecategory="auxiliary"
-                datatype="DOUBLE" max="" min="0" unit=""/>
+                datatype="DOUBLE" max="23.45" min="-23.45" unit="degree"/>
         <Output name="astronomic_daylength" description="astronomic_daylength"
                 variablecategory="auxiliary"
-                datatype="DOUBLE" max="" min="0" unit="mm"/>
+                datatype="DOUBLE" max="24" min="0" unit="h"/>
         <Output name="effective_daylength" description="effective_daylength"
                 variablecategory="auxiliary"
-                datatype="DOUBLE" max="" min="0" unit="mm"/>
+                datatype="DOUBLE" max="24" min="0" unit="h"/>
         <Output name="photoperiodic_daylength" description="photoperiodic_daylength"
                 variablecategory="auxiliary"
-                datatype="DOUBLE" max="" min="0" unit="mm"/>
-        <Output name="sunshine_hours_global_radiation" description="global radiation calculated from sunshine hours"
+                datatype="DOUBLE" max="24" min="0" unit="h"/>
+        <Output name="actual_global_radiation" description="global radiation: the input global_radiation if > 0, otherwise estimated from sunshine_hours and extraterrestrial radiation"
                 variablecategory="auxiliary"
                 datatype="DOUBLE" max="" min="0" unit="MJ/m2"/>
         <Output name="extraterrestrial_radiation" description="extraterrestrial_radiation"
@@ -56,10 +56,10 @@
                 datatype="DOUBLE" max="" min="0" unit="MJ/m2"/>
         <Output name="clear_day_radiation" description="clear_day_radiation"
                 variablecategory="auxiliary"
-                datatype="DOUBLE" max="" min="0" unit="MJ/m2"/>
+                datatype="DOUBLE" max="" min="0" unit="J/m2"/>
         <Output name="overcast_day_radiation" description="overcast_day_radiation"
                 variablecategory="auxiliary"
-                datatype="DOUBLE" max="" min="0" unit="MJ/m2"/>
+                datatype="DOUBLE" max="" min="0" unit="J/m2"/>
         <Output name="phot_act_radiation_mean" description="phot_act_radiation_mean"
                 variablecategory="auxiliary"
                 datatype="DOUBLE" max="" min="0" unit="J/m2"/>

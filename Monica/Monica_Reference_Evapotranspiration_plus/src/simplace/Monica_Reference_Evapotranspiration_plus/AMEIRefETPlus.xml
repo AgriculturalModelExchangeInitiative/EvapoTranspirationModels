@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//SIMPLACE/DTD GRP 1.0//EN" "http://simplace.net/dtd/GroupComponent.dtd">
+<configuration class="net.simplace.sim.components.Monica_Reference_Evapotranspiration_plus.AMEIRefETPlus">
+    <simgroup>
+        <simcomponent id="Radiation" class="net.simplace.sim.components.Monica_Reference_Evapotranspiration_plus.Radiation">
+            <input id="latitude" source="AMEIRefETPlus.latitude"/>
+            <input id="global_radiation" source="AMEIRefETPlus.global_radiation"/>
+            <input id="julian_day" source="AMEIRefETPlus.julian_day"/>
+            <input id="sunshine_hours" source="AMEIRefETPlus.sunshine_hours"/>
+            <output id="declination" destination="AMEIRefETPlus.declination"/>
+            <output id="astronomic_daylength" destination="AMEIRefETPlus.astronomic_daylength"/>
+            <output id="effective_daylength" destination="AMEIRefETPlus.effective_daylength"/>
+            <output id="photoperiodic_daylength" destination="AMEIRefETPlus.photoperiodic_daylength"/>
+            <output id="actual_global_radiation" destination="AMEIRefETPlus.actual_global_radiation"/>
+            <output id="clear_day_radiation" destination="AMEIRefETPlus.clear_day_radiation"/>
+            <output id="overcast_day_radiation" destination="AMEIRefETPlus.overcast_day_radiation"/>
+            <output id="phot_act_radiation_mean" destination="AMEIRefETPlus.phot_act_radiation_mean"/></simcomponent>
+        <simcomponent id="SaturatedVaporPressure" class="net.simplace.sim.components.Monica_Reference_Evapotranspiration_plus.SaturatedVaporPressure">
+            <input id="max_air_temperature" source="AMEIRefETPlus.max_air_temperature"/>
+            <input id="min_air_temperature" source="AMEIRefETPlus.min_air_temperature"/>
+            <input id="relative_humidity" source="AMEIRefETPlus.relative_humidity"/></simcomponent>
+        <simcomponent id="NetRadiation" class="net.simplace.sim.components.Monica_Reference_Evapotranspiration_plus.NetRadiation">
+            <input id="reference_albedo" source="AMEIRefETPlus.reference_albedo"/>
+            <input id="height_nn" source="AMEIRefETPlus.height_nn"/>
+            <input id="max_air_temperature" source="AMEIRefETPlus.max_air_temperature"/>
+            <input id="min_air_temperature" source="AMEIRefETPlus.min_air_temperature"/>
+            <input id="actual_global_radiation" source="Radiation.actual_global_radiation"/>
+            <input id="extraterrestrial_radiation" source="Radiation.extraterrestrial_radiation"/>
+            <input id="vapor_pressure" source="SaturatedVaporPressure.vapor_pressure"/></simcomponent>
+        <simcomponent id="SaturationVaporPressureDeficit" class="net.simplace.sim.components.Monica_Reference_Evapotranspiration_plus.SaturationVaporPressureDeficit">
+            <input id="saturated_vapor_pressure" source="SaturatedVaporPressure.saturated_vapor_pressure"/>
+            <input id="vapor_pressure" source="SaturatedVaporPressure.vapor_pressure"/></simcomponent>
+        <simcomponent id="ReferenceEvapotranspiration" class="net.simplace.sim.components.Monica_Reference_Evapotranspiration_plus.ReferenceEvapotranspiration">
+            <input id="height_nn" source="AMEIRefETPlus.height_nn"/>
+            <input id="latent_heat_of_vaporization" source="AMEIRefETPlus.latent_heat_of_vaporization"/>
+            <input id="mean_air_temperature" source="AMEIRefETPlus.mean_air_temperature"/>
+            <input id="wind_speed" source="AMEIRefETPlus.wind_speed"/>
+            <input id="wind_speed_height" source="AMEIRefETPlus.wind_speed_height"/>
+            <input id="stomata_resistance" source="AMEIRefETPlus.stomata_resistance"/>
+            <input id="net_radiation" source="NetRadiation.net_radiation"/>
+            <input id="saturation_vapor_pressure_deficit" source="SaturationVaporPressureDeficit.saturation_vapor_pressure_deficit"/>
+            <output id="reference_evapotranspiration" destination="AMEIRefETPlus.reference_evapotranspiration"/></simcomponent></simgroup></configuration>

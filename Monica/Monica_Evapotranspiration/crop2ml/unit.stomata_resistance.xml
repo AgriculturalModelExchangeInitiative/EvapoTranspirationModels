@@ -36,7 +36,7 @@
         <!-- auxiliary -->
         <Input name="saturation_vapor_pressure_deficit" description="saturation_vapor_pressure_deficit"
                inputtype="variable" variablecategory="auxiliary"
-               datatype="DOUBLE" max="" min="0" unit="kPa"/>
+               datatype="DOUBLE" max="" min="0" default="0" unit="kPa"/>
         <Input name="gross_photosynthesis_reference_mol"
                description="gross_photosynthesis_reference_mol (-1 = not supplied = no crop)"
                inputtype="variable" variablecategory="auxiliary"
@@ -45,9 +45,9 @@
         <!-- states -->
     </Inputs>
     <Outputs>
-        <Output name="stomata_resistance" description="stomata resistance (FAO default value is 100)"
+        <Output name="stomata_resistance" description="stomata resistance (FAO default value is 100, 0 if there is no crop)"
                variablecategory="auxiliary"
-               datatype="DOUBLE" max="10000" min="0" unit="s/m"/>
+               datatype="DOUBLE" max="1000000" min="0" unit="s/m"/>
     </Outputs>
     <!-- if there is no state, there is no need for an initialization function -->
 <!--    <Initialization name="init_reference_evapotranspiration" language="cyml"-->
