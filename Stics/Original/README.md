@@ -82,5 +82,4 @@ reads a 366-value table and the component recomputes it from the formula that
 generated that table.
 
 The two originals above are separate hand transcriptions of the same STICS
-equations, so their agreement with each other proves nothing. The figures
-against STICS executed are what do.
+equations, so their agreement with each other proves nothing.
