@@ -1,1 +1,0 @@
-equilibriumEvaporation=equilibrium_from_intermediates(slopeVapourPressure, psychrometricConstant, netRadiationEquivalentEvaporation)
