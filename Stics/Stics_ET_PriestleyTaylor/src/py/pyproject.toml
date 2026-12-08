@@ -1,0 +1,9 @@
+[build-system]
+requires = ["setuptools>=61", "setuptools_scm[toml]>=7"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "Stics_ET_PriestleyTaylor"
+authors = [{name = "Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)"}]
+description=""
+version="0.1"
+dependencies = ["pandas","numpy"]

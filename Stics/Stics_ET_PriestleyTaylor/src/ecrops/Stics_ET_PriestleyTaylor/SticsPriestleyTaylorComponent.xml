@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<Workflows>
+    <DrivingVariables>
+        <DrivingVariable name="meanTemperature" description="mean air temperature of the day; STICS tmoy, protocol TAVD" unitofmeasure="degC" type="number"/>
+        <DrivingVariable name="globalRadiation" description="global incident shortwave radiation; STICS trg, protocol SRAD" unitofmeasure="MJ m-2 d-1" type="number"/>
+    </DrivingVariables>
+    <Init>
+        <Variable name="stics_priestley_taylor" env="locals" source="Printable()"/>
+        <Variable name="stics_priestley_taylor.inputs" env="locals" source="Printable()"/>
+        <Variable name="allparameters" env="locals" source="allparameters"/>
+        <Variable name="stics_priestley_taylor.inputs.meanTemperature" source="drivingVariables['meanTemperature']"/>
+        <Variable name="stics_priestley_taylor.inputs.globalRadiation" source="drivingVariables['globalRadiation']"/>
+    </Init>
+    <Workflow name="SticsPriestleyTaylor" run="ON">
+        <Step>Stics_ET_PriestleyTaylor.link_inputs_to_psychrometric_constant|LinkInputsToPsychrometricConstant</Step>
+        <Step>Stics_ET_PriestleyTaylor.psychrometricconstant|PsychrometricConstant</Step>
+        <Step>Stics_ET_PriestleyTaylor.link_inputs_to_slope_saturation_vapour_pressure|LinkInputsToSlopeSaturationVapourPressure</Step>
+        <Step>Stics_ET_PriestleyTaylor.slopesaturationvapourpressure|SlopeSaturationVapourPressure</Step>
+        <Step>Stics_ET_PriestleyTaylor.link_inputs_to_net_radiation_equilibrium|LinkInputsToNetRadiationEquilibrium</Step>
+        <Step>Stics_ET_PriestleyTaylor.netradiationequilibrium|NetRadiationEquilibrium</Step>
+        <Step>Stics_ET_PriestleyTaylor.link_inputs_to_equilibrium_evaporation|LinkInputsToEquilibriumEvaporation</Step>
+        <Step>Stics_ET_PriestleyTaylor.equilibriumevaporation|EquilibriumEvaporation</Step>
+        <Step>Stics_ET_PriestleyTaylor.link_inputs_to_priestley_taylor_potential_e_t|LinkInputsToPriestleyTaylorPotentialET</Step>
+        <Step>Stics_ET_PriestleyTaylor.priestleytaylorpotentialet|PriestleyTaylorPotentialET</Step>
+        <Output>
+            <Variable name="psychrometricConstant" source="status.psychrometric_constant.outputs.psychrometricConstant" description="psychrometric constant; STICS gamma"/>
+            <Variable name="slopeVapourPressure" source="status.slope_saturation_vapour_pressure.outputs.slopeVapourPressure" description="slope of the saturation vapour pressure curve; STICS delt or deltat"/>
+            <Variable name="netRadiationEquivalentEvaporation" source="status.net_radiation_equilibrium.outputs.netRadiationEquivalentEvaporation" description="net radiation expressed as a water depth; STICS rnet in calceeq.f90"/>
+            <Variable name="equilibriumEvaporation" source="status.equilibrium_evaporation.outputs.equilibriumEvaporation" description="equilibrium evaporation; STICS eeq"/>
+            <Variable name="potentialEvapotranspiration" source="status.priestley_taylor_potential_e_t.rates.potentialEvapotranspiration" description="Priestley-Taylor potential evapotranspiration; STICS tetp"/>
+        </Output>
+    </Workflow>
+</Workflows>

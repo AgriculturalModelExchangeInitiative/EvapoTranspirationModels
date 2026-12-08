@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//SIMPLACE/DTD GRP 1.0//EN" "http://simplace.net/dtd/GroupComponent.dtd">
+<configuration class="net.simplace.sim.components.Stics_ET_PriestleyTaylor.SticsPriestleyTaylor">
+    <simgroup>
+        <simcomponent id="PsychrometricConstant" class="net.simplace.sim.components.Stics_ET_PriestleyTaylor.PsychrometricConstant">
+            <input id="atmosphericPressure" source="SticsPriestleyTaylor.atmosphericPressure"/>
+            <output id="psychrometricConstant" destination="SticsPriestleyTaylor.psychrometricConstant"/></simcomponent>
+        <simcomponent id="SlopeSaturationVapourPressure" class="net.simplace.sim.components.Stics_ET_PriestleyTaylor.SlopeSaturationVapourPressure">
+            <input id="meanTemperature" source="SticsPriestleyTaylor.meanTemperature"/>
+            <output id="slopeVapourPressure" destination="SticsPriestleyTaylor.slopeVapourPressure"/></simcomponent>
+        <simcomponent id="NetRadiationEquilibrium" class="net.simplace.sim.components.Stics_ET_PriestleyTaylor.NetRadiationEquilibrium">
+            <input id="globalRadiation" source="SticsPriestleyTaylor.globalRadiation"/>
+            <input id="albedo" source="SticsPriestleyTaylor.albedo"/>
+            <input id="latentHeat" source="SticsPriestleyTaylor.latentHeat"/>
+            <input id="transmissionCoefficient" source="SticsPriestleyTaylor.transmissionCoefficient"/>
+            <input id="netLongwaveConstant" source="SticsPriestleyTaylor.netLongwaveConstant"/>
+            <output id="netRadiationEquivalentEvaporation" destination="SticsPriestleyTaylor.netRadiationEquivalentEvaporation"/></simcomponent>
+        <simcomponent id="EquilibriumEvaporation" class="net.simplace.sim.components.Stics_ET_PriestleyTaylor.EquilibriumEvaporation">
+            <input id="psychrometricConstant" source="PsychrometricConstant.psychrometricConstant"/>
+            <input id="slopeVapourPressure" source="SlopeSaturationVapourPressure.slopeVapourPressure"/>
+            <input id="netRadiationEquivalentEvaporation" source="NetRadiationEquilibrium.netRadiationEquivalentEvaporation"/>
+            <output id="equilibriumEvaporation" destination="SticsPriestleyTaylor.equilibriumEvaporation"/></simcomponent>
+        <simcomponent id="PriestleyTaylorPotentialET" class="net.simplace.sim.components.Stics_ET_PriestleyTaylor.PriestleyTaylorPotentialET">
+            <input id="alphaPT" source="SticsPriestleyTaylor.alphaPT"/>
+            <input id="equilibriumEvaporation" source="EquilibriumEvaporation.equilibriumEvaporation"/>
+            <output id="potentialEvapotranspiration" destination="SticsPriestleyTaylor.potentialEvapotranspiration"/></simcomponent></simgroup></configuration>
