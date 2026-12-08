@@ -3,7 +3,7 @@ MODULE Sticspriestleytaylormod
     USE Slopesaturationvapourpressuremod
     USE Netradiationequilibriummod
     USE Equilibriumevaporationmod
-    USE Priestleytaylorreferenceetmod
+    USE Priestleytaylorpotentialetmod
     IMPLICIT NONE
 CONTAINS
 
@@ -16,7 +16,7 @@ CONTAINS
         transmissionCoefficient, &
         netLongwaveConstant, &
         alphaPT, &
-        referenceEvapotranspiration, &
+        potentialEvapotranspiration, &
         equilibriumEvaporation, &
         netRadiationEquivalentEvaporation, &
         slopeVapourPressure, &
@@ -35,7 +35,7 @@ CONTAINS
         REAL, INTENT(OUT) :: slopeVapourPressure
         REAL, INTENT(OUT) :: netRadiationEquivalentEvaporation
         REAL, INTENT(OUT) :: equilibriumEvaporation
-        REAL, INTENT(OUT) :: referenceEvapotranspiration
+        REAL, INTENT(OUT) :: potentialEvapotranspiration
         !- Name: SticsPriestleyTaylor -Version: 1.0, -Time step: 1
         !- Description:
     !            * Title: STICS Priestley-Taylor potential evapotranspiration
@@ -43,7 +43,7 @@ CONTAINS
     !            * Reference: Priestley C.H.B. & Taylor R.J. (1972) Mon. Weather Rev. 100, 81-92; STICS source lines are modulostics commit 3d3c5b7 (2026-08-24), paths relative to stics/src/: utilities/climate/calceeq.f90 l. 11-41 (the whole function) and initializations/iniclim.f90 l. 468-483 (call site, alpha and clamp)
     !            * ModelID: STICS.ET.PriestleyTaylor
     !            * Institution: INRAE
-    !            * ExtendedDescription: Potential evapotranspiration after Priestley and Taylor as implemented in STICS (station parameter P_codeetp = 4). AgMIP Wheat ET study 2 module code STPTXX. This is a potential ET, not a reference-crop ET0: no plant height, LAI or canopy resistance enters it. Inputs: meanTemperature (degC) and globalRadiation (MJ m-2 d-1) daily; atmosphericPressure (mbar), alphaPT, albedo, latentHeat (MJ kg-1), transmissionCoefficient and netLongwaveConstant (MJ m-2 d-1) as parameters. Five outputs, returned in call-chain order, with referenceEvapotranspiration (mm d-1) LAST, not first: psychrometricConstant, slopeVapourPressure, netRadiationEquivalentEvaporation, equilibriumEvaporation, referenceEvapotranspiration. Call with keyword arguments, or read the order from the OutputLink elements of this composition.
+    !            * ExtendedDescription: Potential evapotranspiration after Priestley and Taylor as implemented in STICS (station parameter P_codeetp = 4). AgMIP Wheat ET study 2 module code STPTXX. This is a potential ET, not a reference-crop ET0: no plant height, LAI or canopy resistance enters it. Inputs: meanTemperature (degC) and globalRadiation (MJ m-2 d-1) daily; atmosphericPressure (mbar), alphaPT, albedo, latentHeat (MJ kg-1), transmissionCoefficient and netLongwaveConstant (MJ m-2 d-1) as parameters. Five outputs, returned in call-chain order, with potentialEvapotranspiration (mm d-1) LAST, not first: psychrometricConstant, slopeVapourPressure, netRadiationEquivalentEvaporation, equilibriumEvaporation, potentialEvapotranspiration. Call with keyword arguments, or read the order from the OutputLink elements of this composition.
     !            * ShortDescription: Computes the STICS Priestley-Taylor potential evapotranspiration from daily weather, for the AgMIP Wheat ET2 exercise.
         !- inputs:
     !            * name: atmosphericPressure
@@ -127,8 +127,8 @@ CONTAINS
     !                          ** uri : https://github.com/SticsRPacks
     !                          ** inputtype : parameter
         !- outputs:
-    !            * name: referenceEvapotranspiration
-    !                          ** description : Priestley-Taylor reference evapotranspiration; STICS tetp
+    !            * name: potentialEvapotranspiration
+    !                          ** description : Priestley-Taylor potential evapotranspiration; STICS tetp
     !                          ** variablecategory : rate
     !                          ** datatype : DOUBLE
     !                          ** min : 0
@@ -177,8 +177,8 @@ CONTAINS
         call model_equilibriumevaporation(slopeVapourPressure,  &
                 psychrometricConstant,  &
                 netRadiationEquivalentEvaporation,equilibriumEvaporation)
-        call model_priestleytaylorreferenceet(equilibriumEvaporation,  &
-                alphaPT,referenceEvapotranspiration)
+        call model_priestleytaylorpotentialet(equilibriumEvaporation,  &
+                alphaPT,potentialEvapotranspiration)
     END SUBROUTINE model_sticspriestleytaylor
     !%%CyML Composition End%%
 

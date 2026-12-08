@@ -33,7 +33,7 @@ Two caveats for anyone regenerating:
   tests come out with no assertions and no error. Proposing this syntax to AMEI
   is pending;
 - the composition lists its `OutputLink` elements in call-chain order, so the
-  outputs do **not** come back with `referenceEvapotranspiration` first. Call
+  outputs do **not** come back with `potentialEvapotranspiration` first. Call
   with keyword arguments, or read the order out of
   `../Stics_ET_*/crop2ml/composition.*.xml`.
 

@@ -6,7 +6,7 @@ MODULE Sticspenmanmod
     USE Extraterrestrialradiationmod
     USE Insolationfractionmod
     USE Netradiationmod
-    USE Penmanreferenceetmod
+    USE Penmanpotentialetmod
     IMPLICIT NONE
 CONTAINS
 
@@ -23,7 +23,7 @@ CONTAINS
         angstromB, &
         albedo, &
         windSpeed, &
-        referenceEvapotranspiration, &
+        potentialEvapotranspiration, &
         netRadiation, &
         netLongwaveRadiation, &
         extraterrestrialRadiation, &
@@ -57,7 +57,7 @@ CONTAINS
         REAL, INTENT(OUT) :: insolationFraction
         REAL, INTENT(OUT) :: netLongwaveRadiation
         REAL, INTENT(OUT) :: netRadiation
-        REAL, INTENT(OUT) :: referenceEvapotranspiration
+        REAL, INTENT(OUT) :: potentialEvapotranspiration
         !- Name: SticsPenman -Version: 1.0, -Time step: 1
         !- Description:
     !            * Title: STICS Penman potential evapotranspiration
@@ -65,7 +65,7 @@ CONTAINS
     !            * Reference: Penman H.L. (1948) Proc. R. Soc. London A 193, 120-145; STICS source lines are modulostics commit 3d3c5b7 (2026-08-24), paths relative to stics/src/: utilities/climate/calpenman.f90 l. 16-77 (the whole subroutine); call site initializations/iniclim.f90 l. 521, with tvent2m set at l. 324
     !            * ModelID: STICS.ET.Penman
     !            * Institution: INRAE
-    !            * ExtendedDescription: Potential evapotranspiration after Penman (1948) as implemented in STICS (station parameter P_codeetp = 2), with Brunt-type net longwave radiation. AgMIP Wheat ET study 2 module code STPXXX. This is a potential ET, not a reference-crop ET0: no plant height, LAI or canopy resistance enters it. Twelve inputs: dayOfYear, meanTemperature (degC), vapourPressure (mbar), globalRadiation (MJ m-2 d-1) and windSpeed (m s-1) daily; latitude (degree), atmosphericPressure (mbar), albedo, angstromA, angstromB, prescribeLatentHeat and latentHeatPrescribed (MJ kg-1) as parameters. The wind speed is used as given, at whatever height it was measured; STICS applies no height correction in this path. Eleven outputs, returned in call-chain order, with referenceEvapotranspiration (mm d-1) LAST, not first: psychrometricConstant, slopeVapourPressure, saturationDeficit, saturationVapourPressure, latentHeat, extraterrestrialRadiation, solarDeclination, insolationFraction, netLongwaveRadiation, netRadiation, referenceEvapotranspiration. Call with keyword arguments, or read the order from the OutputLink elements of this composition.
+    !            * ExtendedDescription: Potential evapotranspiration after Penman (1948) as implemented in STICS (station parameter P_codeetp = 2), with Brunt-type net longwave radiation. AgMIP Wheat ET study 2 module code STPXXX. This is a potential ET, not a reference-crop ET0: no plant height, LAI or canopy resistance enters it. Twelve inputs: dayOfYear, meanTemperature (degC), vapourPressure (mbar), globalRadiation (MJ m-2 d-1) and windSpeed (m s-1) daily; latitude (degree), atmosphericPressure (mbar), albedo, angstromA, angstromB, prescribeLatentHeat and latentHeatPrescribed (MJ kg-1) as parameters. The wind speed is used as given, at whatever height it was measured; STICS applies no height correction in this path. Eleven outputs, returned in call-chain order, with potentialEvapotranspiration (mm d-1) LAST, not first: psychrometricConstant, slopeVapourPressure, saturationDeficit, saturationVapourPressure, latentHeat, extraterrestrialRadiation, solarDeclination, insolationFraction, netLongwaveRadiation, netRadiation, potentialEvapotranspiration. Call with keyword arguments, or read the order from the OutputLink elements of this composition.
     !            * ShortDescription: Computes the STICS Penman potential evapotranspiration from daily weather, for the AgMIP Wheat ET2 exercise.
         !- inputs:
     !            * name: atmosphericPressure
@@ -187,8 +187,8 @@ CONTAINS
     !                          ** uri : https://github.com/SticsRPacks
     !                          ** inputtype : variable
         !- outputs:
-    !            * name: referenceEvapotranspiration
-    !                          ** description : Penman reference evapotranspiration; STICS etpp
+    !            * name: potentialEvapotranspiration
+    !                          ** description : Penman potential evapotranspiration; STICS etpp
     !                          ** variablecategory : rate
     !                          ** datatype : DOUBLE
     !                          ** min : 0
@@ -283,9 +283,9 @@ CONTAINS
         call model_netradiation(globalRadiation, meanTemperature,  &
                 vapourPressure, insolationFraction,  &
                 albedo,netLongwaveRadiation,netRadiation)
-        call model_penmanreferenceet(netRadiation, latentHeat,  &
+        call model_penmanpotentialet(netRadiation, latentHeat,  &
                 slopeVapourPressure, psychrometricConstant, saturationDeficit,  &
-                windSpeed,referenceEvapotranspiration)
+                windSpeed,potentialEvapotranspiration)
     END SUBROUTINE model_sticspenman
     !%%CyML Composition End%%
 

@@ -1,15 +1,15 @@
-MODULE Penmanreferenceetmod
+MODULE Penmanpotentialetmod
     IMPLICIT NONE
 CONTAINS
 
     !%%CyML Model Begin%%
-    SUBROUTINE model_penmanreferenceet(netRadiation, &
+    SUBROUTINE model_penmanpotentialet(netRadiation, &
         latentHeat, &
         slopeVapourPressure, &
         psychrometricConstant, &
         saturationDeficit, &
         windSpeed, &
-        referenceEvapotranspiration)
+        potentialEvapotranspiration)
         IMPLICIT NONE
         INTEGER:: i_cyml_r
         REAL, INTENT(IN) :: netRadiation
@@ -18,17 +18,16 @@ CONTAINS
         REAL, INTENT(IN) :: psychrometricConstant
         REAL, INTENT(IN) :: saturationDeficit
         REAL, INTENT(IN) :: windSpeed
-        REAL, INTENT(OUT) :: referenceEvapotranspiration
+        REAL, INTENT(OUT) :: potentialEvapotranspiration
         !%%CyML Description Begin%%
-        !- Name: PenmanReferenceET -Version: 1.0, -Time step: 1
+        !- Name: PenmanPotentialET -Version: 1.0, -Time step: 1
         !- Description:
-    !            * Title: Penman reference evapotranspiration
+    !            * Title: Penman potential evapotranspiration
     !            * Authors: Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)
     !            * Reference: Penman H.L. (1948) Proc. R. Soc. London A 193, 120-145; STICS source lines are modulostics commit 3d3c5b7 (2026-08-24), paths relative to stics/src/: utilities/climate/calpenman.f90 l. 71 (etpp) and l. 73 (clamp to 0)
-    !            * Abstract: Penman reference evapotranspiration, the STICS P_codeetp = 2 path, floored at zero. The aerodynamic term uses the classical Penman (1948) wind function 0.26 * (1 + 0.54 * u2). AgMIP ET2 module code STPXXX. Note that ALPHA does not enter this formulation, so the three protocol ALPHA levels give identical results.
     !            * Institution: INRAE
-    !            * ExtendedDescription: 
-    !            * ShortDescription: 
+    !            * ExtendedDescription: Potential evapotranspiration after Penman (1948), in mm d-1, as the sum of a radiative and an aerodynamic term weighted by delt / (delt + gamma), then floored at zero (utilities/climate/calpenman.f90 l. 71 and l. 73). STICS keeps the classical Penman wind function 0.26 * (1 + 0.54 * u2) of the 1948 paper rather than the FAO-56 form 900 / (T + 273) * u2, and introduces no surface resistance: this is a potential evaporative demand, not a reference-crop ET0, and neither plant height, nor LAI, nor canopy resistance enters it. STICS names the result etpp and documents it as Potential evapotranspiration as given by Penman formula. The wind speed is used at whatever height it was measured; STICS applies no logarithmic height correction in this path, although the variable it reads is named tvent2m. The floor at zero is reached on cold overcast days when the Brunt longwave loss exceeds the absorbed shortwave. ALPHA does not appear in this formulation, so the three protocol ALPHA levels give identical results for this module. AgMIP ET2 module code STPXXX.
+    !            * ShortDescription: Penman potential evapotranspiration, the STICS P_codeetp = 2 path, floored at zero. AgMIP ET2 module code STPXXX.
         !- inputs:
     !            * name: netRadiation
     !                          ** description : net radiation; STICS rnetpen, protocol NETRAD
@@ -91,8 +90,8 @@ CONTAINS
     !                          ** uri : https://github.com/SticsRPacks
     !                          ** inputtype : variable
         !- outputs:
-    !            * name: referenceEvapotranspiration
-    !                          ** description : Penman reference evapotranspiration; STICS etpp
+    !            * name: potentialEvapotranspiration
+    !                          ** description : Penman potential evapotranspiration; STICS etpp
     !                          ** variablecategory : rate
     !                          ** datatype : DOUBLE
     !                          ** min : 0
@@ -113,15 +112,15 @@ CONTAINS
     !                                        *** input psychrometricConstant : 0.65
     !                                        *** input saturationDeficit : 7.0375
     !                                        *** input windSpeed : 2.0
-    !                                        *** output referenceEvapotranspiration : 1.9808 (precision 4)
+    !                                        *** output potentialEvapotranspiration : 1.9808 (precision 4)
         !%%CyML Description End%%
 
         !%%CyML Compute Begin%%
-        referenceEvapotranspiration = penman_from_intermediates(netRadiation,  &
+        potentialEvapotranspiration = penman_from_intermediates(netRadiation,  &
                 latentHeat, slopeVapourPressure, psychrometricConstant,  &
                 saturationDeficit, windSpeed)
         !%%CyML Compute End%%
-    END SUBROUTINE model_penmanreferenceet
+    END SUBROUTINE model_penmanpotentialet
     !%%CyML Model End%%
 
     FUNCTION penman_from_intermediates(net_radiation, latent_heat, slope,  &

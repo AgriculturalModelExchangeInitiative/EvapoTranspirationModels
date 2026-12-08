@@ -1,5 +1,5 @@
 !===============================================================================
-! STICS Priestley-Taylor reference evapotranspiration -- standalone module
+! STICS Priestley-Taylor potential evapotranspiration -- standalone module
 !
 ! AgMIP Wheat ET study 2, Phase 1.  Module code: STPTXX
 !
@@ -63,7 +63,7 @@ module stics_priestley_taylor_m
 contains
 
 !-------------------------------------------------------------------------------
-!> Priestley-Taylor potential (reference) evapotranspiration, mm d-1.
+!> Priestley-Taylor potential evapotranspiration, mm d-1.
 !>
 !> Faithful to STICS: tetp = calceeq(tmoy, trg, P_patm) * P_alphapt, clamped
 !> to be non-negative (iniclim.f90 emits history message 202 on clamping).

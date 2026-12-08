@@ -1,26 +1,25 @@
-MODULE Priestleytaylorreferenceetmod
+MODULE Priestleytaylorpotentialetmod
     IMPLICIT NONE
 CONTAINS
 
     !%%CyML Model Begin%%
-    SUBROUTINE model_priestleytaylorreferenceet(equilibriumEvaporation, &
+    SUBROUTINE model_priestleytaylorpotentialet(equilibriumEvaporation, &
         alphaPT, &
-        referenceEvapotranspiration)
+        potentialEvapotranspiration)
         IMPLICIT NONE
         INTEGER:: i_cyml_r
         REAL, INTENT(IN) :: equilibriumEvaporation
         REAL, INTENT(IN) :: alphaPT
-        REAL, INTENT(OUT) :: referenceEvapotranspiration
+        REAL, INTENT(OUT) :: potentialEvapotranspiration
         !%%CyML Description Begin%%
-        !- Name: PriestleyTaylorReferenceET -Version: 1.0, -Time step: 1
+        !- Name: PriestleyTaylorPotentialET -Version: 1.0, -Time step: 1
         !- Description:
-    !            * Title: Priestley-Taylor reference evapotranspiration
+    !            * Title: Priestley-Taylor potential evapotranspiration
     !            * Authors: Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)
     !            * Reference: Priestley C.H.B. & Taylor R.J. (1972) Mon. Weather Rev. 100, 81-92; STICS source lines are modulostics commit 3d3c5b7 (2026-08-24), paths relative to stics/src/: initializations/iniclim.f90 l. 469 (etp_PT_day = eeq * P_alphapt) and l. 480-483 (clamp to 0); the P_codeetp == ETP_PT branch is l. 471-484
-    !            * Abstract: Priestley-Taylor reference evapotranspiration, the STICS P_codeetp = 4 path: tetp = eeq * P_alphapt, floored at zero as iniclim.f90 does. AgMIP ET2 module code STPTXX.
     !            * Institution: INRAE
-    !            * ExtendedDescription: 
-    !            * ShortDescription: 
+    !            * ExtendedDescription: Potential evapotranspiration after Priestley and Taylor, in mm d-1, as the one multiplication tetp = eeq * P_alphapt applied to the equilibrium evaporation, then floored at zero (initializations/iniclim.f90 l. 469 and l. 480-483, inside the P_codeetp == ETP_PT branch at l. 471-484; STICS emits history message 202 when the floor is applied). P_alphapt is a STICS station parameter, 1.26 by default, and it is the only place where the advective part of the evaporative demand is represented in this path: there is no vapour pressure deficit and no wind speed anywhere in the chain. The result is a potential evapotranspiration, not a reference-crop ET0; no plant height, LAI or canopy resistance enters it. Unlike the Penman path, this one is sensitive to the protocol ALPHA levels, by construction linearly so. AgMIP ET2 module code STPTXX.
+    !            * ShortDescription: Priestley-Taylor potential evapotranspiration, the STICS P_codeetp = 4 path: the equilibrium evaporation times alpha, floored at zero. AgMIP ET2 module code STPTXX.
         !- inputs:
     !            * name: equilibriumEvaporation
     !                          ** description : equilibrium evaporation; STICS eeq
@@ -43,8 +42,8 @@ CONTAINS
     !                          ** uri : https://github.com/SticsRPacks
     !                          ** inputtype : parameter
         !- outputs:
-    !            * name: referenceEvapotranspiration
-    !                          ** description : Priestley-Taylor reference evapotranspiration; STICS tetp
+    !            * name: potentialEvapotranspiration
+    !                          ** description : Priestley-Taylor potential evapotranspiration; STICS tetp
     !                          ** variablecategory : rate
     !                          ** datatype : DOUBLE
     !                          ** min : 0
@@ -61,15 +60,15 @@ CONTAINS
     !                          ** description : values produced by the original STICS code
     !                          ** test : test1
     !                                        *** input equilibriumEvaporation : 1.2082
-    !                                        *** output referenceEvapotranspiration : 1.5223 (precision 4)
+    !                                        *** output potentialEvapotranspiration : 1.5223 (precision 4)
         !%%CyML Description End%%
 
         !%%CyML Compute Begin%%
-        referenceEvapotranspiration =  &
+        potentialEvapotranspiration =  &
                 priestley_taylor_from_equilibrium(equilibriumEvaporation,  &
                 alphaPT)
         !%%CyML Compute End%%
-    END SUBROUTINE model_priestleytaylorreferenceet
+    END SUBROUTINE model_priestleytaylorpotentialet
     !%%CyML Model End%%
 
     FUNCTION priestley_taylor_from_equilibrium(equilibrium_evaporation,  &

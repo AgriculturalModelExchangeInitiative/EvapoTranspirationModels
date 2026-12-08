@@ -1,5 +1,5 @@
 !===============================================================================
-! STICS Penman reference evapotranspiration -- standalone module
+! STICS Penman potential evapotranspiration -- standalone module
 !
 ! AgMIP Wheat ET study 2, Phase 1.  Module code: STPXXX
 !
@@ -452,7 +452,7 @@ module stics_penman_m
 contains
 
 !-------------------------------------------------------------------------------
-!> Penman potential (reference) evapotranspiration, mm d-1.
+!> Penman potential evapotranspiration, mm d-1.
 !> Verbatim translation of calpenman.f90.
 !>
 !> The STICS date argument is replaced by the day of year, which is all that
