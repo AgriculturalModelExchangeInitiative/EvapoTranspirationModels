@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ModelComposition PUBLIC " " "https://raw.githubusercontent.com/AgriculturalModelExchangeInitiative/crop2ml/master/ModelComposition.dtd">
+<ModelComposition name="SticsPenman" id="STICS.ET.Penman.SticsPenman" version="1.0" timestep="1">
+    <Description>
+        <Title>STICS Penman potential evapotranspiration</Title>
+        <Authors>Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)</Authors>
+        <Institution>INRAE</Institution>
+        <Reference>Penman H.L. (1948) Proc. R. Soc. London A 193, 120-145; STICS source lines are modulostics commit 3d3c5b7 (2026-08-24), paths relative to stics/src/: utilities/climate/calpenman.f90 l. 16-77 (the whole subroutine); call site initializations/iniclim.f90 l. 521, with tvent2m set at l. 324</Reference>
+        <ExtendedDescription>Potential evapotranspiration after Penman (1948) as implemented in STICS (station parameter P_codeetp = 2), with Brunt-type net longwave radiation. AgMIP Wheat ET study 2 module code STPXXX. This is a potential ET, not a reference-crop ET0: no plant height, LAI or canopy resistance enters it. Twelve inputs: dayOfYear, meanTemperature (degC), vapourPressure (mbar), globalRadiation (MJ m-2 d-1) and windSpeed (m s-1) daily; latitude (degree), atmosphericPressure (mbar), albedo, angstromA, angstromB, prescribeLatentHeat and latentHeatPrescribed (MJ kg-1) as parameters. The wind speed is used as given, at whatever height it was measured; STICS applies no height correction in this path. Eleven outputs, returned in call-chain order, with potentialEvapotranspiration (mm d-1) LAST, not first: psychrometricConstant, slopeVapourPressure, saturationDeficit, saturationVapourPressure, latentHeat, extraterrestrialRadiation, solarDeclination, insolationFraction, netLongwaveRadiation, netRadiation, potentialEvapotranspiration. Call with keyword arguments, or read the order from the OutputLink elements of this composition.</ExtendedDescription>
+        <ShortDescription>Computes the STICS Penman potential evapotranspiration from daily weather, for the AgMIP Wheat ET2 exercise.</ShortDescription></Description>
+    <Composition>
+        <Model name="PsychrometricConstant" id="STICS.ET.Penman.PsychrometricConstant" filename="unit.PsychrometricConstant.xml"/>
+        <Model name="SlopeSaturationVapourPressure" id="STICS.ET.Penman.SlopeSaturationVapourPressure" filename="unit.SlopeSaturationVapourPressure.xml"/>
+        <Model name="SaturationVapourPressureDeficit" id="STICS.ET.Penman.SaturationVapourPressureDeficit" filename="unit.SaturationVapourPressureDeficit.xml"/>
+        <Model name="LatentHeatOfVaporization" id="STICS.ET.Penman.LatentHeatOfVaporization" filename="unit.LatentHeatOfVaporization.xml"/>
+        <Model name="ExtraterrestrialRadiation" id="STICS.ET.Penman.ExtraterrestrialRadiation" filename="unit.ExtraterrestrialRadiation.xml"/>
+        <Model name="InsolationFraction" id="STICS.ET.Penman.InsolationFraction" filename="unit.InsolationFraction.xml"/>
+        <Model name="NetRadiation" id="STICS.ET.Penman.NetRadiation" filename="unit.NetRadiation.xml"/>
+        <Model name="PenmanPotentialET" id="STICS.ET.Penman.PenmanPotentialET" filename="unit.PenmanPotentialET.xml"/>
+        <Links>
+            <InputLink target="PsychrometricConstant.atmosphericPressure" source="atmosphericPressure"/>
+            <InputLink target="SlopeSaturationVapourPressure.meanTemperature" source="meanTemperature"/>
+            <InputLink target="SaturationVapourPressureDeficit.meanTemperature" source="meanTemperature"/>
+            <InputLink target="SaturationVapourPressureDeficit.vapourPressure" source="vapourPressure"/>
+            <InputLink target="LatentHeatOfVaporization.meanTemperature" source="meanTemperature"/>
+            <InputLink target="LatentHeatOfVaporization.prescribeLatentHeat" source="prescribeLatentHeat"/>
+            <InputLink target="LatentHeatOfVaporization.latentHeatPrescribed" source="latentHeatPrescribed"/>
+            <InputLink target="ExtraterrestrialRadiation.latitude" source="latitude"/>
+            <InputLink target="ExtraterrestrialRadiation.dayOfYear" source="dayOfYear"/>
+            <InputLink target="InsolationFraction.globalRadiation" source="globalRadiation"/>
+            <InputLink target="InsolationFraction.angstromA" source="angstromA"/>
+            <InputLink target="InsolationFraction.angstromB" source="angstromB"/>
+            <InputLink target="NetRadiation.globalRadiation" source="globalRadiation"/>
+            <InputLink target="NetRadiation.meanTemperature" source="meanTemperature"/>
+            <InputLink target="NetRadiation.vapourPressure" source="vapourPressure"/>
+            <InputLink target="NetRadiation.albedo" source="albedo"/>
+            <InputLink target="PenmanPotentialET.windSpeed" source="windSpeed"/>
+            <InternalLink target="PenmanPotentialET.psychrometricConstant" source="PsychrometricConstant.psychrometricConstant"/>
+            <InternalLink target="PenmanPotentialET.slopeVapourPressure" source="SlopeSaturationVapourPressure.slopeVapourPressure"/>
+            <InternalLink target="PenmanPotentialET.saturationDeficit" source="SaturationVapourPressureDeficit.saturationDeficit"/>
+            <InternalLink target="PenmanPotentialET.latentHeat" source="LatentHeatOfVaporization.latentHeat"/>
+            <InternalLink target="InsolationFraction.extraterrestrialRadiation" source="ExtraterrestrialRadiation.extraterrestrialRadiation"/>
+            <InternalLink target="NetRadiation.insolationFraction" source="InsolationFraction.insolationFraction"/>
+            <InternalLink target="PenmanPotentialET.netRadiation" source="NetRadiation.netRadiation"/>
+            <OutputLink target="psychrometricConstant" source="PsychrometricConstant.psychrometricConstant"/>
+            <OutputLink target="slopeVapourPressure" source="SlopeSaturationVapourPressure.slopeVapourPressure"/>
+            <OutputLink target="saturationDeficit" source="SaturationVapourPressureDeficit.saturationDeficit"/>
+            <OutputLink target="saturationVapourPressure" source="SaturationVapourPressureDeficit.saturationVapourPressure"/>
+            <OutputLink target="latentHeat" source="LatentHeatOfVaporization.latentHeat"/>
+            <OutputLink target="extraterrestrialRadiation" source="ExtraterrestrialRadiation.extraterrestrialRadiation"/>
+            <OutputLink target="solarDeclination" source="ExtraterrestrialRadiation.solarDeclination"/>
+            <OutputLink target="insolationFraction" source="InsolationFraction.insolationFraction"/>
+            <OutputLink target="netLongwaveRadiation" source="NetRadiation.netLongwaveRadiation"/>
+            <OutputLink target="netRadiation" source="NetRadiation.netRadiation"/>
+            <OutputLink target="potentialEvapotranspiration" source="PenmanPotentialET.potentialEvapotranspiration"/></Links></Composition></ModelComposition>

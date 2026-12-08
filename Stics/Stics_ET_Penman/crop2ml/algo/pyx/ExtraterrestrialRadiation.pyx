@@ -1,0 +1,37 @@
+cdef float z 
+cdef float x 
+cdef float y 
+cdef float solar 
+cdef float a 
+cdef float u 
+cdef float theta1 
+cdef float theta2 
+cdef float val 
+cdef float day 
+day=float(dayOfYear)
+theta1=2.0 * 3.14159265 * (day - 80.0) / 365.0
+theta2=0.034 * (sin(2.0 * 3.14159265 * day / 365.0) - sin(2.0 * 3.14159265 * 80.0 / 365.0))
+solarDeclination=asin(0.3978 * sin((theta1 + theta2)))
+z=solarDeclination
+x=sin(z)
+y=sin(latitude * (3.14159265 / 180.0))
+solar=1370.0 * 3600.0 * 24.0 / 3.14159265
+a=-x * y / sqrt((1.0 - (x * x)) * (1.0 - (y * y)))
+extraterrestrialRadiation=0.0
+if a < 1.0:
+    val=0.0
+    if a < 0.0:
+        val=3.14159265
+        if a + 1.0 < 0.0:
+            a=-1.0
+        u=sqrt((1.0 - (a * a))) / a
+        val=x * y * (val + atan(u) - u)
+    if abs(a) < 1.0e-8:
+        if abs(x) < 1.0e-8:
+            val=sqrt(1.0 - (y * y))
+        else:
+            val=sqrt(1.0 - (x * x))
+    if a > 0.0:
+        u=sqrt((1.0 - (a * a))) / a
+        val=x * y * (val + atan(u) - u)
+    extraterrestrialRadiation=solar * (1.0 + (0.033 * cos(2.0 * 3.14159265 / 365.0 * day))) * val * 1.0e-6
