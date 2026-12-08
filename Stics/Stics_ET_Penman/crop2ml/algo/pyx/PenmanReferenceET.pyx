@@ -1,1 +1,0 @@
-referenceEvapotranspiration=penman_from_intermediates(netRadiation, latentHeat, slopeVapourPressure, psychrometricConstant, saturationDeficit, windSpeed)
