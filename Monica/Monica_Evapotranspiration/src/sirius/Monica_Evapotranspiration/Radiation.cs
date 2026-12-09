@@ -10,10 +10,10 @@ using System.Reflection;
 using VarInfo=CRA.ModelLayer.Core.VarInfo;
 using Preconditions=CRA.ModelLayer.Core.Preconditions;
 using CRA.AgroManagement;       
-using SiriusQualityET.DomainClass;
-namespace SiriusQualityET.Strategies
+using SiriusQualityEvapotranspiration.DomainClass;
+namespace SiriusQualityEvapotranspiration.Strategies
 {
-    public class Radiation : IStrategySiriusQualityET
+    public class Radiation : IStrategySiriusQualityEvapotranspiration
     {
         public Radiation()
         {
@@ -38,80 +38,80 @@ namespace SiriusQualityET.Strategies
             //Inputs
             List<PropertyDescription> _inputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd1 = new PropertyDescription();
-            pd1.DomainClassType = typeof(SiriusQualityET.DomainClass.ETExogenous);
+            pd1.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous);
             pd1.PropertyName = "global_radiation";
-            pd1.PropertyType = (SiriusQualityET.DomainClass.ETExogenousVarInfo.global_radiation).ValueType.TypeForCurrentValue;
-            pd1.PropertyVarInfo =(SiriusQualityET.DomainClass.ETExogenousVarInfo.global_radiation);
+            pd1.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.global_radiation).ValueType.TypeForCurrentValue;
+            pd1.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.global_radiation);
             _inputs0_0.Add(pd1);
             PropertyDescription pd2 = new PropertyDescription();
-            pd2.DomainClassType = typeof(SiriusQualityET.DomainClass.ETExogenous);
+            pd2.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous);
             pd2.PropertyName = "julian_day";
-            pd2.PropertyType = (SiriusQualityET.DomainClass.ETExogenousVarInfo.julian_day).ValueType.TypeForCurrentValue;
-            pd2.PropertyVarInfo =(SiriusQualityET.DomainClass.ETExogenousVarInfo.julian_day);
+            pd2.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.julian_day).ValueType.TypeForCurrentValue;
+            pd2.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.julian_day);
             _inputs0_0.Add(pd2);
             PropertyDescription pd3 = new PropertyDescription();
-            pd3.DomainClassType = typeof(SiriusQualityET.DomainClass.ETExogenous);
+            pd3.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous);
             pd3.PropertyName = "sunshine_hours";
-            pd3.PropertyType = (SiriusQualityET.DomainClass.ETExogenousVarInfo.sunshine_hours).ValueType.TypeForCurrentValue;
-            pd3.PropertyVarInfo =(SiriusQualityET.DomainClass.ETExogenousVarInfo.sunshine_hours);
+            pd3.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.sunshine_hours).ValueType.TypeForCurrentValue;
+            pd3.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.sunshine_hours);
             _inputs0_0.Add(pd3);
             mo0_0.Inputs=_inputs0_0;
 
             //Outputs
             List<PropertyDescription> _outputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd4 = new PropertyDescription();
-            pd4.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
+            pd4.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd4.PropertyName = "declination";
-            pd4.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.declination).ValueType.TypeForCurrentValue;
-            pd4.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.declination);
+            pd4.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.declination).ValueType.TypeForCurrentValue;
+            pd4.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.declination);
             _outputs0_0.Add(pd4);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd5 = new PropertyDescription();
-            pd5.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
+            pd5.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd5.PropertyName = "astronomic_daylength";
-            pd5.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength).ValueType.TypeForCurrentValue;
-            pd5.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength);
+            pd5.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.astronomic_daylength).ValueType.TypeForCurrentValue;
+            pd5.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.astronomic_daylength);
             _outputs0_0.Add(pd5);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd6 = new PropertyDescription();
-            pd6.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
+            pd6.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd6.PropertyName = "effective_daylength";
-            pd6.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.effective_daylength).ValueType.TypeForCurrentValue;
-            pd6.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.effective_daylength);
+            pd6.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.effective_daylength).ValueType.TypeForCurrentValue;
+            pd6.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.effective_daylength);
             _outputs0_0.Add(pd6);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd7 = new PropertyDescription();
-            pd7.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
+            pd7.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd7.PropertyName = "photoperiodic_daylength";
-            pd7.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength).ValueType.TypeForCurrentValue;
-            pd7.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength);
+            pd7.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.photoperiodic_daylength).ValueType.TypeForCurrentValue;
+            pd7.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.photoperiodic_daylength);
             _outputs0_0.Add(pd7);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd8 = new PropertyDescription();
-            pd8.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
+            pd8.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd8.PropertyName = "actual_global_radiation";
-            pd8.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
-            pd8.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation);
+            pd8.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
+            pd8.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.actual_global_radiation);
             _outputs0_0.Add(pd8);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd9 = new PropertyDescription();
-            pd9.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
+            pd9.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd9.PropertyName = "extraterrestrial_radiation";
-            pd9.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation).ValueType.TypeForCurrentValue;
-            pd9.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation);
+            pd9.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.extraterrestrial_radiation).ValueType.TypeForCurrentValue;
+            pd9.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.extraterrestrial_radiation);
             _outputs0_0.Add(pd9);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd10 = new PropertyDescription();
-            pd10.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
+            pd10.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd10.PropertyName = "clear_day_radiation";
-            pd10.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation).ValueType.TypeForCurrentValue;
-            pd10.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation);
+            pd10.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.clear_day_radiation).ValueType.TypeForCurrentValue;
+            pd10.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.clear_day_radiation);
             _outputs0_0.Add(pd10);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd11 = new PropertyDescription();
-            pd11.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
+            pd11.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd11.PropertyName = "overcast_day_radiation";
-            pd11.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation).ValueType.TypeForCurrentValue;
-            pd11.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation);
+            pd11.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.overcast_day_radiation).ValueType.TypeForCurrentValue;
+            pd11.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.overcast_day_radiation);
             _outputs0_0.Add(pd11);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd12 = new PropertyDescription();
-            pd12.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
+            pd12.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd12.PropertyName = "phot_act_radiation_mean";
-            pd12.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean).ValueType.TypeForCurrentValue;
-            pd12.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean);
+            pd12.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.phot_act_radiation_mean).ValueType.TypeForCurrentValue;
+            pd12.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.phot_act_radiation_mean);
             _outputs0_0.Add(pd12);
             mo0_0.Outputs=_outputs0_0;
             //Associated strategies
@@ -180,7 +180,7 @@ namespace SiriusQualityET.Strategies
 
         public IEnumerable<Type> GetStrategyDomainClassesTypes()
         {
-            return new List<Type>() {  typeof(SiriusQualityET.DomainClass.ETState),  typeof(SiriusQualityET.DomainClass.ETState), typeof(SiriusQualityET.DomainClass.ETRate), typeof(SiriusQualityET.DomainClass.ETAuxiliary), typeof(SiriusQualityET.DomainClass.ETExogenous)};
+            return new List<Type>() {  typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState),  typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState), typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationRate), typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary), typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous)};
         }
 
         // Getter and setters for the value of the parameters of the strategy. The actual parameters are stored into the ModelingOptionsManager of the strategy.
@@ -221,76 +221,76 @@ namespace SiriusQualityET.Strategies
             get { return _latitudeVarInfo;} 
         }
 
-        public string TestPostConditions(SiriusQualityET.DomainClass.ETState s,SiriusQualityET.DomainClass.ETState s1,SiriusQualityET.DomainClass.ETRate r,SiriusQualityET.DomainClass.ETAuxiliary a,SiriusQualityET.DomainClass.ETExogenous ex,string callID)
+        public string TestPostConditions(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState s,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState s1,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationRate r,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary a,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the outputs to the static VarInfo representing the output properties of the domain classes
-                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.declination.CurrentValue=a.declination;
-                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength.CurrentValue=a.astronomic_daylength;
-                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.effective_daylength.CurrentValue=a.effective_daylength;
-                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength.CurrentValue=a.photoperiodic_daylength;
-                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
-                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
-                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation.CurrentValue=a.clear_day_radiation;
-                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation.CurrentValue=a.overcast_day_radiation;
-                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean.CurrentValue=a.phot_act_radiation_mean;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.declination.CurrentValue=a.declination;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.astronomic_daylength.CurrentValue=a.astronomic_daylength;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.effective_daylength.CurrentValue=a.effective_daylength;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.photoperiodic_daylength.CurrentValue=a.photoperiodic_daylength;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.clear_day_radiation.CurrentValue=a.clear_day_radiation;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.overcast_day_radiation.CurrentValue=a.overcast_day_radiation;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.phot_act_radiation_mean.CurrentValue=a.phot_act_radiation_mean;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r5 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.declination);
-                if(r5.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.declination.ValueType)){prc.AddCondition(r5);}
-                RangeBasedCondition r6 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength);
-                if(r6.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength.ValueType)){prc.AddCondition(r6);}
-                RangeBasedCondition r7 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.effective_daylength);
-                if(r7.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.effective_daylength.ValueType)){prc.AddCondition(r7);}
-                RangeBasedCondition r8 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength);
-                if(r8.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength.ValueType)){prc.AddCondition(r8);}
-                RangeBasedCondition r9 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation);
-                if(r9.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r9);}
-                RangeBasedCondition r10 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation);
-                if(r10.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r10);}
-                RangeBasedCondition r11 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation);
-                if(r11.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation.ValueType)){prc.AddCondition(r11);}
-                RangeBasedCondition r12 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation);
-                if(r12.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation.ValueType)){prc.AddCondition(r12);}
-                RangeBasedCondition r13 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean);
-                if(r13.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean.ValueType)){prc.AddCondition(r13);}
+                RangeBasedCondition r5 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.declination);
+                if(r5.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.declination.ValueType)){prc.AddCondition(r5);}
+                RangeBasedCondition r6 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.astronomic_daylength);
+                if(r6.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.astronomic_daylength.ValueType)){prc.AddCondition(r6);}
+                RangeBasedCondition r7 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.effective_daylength);
+                if(r7.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.effective_daylength.ValueType)){prc.AddCondition(r7);}
+                RangeBasedCondition r8 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.photoperiodic_daylength);
+                if(r8.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.photoperiodic_daylength.ValueType)){prc.AddCondition(r8);}
+                RangeBasedCondition r9 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.actual_global_radiation);
+                if(r9.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r9);}
+                RangeBasedCondition r10 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.extraterrestrial_radiation);
+                if(r10.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r10);}
+                RangeBasedCondition r11 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.clear_day_radiation);
+                if(r11.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.clear_day_radiation.ValueType)){prc.AddCondition(r11);}
+                RangeBasedCondition r12 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.overcast_day_radiation);
+                if(r12.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.overcast_day_radiation.ValueType)){prc.AddCondition(r12);}
+                RangeBasedCondition r13 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.phot_act_radiation_mean);
+                if(r13.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.phot_act_radiation_mean.ValueType)){prc.AddCondition(r13);}
                 string postConditionsResult = pre.VerifyPostconditions(prc, callID); if (!string.IsNullOrEmpty(postConditionsResult)) { pre.TestsOut(postConditionsResult, true, "PostConditions errors in strategy " + this.GetType().Name); } return postConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = "SiriusQuality.ET, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
+                string msg = "SiriusQuality.Evapotranspiration, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public string TestPreConditions(SiriusQualityET.DomainClass.ETState s,SiriusQualityET.DomainClass.ETState s1,SiriusQualityET.DomainClass.ETRate r,SiriusQualityET.DomainClass.ETAuxiliary a,SiriusQualityET.DomainClass.ETExogenous ex,string callID)
+        public string TestPreConditions(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState s,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState s1,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationRate r,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary a,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the inputs to the static VarInfo representing the inputs properties of the domain classes
-                SiriusQualityET.DomainClass.ETExogenousVarInfo.global_radiation.CurrentValue=ex.global_radiation;
-                SiriusQualityET.DomainClass.ETExogenousVarInfo.julian_day.CurrentValue=ex.julian_day;
-                SiriusQualityET.DomainClass.ETExogenousVarInfo.sunshine_hours.CurrentValue=ex.sunshine_hours;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.global_radiation.CurrentValue=ex.global_radiation;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.julian_day.CurrentValue=ex.julian_day;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.sunshine_hours.CurrentValue=ex.sunshine_hours;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r1 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETExogenousVarInfo.global_radiation);
-                if(r1.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETExogenousVarInfo.global_radiation.ValueType)){prc.AddCondition(r1);}
-                RangeBasedCondition r2 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETExogenousVarInfo.julian_day);
-                if(r2.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETExogenousVarInfo.julian_day.ValueType)){prc.AddCondition(r2);}
-                RangeBasedCondition r3 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETExogenousVarInfo.sunshine_hours);
-                if(r3.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETExogenousVarInfo.sunshine_hours.ValueType)){prc.AddCondition(r3);}
+                RangeBasedCondition r1 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.global_radiation);
+                if(r1.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.global_radiation.ValueType)){prc.AddCondition(r1);}
+                RangeBasedCondition r2 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.julian_day);
+                if(r2.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.julian_day.ValueType)){prc.AddCondition(r2);}
+                RangeBasedCondition r3 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.sunshine_hours);
+                if(r3.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.sunshine_hours.ValueType)){prc.AddCondition(r3);}
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("latitude")));
                 string preConditionsResult = pre.VerifyPreconditions(prc, callID); if (!string.IsNullOrEmpty(preConditionsResult)) { pre.TestsOut(preConditionsResult, true, "PreConditions errors in strategy " + this.GetType().Name); } return preConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = "SiriusQuality.ET, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
+                string msg = "SiriusQuality.Evapotranspiration, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public void Estimate(SiriusQualityET.DomainClass.ETState s,SiriusQualityET.DomainClass.ETState s1,SiriusQualityET.DomainClass.ETRate r,SiriusQualityET.DomainClass.ETAuxiliary a,SiriusQualityET.DomainClass.ETExogenous ex)
+        public void Estimate(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState s,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState s1,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationRate r,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary a,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous ex)
         {
             try
             {
@@ -298,7 +298,7 @@ namespace SiriusQualityET.Strategies
             }
             catch (Exception exception)
             {
-                string msg = "Error in component SiriusQualityET, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
+                string msg = "Error in component SiriusQualityEvapotranspiration, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
                 throw new Exception(msg, exception);
             }
         }
@@ -314,7 +314,7 @@ namespace SiriusQualityET.Strategies
     /// </summary>  
     public Radiation() { }
     
-        public void  CalculateModel(ETState s, ETState s1, ETRate r, ETAuxiliary a, ETExogenous ex)
+        public void  CalculateModel(EvapotranspirationState s, EvapotranspirationState s1, EvapotranspirationRate r, EvapotranspirationAuxiliary a, EvapotranspirationExogenous ex)
         {
             //- Name: Radiation -Version: 1, -Time step: 1
             //- Description:

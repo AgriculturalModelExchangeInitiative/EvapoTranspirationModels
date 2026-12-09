@@ -130,7 +130,7 @@ public class StomataResistance
     /// <summary>
     /// Algorithm of the StomataResistance component
     /// </summary>
-    public void  CalculateModel(ETState s, ETState s1, ETRate r, ETAuxiliary a, ETExogenous ex)
+    public void  CalculateModel(EvapotranspirationState s, EvapotranspirationState s1, EvapotranspirationRate r, EvapotranspirationAuxiliary a, EvapotranspirationExogenous ex)
     {
         double atmospheric_co2_concentration = ex.atmospheric_co2_concentration;
         double saturation_vapor_pressure_deficit = a.saturation_vapor_pressure_deficit;

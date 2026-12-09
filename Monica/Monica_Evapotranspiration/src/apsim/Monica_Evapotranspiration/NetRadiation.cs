@@ -126,7 +126,7 @@ public class NetRadiation
     /// <summary>
     /// Algorithm of the NetRadiation component
     /// </summary>
-    public void  CalculateModel(ETState s, ETState s1, ETRate r, ETAuxiliary a, ETExogenous ex)
+    public void  CalculateModel(EvapotranspirationState s, EvapotranspirationState s1, EvapotranspirationRate r, EvapotranspirationAuxiliary a, EvapotranspirationExogenous ex)
     {
         double actual_global_radiation = a.actual_global_radiation;
         double max_air_temperature = ex.max_air_temperature;

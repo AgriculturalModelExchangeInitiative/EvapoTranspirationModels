@@ -10,4 +10,4 @@ UseExtVaporPressure,NetRadiation,1
 UseExtVaporPressure,SaturationVaporPressureDeficit,1
 SaturationVaporPressureDeficit,StomataResistance,1
 UseExtET0,PotentialEvapotranspiration,1
-PotentialEvapotranspiration,Evapotranspiration,1
+PotentialEvapotranspiration,ActualEvapotranspiration,1

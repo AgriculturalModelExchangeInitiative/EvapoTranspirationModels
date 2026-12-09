@@ -13,7 +13,7 @@ using namespace Monica_Evapotranspiration;
 PotentialEvapotranspiration::PotentialEvapotranspiration() {}
 double PotentialEvapotranspiration::getpotential_evapotranspiration_cap() { return this->potential_evapotranspiration_cap; }
 void PotentialEvapotranspiration::setpotential_evapotranspiration_cap(double _potential_evapotranspiration_cap) { this->potential_evapotranspiration_cap = _potential_evapotranspiration_cap; }
-void PotentialEvapotranspiration::Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAuxiliary &a, ETExogenous &ex)
+void PotentialEvapotranspiration::Calculate_Model(EvapotranspirationState &s, EvapotranspirationState &s1, EvapotranspirationRate &r, EvapotranspirationAuxiliary &a, EvapotranspirationExogenous &ex)
 {
     //- Name: PotentialEvapotranspiration -Version: 1, -Time step: 1
     //- Description:

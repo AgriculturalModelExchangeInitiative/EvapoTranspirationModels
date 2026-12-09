@@ -11,7 +11,7 @@
 #include "CalcStomataResistance.h"
 using namespace Monica_Evapotranspiration;
 CalcStomataResistance::CalcStomataResistance() {}
-void CalcStomataResistance::Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAuxiliary &a, ETExogenous &ex)
+void CalcStomataResistance::Calculate_Model(EvapotranspirationState &s, EvapotranspirationState &s1, EvapotranspirationRate &r, EvapotranspirationAuxiliary &a, EvapotranspirationExogenous &ex)
 {
     //- Name: CalcStomataResistance -Version: 1, -Time step: 1
     //- Description:

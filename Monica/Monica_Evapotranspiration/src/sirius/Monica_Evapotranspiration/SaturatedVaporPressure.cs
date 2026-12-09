@@ -10,10 +10,10 @@ using System.Reflection;
 using VarInfo=CRA.ModelLayer.Core.VarInfo;
 using Preconditions=CRA.ModelLayer.Core.Preconditions;
 using CRA.AgroManagement;       
-using SiriusQualityET.DomainClass;
-namespace SiriusQualityET.Strategies
+using SiriusQualityEvapotranspiration.DomainClass;
+namespace SiriusQualityEvapotranspiration.Strategies
 {
-    public class SaturatedVaporPressure : IStrategySiriusQualityET
+    public class SaturatedVaporPressure : IStrategySiriusQualityEvapotranspiration
     {
         public SaturatedVaporPressure()
         {
@@ -25,38 +25,38 @@ namespace SiriusQualityET.Strategies
             //Inputs
             List<PropertyDescription> _inputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd1 = new PropertyDescription();
-            pd1.DomainClassType = typeof(SiriusQualityET.DomainClass.ETExogenous);
+            pd1.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous);
             pd1.PropertyName = "max_air_temperature";
-            pd1.PropertyType = (SiriusQualityET.DomainClass.ETExogenousVarInfo.max_air_temperature).ValueType.TypeForCurrentValue;
-            pd1.PropertyVarInfo =(SiriusQualityET.DomainClass.ETExogenousVarInfo.max_air_temperature);
+            pd1.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.max_air_temperature).ValueType.TypeForCurrentValue;
+            pd1.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.max_air_temperature);
             _inputs0_0.Add(pd1);
             PropertyDescription pd2 = new PropertyDescription();
-            pd2.DomainClassType = typeof(SiriusQualityET.DomainClass.ETExogenous);
+            pd2.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous);
             pd2.PropertyName = "min_air_temperature";
-            pd2.PropertyType = (SiriusQualityET.DomainClass.ETExogenousVarInfo.min_air_temperature).ValueType.TypeForCurrentValue;
-            pd2.PropertyVarInfo =(SiriusQualityET.DomainClass.ETExogenousVarInfo.min_air_temperature);
+            pd2.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.min_air_temperature).ValueType.TypeForCurrentValue;
+            pd2.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.min_air_temperature);
             _inputs0_0.Add(pd2);
             PropertyDescription pd3 = new PropertyDescription();
-            pd3.DomainClassType = typeof(SiriusQualityET.DomainClass.ETExogenous);
+            pd3.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous);
             pd3.PropertyName = "relative_humidity";
-            pd3.PropertyType = (SiriusQualityET.DomainClass.ETExogenousVarInfo.relative_humidity).ValueType.TypeForCurrentValue;
-            pd3.PropertyVarInfo =(SiriusQualityET.DomainClass.ETExogenousVarInfo.relative_humidity);
+            pd3.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.relative_humidity).ValueType.TypeForCurrentValue;
+            pd3.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.relative_humidity);
             _inputs0_0.Add(pd3);
             mo0_0.Inputs=_inputs0_0;
 
             //Outputs
             List<PropertyDescription> _outputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd4 = new PropertyDescription();
-            pd4.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
+            pd4.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd4.PropertyName = "saturated_vapor_pressure";
-            pd4.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.saturated_vapor_pressure).ValueType.TypeForCurrentValue;
-            pd4.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.saturated_vapor_pressure);
+            pd4.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.saturated_vapor_pressure).ValueType.TypeForCurrentValue;
+            pd4.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.saturated_vapor_pressure);
             _outputs0_0.Add(pd4);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd5 = new PropertyDescription();
-            pd5.DomainClassType = typeof(SiriusQualityET.DomainClass.ETAuxiliary);
+            pd5.DomainClassType = typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd5.PropertyName = "vapor_pressure";
-            pd5.PropertyType = (SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.vapor_pressure).ValueType.TypeForCurrentValue;
-            pd5.PropertyVarInfo =(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.vapor_pressure);
+            pd5.PropertyType = (SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.vapor_pressure).ValueType.TypeForCurrentValue;
+            pd5.PropertyVarInfo =(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.vapor_pressure);
             _outputs0_0.Add(pd5);
             mo0_0.Outputs=_outputs0_0;
             //Associated strategies
@@ -125,7 +125,7 @@ namespace SiriusQualityET.Strategies
 
         public IEnumerable<Type> GetStrategyDomainClassesTypes()
         {
-            return new List<Type>() {  typeof(SiriusQualityET.DomainClass.ETState),  typeof(SiriusQualityET.DomainClass.ETState), typeof(SiriusQualityET.DomainClass.ETRate), typeof(SiriusQualityET.DomainClass.ETAuxiliary), typeof(SiriusQualityET.DomainClass.ETExogenous)};
+            return new List<Type>() {  typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState),  typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState), typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationRate), typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary), typeof(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous)};
         }
 
         // Getter and setters for the value of the parameters of the strategy. The actual parameters are stored into the ModelingOptionsManager of the strategy.
@@ -140,54 +140,54 @@ namespace SiriusQualityET.Strategies
         {
         }
 
-        public string TestPostConditions(SiriusQualityET.DomainClass.ETState s,SiriusQualityET.DomainClass.ETState s1,SiriusQualityET.DomainClass.ETRate r,SiriusQualityET.DomainClass.ETAuxiliary a,SiriusQualityET.DomainClass.ETExogenous ex,string callID)
+        public string TestPostConditions(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState s,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState s1,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationRate r,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary a,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the outputs to the static VarInfo representing the output properties of the domain classes
-                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.saturated_vapor_pressure.CurrentValue=a.saturated_vapor_pressure;
-                SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.vapor_pressure.CurrentValue=a.vapor_pressure;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.saturated_vapor_pressure.CurrentValue=a.saturated_vapor_pressure;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.vapor_pressure.CurrentValue=a.vapor_pressure;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r4 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.saturated_vapor_pressure);
-                if(r4.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.saturated_vapor_pressure.ValueType)){prc.AddCondition(r4);}
-                RangeBasedCondition r5 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.vapor_pressure);
-                if(r5.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETAuxiliaryVarInfo.vapor_pressure.ValueType)){prc.AddCondition(r5);}
+                RangeBasedCondition r4 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.saturated_vapor_pressure);
+                if(r4.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.saturated_vapor_pressure.ValueType)){prc.AddCondition(r4);}
+                RangeBasedCondition r5 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.vapor_pressure);
+                if(r5.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.vapor_pressure.ValueType)){prc.AddCondition(r5);}
                 string postConditionsResult = pre.VerifyPostconditions(prc, callID); if (!string.IsNullOrEmpty(postConditionsResult)) { pre.TestsOut(postConditionsResult, true, "PostConditions errors in strategy " + this.GetType().Name); } return postConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = "SiriusQuality.ET, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
+                string msg = "SiriusQuality.Evapotranspiration, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public string TestPreConditions(SiriusQualityET.DomainClass.ETState s,SiriusQualityET.DomainClass.ETState s1,SiriusQualityET.DomainClass.ETRate r,SiriusQualityET.DomainClass.ETAuxiliary a,SiriusQualityET.DomainClass.ETExogenous ex,string callID)
+        public string TestPreConditions(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState s,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState s1,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationRate r,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary a,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the inputs to the static VarInfo representing the inputs properties of the domain classes
-                SiriusQualityET.DomainClass.ETExogenousVarInfo.max_air_temperature.CurrentValue=ex.max_air_temperature;
-                SiriusQualityET.DomainClass.ETExogenousVarInfo.min_air_temperature.CurrentValue=ex.min_air_temperature;
-                SiriusQualityET.DomainClass.ETExogenousVarInfo.relative_humidity.CurrentValue=ex.relative_humidity;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.max_air_temperature.CurrentValue=ex.max_air_temperature;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.min_air_temperature.CurrentValue=ex.min_air_temperature;
+                SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.relative_humidity.CurrentValue=ex.relative_humidity;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r1 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETExogenousVarInfo.max_air_temperature);
-                if(r1.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETExogenousVarInfo.max_air_temperature.ValueType)){prc.AddCondition(r1);}
-                RangeBasedCondition r2 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETExogenousVarInfo.min_air_temperature);
-                if(r2.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETExogenousVarInfo.min_air_temperature.ValueType)){prc.AddCondition(r2);}
-                RangeBasedCondition r3 = new RangeBasedCondition(SiriusQualityET.DomainClass.ETExogenousVarInfo.relative_humidity);
-                if(r3.ApplicableVarInfoValueTypes.Contains( SiriusQualityET.DomainClass.ETExogenousVarInfo.relative_humidity.ValueType)){prc.AddCondition(r3);}
+                RangeBasedCondition r1 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.max_air_temperature);
+                if(r1.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.max_air_temperature.ValueType)){prc.AddCondition(r1);}
+                RangeBasedCondition r2 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.min_air_temperature);
+                if(r2.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.min_air_temperature.ValueType)){prc.AddCondition(r2);}
+                RangeBasedCondition r3 = new RangeBasedCondition(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.relative_humidity);
+                if(r3.ApplicableVarInfoValueTypes.Contains( SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.relative_humidity.ValueType)){prc.AddCondition(r3);}
                 string preConditionsResult = pre.VerifyPreconditions(prc, callID); if (!string.IsNullOrEmpty(preConditionsResult)) { pre.TestsOut(preConditionsResult, true, "PreConditions errors in strategy " + this.GetType().Name); } return preConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = "SiriusQuality.ET, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
+                string msg = "SiriusQuality.Evapotranspiration, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public void Estimate(SiriusQualityET.DomainClass.ETState s,SiriusQualityET.DomainClass.ETState s1,SiriusQualityET.DomainClass.ETRate r,SiriusQualityET.DomainClass.ETAuxiliary a,SiriusQualityET.DomainClass.ETExogenous ex)
+        public void Estimate(SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState s,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationState s1,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationRate r,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationAuxiliary a,SiriusQualityEvapotranspiration.DomainClass.EvapotranspirationExogenous ex)
         {
             try
             {
@@ -195,7 +195,7 @@ namespace SiriusQualityET.Strategies
             }
             catch (Exception exception)
             {
-                string msg = "Error in component SiriusQualityET, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
+                string msg = "Error in component SiriusQualityEvapotranspiration, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
                 throw new Exception(msg, exception);
             }
         }
@@ -206,7 +206,7 @@ namespace SiriusQualityET.Strategies
     /// </summary>  
     public SaturatedVaporPressure() { }
     
-        public void  CalculateModel(ETState s, ETState s1, ETRate r, ETAuxiliary a, ETExogenous ex)
+        public void  CalculateModel(EvapotranspirationState s, EvapotranspirationState s1, EvapotranspirationRate r, EvapotranspirationAuxiliary a, EvapotranspirationExogenous ex)
         {
             //- Name: SaturatedVaporPressure -Version: 1, -Time step: 1
             //- Description:

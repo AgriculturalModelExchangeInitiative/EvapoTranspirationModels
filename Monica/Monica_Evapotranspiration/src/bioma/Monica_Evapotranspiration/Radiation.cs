@@ -10,10 +10,10 @@ using System.Reflection;
 using VarInfo=CRA.ModelLayer.Core.VarInfo;
 using Preconditions=CRA.ModelLayer.Core.Preconditions;
 using CRA.AgroManagement;       
-using ET.DomainClass;
-namespace ET.Strategies
+using Evapotranspiration.DomainClass;
+namespace Evapotranspiration.Strategies
 {
-    public class Radiation : IStrategyET
+    public class Radiation : IStrategyEvapotranspiration
     {
         public Radiation()
         {
@@ -38,80 +38,80 @@ namespace ET.Strategies
             //Inputs
             List<PropertyDescription> _inputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd1 = new PropertyDescription();
-            pd1.DomainClassType = typeof(ET.DomainClass.ETExogenous);
+            pd1.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationExogenous);
             pd1.PropertyName = "global_radiation";
-            pd1.PropertyType = (ET.DomainClass.ETExogenousVarInfo.global_radiation).ValueType.TypeForCurrentValue;
-            pd1.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.global_radiation);
+            pd1.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.global_radiation).ValueType.TypeForCurrentValue;
+            pd1.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.global_radiation);
             _inputs0_0.Add(pd1);
             PropertyDescription pd2 = new PropertyDescription();
-            pd2.DomainClassType = typeof(ET.DomainClass.ETExogenous);
+            pd2.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationExogenous);
             pd2.PropertyName = "julian_day";
-            pd2.PropertyType = (ET.DomainClass.ETExogenousVarInfo.julian_day).ValueType.TypeForCurrentValue;
-            pd2.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.julian_day);
+            pd2.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.julian_day).ValueType.TypeForCurrentValue;
+            pd2.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.julian_day);
             _inputs0_0.Add(pd2);
             PropertyDescription pd3 = new PropertyDescription();
-            pd3.DomainClassType = typeof(ET.DomainClass.ETExogenous);
+            pd3.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationExogenous);
             pd3.PropertyName = "sunshine_hours";
-            pd3.PropertyType = (ET.DomainClass.ETExogenousVarInfo.sunshine_hours).ValueType.TypeForCurrentValue;
-            pd3.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.sunshine_hours);
+            pd3.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.sunshine_hours).ValueType.TypeForCurrentValue;
+            pd3.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.sunshine_hours);
             _inputs0_0.Add(pd3);
             mo0_0.Inputs=_inputs0_0;
 
             //Outputs
             List<PropertyDescription> _outputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd4 = new PropertyDescription();
-            pd4.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd4.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd4.PropertyName = "declination";
-            pd4.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.declination).ValueType.TypeForCurrentValue;
-            pd4.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.declination);
+            pd4.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.declination).ValueType.TypeForCurrentValue;
+            pd4.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.declination);
             _outputs0_0.Add(pd4);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd5 = new PropertyDescription();
-            pd5.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd5.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd5.PropertyName = "astronomic_daylength";
-            pd5.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength).ValueType.TypeForCurrentValue;
-            pd5.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength);
+            pd5.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.astronomic_daylength).ValueType.TypeForCurrentValue;
+            pd5.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.astronomic_daylength);
             _outputs0_0.Add(pd5);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd6 = new PropertyDescription();
-            pd6.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd6.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd6.PropertyName = "effective_daylength";
-            pd6.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength).ValueType.TypeForCurrentValue;
-            pd6.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength);
+            pd6.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.effective_daylength).ValueType.TypeForCurrentValue;
+            pd6.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.effective_daylength);
             _outputs0_0.Add(pd6);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd7 = new PropertyDescription();
-            pd7.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd7.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd7.PropertyName = "photoperiodic_daylength";
-            pd7.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength).ValueType.TypeForCurrentValue;
-            pd7.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength);
+            pd7.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.photoperiodic_daylength).ValueType.TypeForCurrentValue;
+            pd7.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.photoperiodic_daylength);
             _outputs0_0.Add(pd7);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd8 = new PropertyDescription();
-            pd8.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd8.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd8.PropertyName = "actual_global_radiation";
-            pd8.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
-            pd8.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation);
+            pd8.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.actual_global_radiation).ValueType.TypeForCurrentValue;
+            pd8.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.actual_global_radiation);
             _outputs0_0.Add(pd8);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd9 = new PropertyDescription();
-            pd9.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd9.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd9.PropertyName = "extraterrestrial_radiation";
-            pd9.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation).ValueType.TypeForCurrentValue;
-            pd9.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation);
+            pd9.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.extraterrestrial_radiation).ValueType.TypeForCurrentValue;
+            pd9.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.extraterrestrial_radiation);
             _outputs0_0.Add(pd9);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd10 = new PropertyDescription();
-            pd10.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd10.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd10.PropertyName = "clear_day_radiation";
-            pd10.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation).ValueType.TypeForCurrentValue;
-            pd10.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation);
+            pd10.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.clear_day_radiation).ValueType.TypeForCurrentValue;
+            pd10.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.clear_day_radiation);
             _outputs0_0.Add(pd10);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd11 = new PropertyDescription();
-            pd11.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd11.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd11.PropertyName = "overcast_day_radiation";
-            pd11.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation).ValueType.TypeForCurrentValue;
-            pd11.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation);
+            pd11.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.overcast_day_radiation).ValueType.TypeForCurrentValue;
+            pd11.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.overcast_day_radiation);
             _outputs0_0.Add(pd11);
             mo0_0.Outputs=_outputs0_0;PropertyDescription pd12 = new PropertyDescription();
-            pd12.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd12.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd12.PropertyName = "phot_act_radiation_mean";
-            pd12.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean).ValueType.TypeForCurrentValue;
-            pd12.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean);
+            pd12.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.phot_act_radiation_mean).ValueType.TypeForCurrentValue;
+            pd12.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.phot_act_radiation_mean);
             _outputs0_0.Add(pd12);
             mo0_0.Outputs=_outputs0_0;
             //Associated strategies
@@ -180,7 +180,7 @@ namespace ET.Strategies
 
         public IEnumerable<Type> GetStrategyDomainClassesTypes()
         {
-            return new List<Type>() {  typeof(ET.DomainClass.ETState),  typeof(ET.DomainClass.ETState), typeof(ET.DomainClass.ETRate), typeof(ET.DomainClass.ETAuxiliary), typeof(ET.DomainClass.ETExogenous)};
+            return new List<Type>() {  typeof(Evapotranspiration.DomainClass.EvapotranspirationState),  typeof(Evapotranspiration.DomainClass.EvapotranspirationState), typeof(Evapotranspiration.DomainClass.EvapotranspirationRate), typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary), typeof(Evapotranspiration.DomainClass.EvapotranspirationExogenous)};
         }
 
         // Getter and setters for the value of the parameters of the strategy. The actual parameters are stored into the ModelingOptionsManager of the strategy.
@@ -221,76 +221,76 @@ namespace ET.Strategies
             get { return _latitudeVarInfo;} 
         }
 
-        public string TestPostConditions(ET.DomainClass.ETState s,ET.DomainClass.ETState s1,ET.DomainClass.ETRate r,ET.DomainClass.ETAuxiliary a,ET.DomainClass.ETExogenous ex,string callID)
+        public string TestPostConditions(Evapotranspiration.DomainClass.EvapotranspirationState s,Evapotranspiration.DomainClass.EvapotranspirationState s1,Evapotranspiration.DomainClass.EvapotranspirationRate r,Evapotranspiration.DomainClass.EvapotranspirationAuxiliary a,Evapotranspiration.DomainClass.EvapotranspirationExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the outputs to the static VarInfo representing the output properties of the domain classes
-                ET.DomainClass.ETAuxiliaryVarInfo.declination.CurrentValue=a.declination;
-                ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength.CurrentValue=a.astronomic_daylength;
-                ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength.CurrentValue=a.effective_daylength;
-                ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength.CurrentValue=a.photoperiodic_daylength;
-                ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
-                ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
-                ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation.CurrentValue=a.clear_day_radiation;
-                ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation.CurrentValue=a.overcast_day_radiation;
-                ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean.CurrentValue=a.phot_act_radiation_mean;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.declination.CurrentValue=a.declination;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.astronomic_daylength.CurrentValue=a.astronomic_daylength;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.effective_daylength.CurrentValue=a.effective_daylength;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.photoperiodic_daylength.CurrentValue=a.photoperiodic_daylength;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.actual_global_radiation.CurrentValue=a.actual_global_radiation;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.extraterrestrial_radiation.CurrentValue=a.extraterrestrial_radiation;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.clear_day_radiation.CurrentValue=a.clear_day_radiation;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.overcast_day_radiation.CurrentValue=a.overcast_day_radiation;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.phot_act_radiation_mean.CurrentValue=a.phot_act_radiation_mean;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r5 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.declination);
-                if(r5.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.declination.ValueType)){prc.AddCondition(r5);}
-                RangeBasedCondition r6 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength);
-                if(r6.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.astronomic_daylength.ValueType)){prc.AddCondition(r6);}
-                RangeBasedCondition r7 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength);
-                if(r7.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.effective_daylength.ValueType)){prc.AddCondition(r7);}
-                RangeBasedCondition r8 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength);
-                if(r8.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.photoperiodic_daylength.ValueType)){prc.AddCondition(r8);}
-                RangeBasedCondition r9 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation);
-                if(r9.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r9);}
-                RangeBasedCondition r10 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation);
-                if(r10.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r10);}
-                RangeBasedCondition r11 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation);
-                if(r11.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.clear_day_radiation.ValueType)){prc.AddCondition(r11);}
-                RangeBasedCondition r12 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation);
-                if(r12.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.overcast_day_radiation.ValueType)){prc.AddCondition(r12);}
-                RangeBasedCondition r13 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean);
-                if(r13.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.phot_act_radiation_mean.ValueType)){prc.AddCondition(r13);}
+                RangeBasedCondition r5 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.declination);
+                if(r5.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.declination.ValueType)){prc.AddCondition(r5);}
+                RangeBasedCondition r6 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.astronomic_daylength);
+                if(r6.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.astronomic_daylength.ValueType)){prc.AddCondition(r6);}
+                RangeBasedCondition r7 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.effective_daylength);
+                if(r7.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.effective_daylength.ValueType)){prc.AddCondition(r7);}
+                RangeBasedCondition r8 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.photoperiodic_daylength);
+                if(r8.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.photoperiodic_daylength.ValueType)){prc.AddCondition(r8);}
+                RangeBasedCondition r9 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.actual_global_radiation);
+                if(r9.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.actual_global_radiation.ValueType)){prc.AddCondition(r9);}
+                RangeBasedCondition r10 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.extraterrestrial_radiation);
+                if(r10.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.extraterrestrial_radiation.ValueType)){prc.AddCondition(r10);}
+                RangeBasedCondition r11 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.clear_day_radiation);
+                if(r11.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.clear_day_radiation.ValueType)){prc.AddCondition(r11);}
+                RangeBasedCondition r12 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.overcast_day_radiation);
+                if(r12.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.overcast_day_radiation.ValueType)){prc.AddCondition(r12);}
+                RangeBasedCondition r13 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.phot_act_radiation_mean);
+                if(r13.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.phot_act_radiation_mean.ValueType)){prc.AddCondition(r13);}
                 string postConditionsResult = pre.VerifyPostconditions(prc, callID); if (!string.IsNullOrEmpty(postConditionsResult)) { pre.TestsOut(postConditionsResult, true, "PostConditions errors in strategy " + this.GetType().Name); } return postConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = ".ET, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
+                string msg = ".Evapotranspiration, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public string TestPreConditions(ET.DomainClass.ETState s,ET.DomainClass.ETState s1,ET.DomainClass.ETRate r,ET.DomainClass.ETAuxiliary a,ET.DomainClass.ETExogenous ex,string callID)
+        public string TestPreConditions(Evapotranspiration.DomainClass.EvapotranspirationState s,Evapotranspiration.DomainClass.EvapotranspirationState s1,Evapotranspiration.DomainClass.EvapotranspirationRate r,Evapotranspiration.DomainClass.EvapotranspirationAuxiliary a,Evapotranspiration.DomainClass.EvapotranspirationExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the inputs to the static VarInfo representing the inputs properties of the domain classes
-                ET.DomainClass.ETExogenousVarInfo.global_radiation.CurrentValue=ex.global_radiation;
-                ET.DomainClass.ETExogenousVarInfo.julian_day.CurrentValue=ex.julian_day;
-                ET.DomainClass.ETExogenousVarInfo.sunshine_hours.CurrentValue=ex.sunshine_hours;
+                Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.global_radiation.CurrentValue=ex.global_radiation;
+                Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.julian_day.CurrentValue=ex.julian_day;
+                Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.sunshine_hours.CurrentValue=ex.sunshine_hours;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r1 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.global_radiation);
-                if(r1.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.global_radiation.ValueType)){prc.AddCondition(r1);}
-                RangeBasedCondition r2 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.julian_day);
-                if(r2.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.julian_day.ValueType)){prc.AddCondition(r2);}
-                RangeBasedCondition r3 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.sunshine_hours);
-                if(r3.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.sunshine_hours.ValueType)){prc.AddCondition(r3);}
+                RangeBasedCondition r1 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.global_radiation);
+                if(r1.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.global_radiation.ValueType)){prc.AddCondition(r1);}
+                RangeBasedCondition r2 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.julian_day);
+                if(r2.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.julian_day.ValueType)){prc.AddCondition(r2);}
+                RangeBasedCondition r3 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.sunshine_hours);
+                if(r3.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.sunshine_hours.ValueType)){prc.AddCondition(r3);}
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("latitude")));
                 string preConditionsResult = pre.VerifyPreconditions(prc, callID); if (!string.IsNullOrEmpty(preConditionsResult)) { pre.TestsOut(preConditionsResult, true, "PreConditions errors in strategy " + this.GetType().Name); } return preConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = ".ET, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
+                string msg = ".Evapotranspiration, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public void Estimate(ET.DomainClass.ETState s,ET.DomainClass.ETState s1,ET.DomainClass.ETRate r,ET.DomainClass.ETAuxiliary a,ET.DomainClass.ETExogenous ex)
+        public void Estimate(Evapotranspiration.DomainClass.EvapotranspirationState s,Evapotranspiration.DomainClass.EvapotranspirationState s1,Evapotranspiration.DomainClass.EvapotranspirationRate r,Evapotranspiration.DomainClass.EvapotranspirationAuxiliary a,Evapotranspiration.DomainClass.EvapotranspirationExogenous ex)
         {
             try
             {
@@ -298,12 +298,12 @@ namespace ET.Strategies
             }
             catch (Exception exception)
             {
-                string msg = "Error in component ET, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
+                string msg = "Error in component Evapotranspiration, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
                 throw new Exception(msg, exception);
             }
         }
 
-        private void CalculateModel(ET.DomainClass.ETState s, ET.DomainClass.ETState s1, ET.DomainClass.ETRate r, ET.DomainClass.ETAuxiliary a, ET.DomainClass.ETExogenous ex)
+        private void CalculateModel(Evapotranspiration.DomainClass.EvapotranspirationState s, Evapotranspiration.DomainClass.EvapotranspirationState s1, Evapotranspiration.DomainClass.EvapotranspirationRate r, Evapotranspiration.DomainClass.EvapotranspirationAuxiliary a, Evapotranspiration.DomainClass.EvapotranspirationExogenous ex)
         {
             double global_radiation = ex.global_radiation;
             int julian_day = ex.julian_day;

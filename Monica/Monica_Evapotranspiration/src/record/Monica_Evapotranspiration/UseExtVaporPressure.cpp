@@ -7,7 +7,7 @@ namespace vv = vle::value;
 // Definition du namespace de la classe du modele
 namespace record {
 using namespace std;
-namespace Et {
+namespace Evapotranspiration {
 using namespace vle::discrete_time;
 class Useextvaporpressure: public DiscreteTimeDyn {
 public:
@@ -63,4 +63,4 @@ private:
 };
 }
 }
-DECLARE_DYNAMICS(record::Et::Useextvaporpressure); // balise specifique VLE
+DECLARE_DYNAMICS(record::Evapotranspiration::Useextvaporpressure); // balise specifique VLE

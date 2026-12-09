@@ -60,7 +60,7 @@ public class UseExtET0
     /// <summary>
     /// Algorithm of the UseExtET0 component
     /// </summary>
-    public void  CalculateModel(ETState s, ETState s1, ETRate r, ETAuxiliary a, ETExogenous ex)
+    public void  CalculateModel(EvapotranspirationState s, EvapotranspirationState s1, EvapotranspirationRate r, EvapotranspirationAuxiliary a, EvapotranspirationExogenous ex)
     {
         bool use_external_et0 = a.use_external_et0;
         double external_et0 = a.external_et0;

@@ -93,7 +93,7 @@ public class PotentialEvapotranspiration
     /// <summary>
     /// Algorithm of the PotentialEvapotranspiration component
     /// </summary>
-    public void  CalculateModel(ETState s, ETState s1, ETRate r, ETAuxiliary a, ETExogenous ex)
+    public void  CalculateModel(EvapotranspirationState s, EvapotranspirationState s1, EvapotranspirationRate r, EvapotranspirationAuxiliary a, EvapotranspirationExogenous ex)
     {
         double kc_factor = ex.kc_factor;
         int developmental_stage = ex.developmental_stage;

@@ -11,7 +11,7 @@
 #include "UseExtVaporPressure.h"
 using namespace Monica_Evapotranspiration;
 UseExtVaporPressure::UseExtVaporPressure() {}
-void UseExtVaporPressure::Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAuxiliary &a, ETExogenous &ex)
+void UseExtVaporPressure::Calculate_Model(EvapotranspirationState &s, EvapotranspirationState &s1, EvapotranspirationRate &r, EvapotranspirationAuxiliary &a, EvapotranspirationExogenous &ex)
 {
     //- Name: UseExtVaporPressure -Version: 1, -Time step: 1
     //- Description:
