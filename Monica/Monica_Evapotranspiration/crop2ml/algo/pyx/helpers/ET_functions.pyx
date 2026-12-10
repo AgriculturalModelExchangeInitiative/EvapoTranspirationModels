@@ -48,9 +48,10 @@ def e_reducer_1(float pwp,
                 int evaporation_reduction_method,
                 float xsa_critical_soil_moisture):
 
-    sm = max(0.33 * pwp, sm)
+    cdef float moisture # sm is an input, not assigned (Fortran INTENT(IN))
+    moisture = max(0.33 * pwp, sm)
     cdef float relative_evaporable_water
-    relative_evaporable_water = min(1.0, (sm - 0.33 * pwp) / (fc - 0.33 * pwp))
+    relative_evaporable_water = min(1.0, (moisture - 0.33 * pwp) / (fc - 0.33 * pwp))
 
     cdef float e_reduction_factor = 0.0
     cdef float critical_soil_moisture
@@ -69,11 +70,11 @@ def e_reducer_1(float pwp,
             critical_soil_moisture = fc * reducer
 
         # Calculation of an evaporation-reducing factor in relation to soil water content
-        if sm > critical_soil_moisture:
+        if moisture > critical_soil_moisture:
             # Moisture is higher than critical value so there is a
             # normal evaporation and nothing must be reduced
             e_reduction_factor = 1.0
-        elif sm > 0.33 * pwp: # critical value is reached, actual evaporation is below potential
+        elif moisture > 0.33 * pwp: # critical value is reached, actual evaporation is below potential
             # moisture is higher than 30% of permanent wilting point
             e_reduction_factor = relative_evaporable_water
         else:

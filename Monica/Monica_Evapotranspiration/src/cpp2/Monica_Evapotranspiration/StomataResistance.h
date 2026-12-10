@@ -5,10 +5,10 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include "ETState.h"
-#include "ETRate.h"
-#include "ETAuxiliary.h"
-#include "ETExogenous.h"
+#include "EvapotranspirationState.h"
+#include "EvapotranspirationRate.h"
+#include "EvapotranspirationAuxiliary.h"
+#include "EvapotranspirationExogenous.h"
 namespace Monica_Evapotranspiration {
 class StomataResistance
 {
@@ -19,7 +19,7 @@ private:
 public:
     StomataResistance();
 
-    void Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAuxiliary &a, ETExogenous &ex);
+    void Calculate_Model(EvapotranspirationState &s, EvapotranspirationState &s1, EvapotranspirationRate &r, EvapotranspirationAuxiliary &a, EvapotranspirationExogenous &ex);
 
     double getsaturation_beta();
     void setsaturation_beta(double _saturation_beta);

@@ -71,7 +71,7 @@ public class SaturatedVaporPressure
     /// <summary>
     /// Algorithm of the SaturatedVaporPressure component
     /// </summary>
-    public void  CalculateModel(ETState s, ETState s1, ETRate r, ETAuxiliary a, ETExogenous ex)
+    public void  CalculateModel(EvapotranspirationState s, EvapotranspirationState s1, EvapotranspirationRate r, EvapotranspirationAuxiliary a, EvapotranspirationExogenous ex)
     {
         double max_air_temperature = ex.max_air_temperature;
         double min_air_temperature = ex.min_air_temperature;

@@ -17,7 +17,7 @@ int StomataResistance::getcarboxylation_pathway() { return this->carboxylation_p
 void StomataResistance::setsaturation_beta(double _saturation_beta) { this->saturation_beta = _saturation_beta; }
 void StomataResistance::setstomata_conductance_alpha(double _stomata_conductance_alpha) { this->stomata_conductance_alpha = _stomata_conductance_alpha; }
 void StomataResistance::setcarboxylation_pathway(int _carboxylation_pathway) { this->carboxylation_pathway = _carboxylation_pathway; }
-void StomataResistance::Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAuxiliary &a, ETExogenous &ex)
+void StomataResistance::Calculate_Model(EvapotranspirationState &s, EvapotranspirationState &s1, EvapotranspirationRate &r, EvapotranspirationAuxiliary &a, EvapotranspirationExogenous &ex)
 {
     //- Name: StomataResistance -Version: 1, -Time step: 1
     //- Description:

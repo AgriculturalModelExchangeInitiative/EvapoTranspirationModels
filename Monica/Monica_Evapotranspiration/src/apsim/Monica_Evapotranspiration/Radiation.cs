@@ -145,7 +145,7 @@ public class Radiation
     /// <summary>
     /// Algorithm of the Radiation component
     /// </summary>
-    public void  CalculateModel(ETState s, ETState s1, ETRate r, ETAuxiliary a, ETExogenous ex)
+    public void  CalculateModel(EvapotranspirationState s, EvapotranspirationState s1, EvapotranspirationRate r, EvapotranspirationAuxiliary a, EvapotranspirationExogenous ex)
     {
         double global_radiation = ex.global_radiation;
         int julian_day = ex.julian_day;

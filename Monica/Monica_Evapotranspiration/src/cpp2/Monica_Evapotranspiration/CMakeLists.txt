@@ -74,14 +74,14 @@ find_package(Threads REQUIRED)
 add_library(Monica_Evapotranspiration_lib
 	CalcStomataResistance.h
 	CalcStomataResistance.cpp
-	ETAuxiliary.h
-	ETComponent.h
-	ETComponent.cpp
-	ETExogenous.h
-	ETRate.h
-	ETState.h
-	Evapotranspiration.h
-	Evapotranspiration.cpp
+	EvapotranspirationAuxiliary.h
+	EvapotranspirationComponent.h
+	EvapotranspirationComponent.cpp
+	EvapotranspirationExogenous.h
+	EvapotranspirationRate.h
+	EvapotranspirationState.h
+	ActualEvapotranspiration.h
+	ActualEvapotranspiration.cpp
 	NetRadiation.h
 	NetRadiation.cpp
 	PotentialEvapotranspiration.h
@@ -108,7 +108,7 @@ target_link_libraries(Monica_Evapotranspiration_lib
 )
 target_include_directories(Monica_Evapotranspiration_lib
 	PUBLIC
-	${CMAKE_CURRENT_SOURCE_DIR}     # for #include "EvapotranspirationCompComponent.h"
+	${CMAKE_CURRENT_SOURCE_DIR}     # for #include "EvapotranspirationComponent.h"
 	${CMAKE_CURRENT_SOURCE_DIR}/..  # for #include "common/common.h"
 )
 if (MSVC)

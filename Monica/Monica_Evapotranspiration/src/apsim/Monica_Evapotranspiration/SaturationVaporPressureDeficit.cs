@@ -55,7 +55,7 @@ public class SaturationVaporPressureDeficit
     /// <summary>
     /// Algorithm of the SaturationVaporPressureDeficit component
     /// </summary>
-    public void  CalculateModel(ETState s, ETState s1, ETRate r, ETAuxiliary a, ETExogenous ex)
+    public void  CalculateModel(EvapotranspirationState s, EvapotranspirationState s1, EvapotranspirationRate r, EvapotranspirationAuxiliary a, EvapotranspirationExogenous ex)
     {
         double saturated_vapor_pressure = a.saturated_vapor_pressure;
         double vapor_pressure = a.vapor_pressure;

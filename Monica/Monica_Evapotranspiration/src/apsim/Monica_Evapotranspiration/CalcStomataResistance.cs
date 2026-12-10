@@ -60,7 +60,7 @@ public class CalcStomataResistance
     /// <summary>
     /// Algorithm of the CalcStomataResistance component
     /// </summary>
-    public void  CalculateModel(ETState s, ETState s1, ETRate r, ETAuxiliary a, ETExogenous ex)
+    public void  CalculateModel(EvapotranspirationState s, EvapotranspirationState s1, EvapotranspirationRate r, EvapotranspirationAuxiliary a, EvapotranspirationExogenous ex)
     {
         bool calc_stomata_resistance = a.calc_stomata_resistance;
         double calculated_stomata_resistance = a.calculated_stomata_resistance;

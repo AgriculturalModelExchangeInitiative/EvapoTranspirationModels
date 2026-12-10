@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE vle_project PUBLIC "-//VLE TEAM//DTD Strict//EN" "https://raw.githubusercontent.com/vle-forge/vle/master/share/dtd/vle-2.1.dtd">
+<vle_project version="0.5" date="Mon, 27 Dec 2010" author="Gauthier Quesnel">
+    <structures>
+        <model name="top" type="coupled" width="">
+            <in>
+                <port name="global_radiation"/>
+                <port name="julian_day"/>
+                <port name="sunshine_hours"/>
+                <port name="max_air_temperature"/>
+                <port name="minair_temperature"/>
+                <port name="use_external_vapor_pressure"/>
+                <port name="external_vapor_pressure"/>
+                <port name="relative_humidity"/>
+                <port name="calc_stomata_resistance"/>
+                <port name="fixed_stomata_resistance"/>
+                <port name="gross_photosynthesis_reference_mol"/>
+                <port name="atmospheric_co2_concentration"/>
+                <port name="mean_air_temperature"/>
+                <port name="wind_speed"/>
+                <port name="wind_speed_height"/>
+                <port name="kc_factor"/>
+                <port name="developmental_stage"/>
+                <port name="crop_remaining_evapotranspiration"/>
+                <port name="has_snow_cover"/>
+                <port name="crop_transpiration"/>
+                <port name="crop_evaporated_from_intercepted"/>
+                <port name="percentage_soil_coverage"/>
+                <port name="surface_water_storage"/>
+                <port name="soil_moisture"/>
+                <port name="use_external_et0"/>
+                <port name="external_et0"/></in>
+            <out>
+                <port name="declination"/>
+                <port name="astronomic_daylength"/>
+                <port name="effective_daylength"/>
+                <port name="photoperiodic_daylength"/>
+                <port name="actual_global_radiation"/>
+                <port name="extraterrestrial_radiation"/>
+                <port name="clear_day_radiation"/>
+                <port name="overcast_day_radiation"/>
+                <port name="phot_act_radiation_mean"/>
+                <port name="reference_evapotranspiration"/>
+                <port name="potential_evapotranspiration"/>
+                <port name="surface_water_storage"/>
+                <port name="soil_moisture"/>
+                <port name="evaporated_from_surface"/>
+                <port name="actual_evaporation"/>
+                <port name="actual_transpiration"/>
+                <port name="actual_evapotranspiration"/>
+                <port name="evaporation"/>
+                <port name="transpiration"/>
+                <port name="evapotranspiration"/></out>
+            <submodels>
+                <model width=" " height=" " x=" " y=" " dynamics="Radiation" name="Radiation" type="atomic">
+                    <in>
+                        <port name="global_radiation"/>
+                        <port name="julian_day"/>
+                        <port name="sunshine_hours"/></in>
+                    <out>
+                        <port name="declination"/>
+                        <port name="astronomic_daylength"/>
+                        <port name="effective_daylength"/>
+                        <port name="photoperiodic_daylength"/>
+                        <port name="actual_global_radiation"/>
+                        <port name="extraterrestrial_radiation"/>
+                        <port name="clear_day_radiation"/>
+                        <port name="overcast_day_radiation"/>
+                        <port name="phot_act_radiation_mean"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Net_radiation" name="NetRadiation" type="atomic">
+                    <in>
+                        <port name="actual_global_radiation"/>
+                        <port name="max_air_temperature"/>
+                        <port name="minair_temperature"/>
+                        <port name="extraterrestrial_radiation"/>
+                        <port name="vapor_pressure"/></in>
+                    <out>
+                        <port name="net_radiation"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Stomata_resistance" name="StomataResistance" type="atomic">
+                    <in>
+                        <port name="atmospheric_co2_concentration"/>
+                        <port name="saturation_vapor_pressure_deficit"/>
+                        <port name="gross_photosynthesis_reference_mol"/></in>
+                    <out>
+                        <port name="stomata_resistance"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Calc_stomata_resistance" name="CalcStomataResistance" type="atomic">
+                    <in>
+                        <port name="calc_stomata_resistance"/>
+                        <port name="calculated_stomata_resistance"/>
+                        <port name="fixed_stomata_resistance"/></in>
+                    <out>
+                        <port name="stomata_resistance"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Saturated_vapor_pressure" name="SaturatedVaporPressure" type="atomic">
+                    <in>
+                        <port name="max_air_temperature"/>
+                        <port name="minair_temperature"/>
+                        <port name="relative_humidity"/></in>
+                    <out>
+                        <port name="saturated_vapor_pressure"/>
+                        <port name="vapor_pressure"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Saturation_vapor_pressure_deficit" name="SaturationVaporPressureDeficit" type="atomic">
+                    <in>
+                        <port name="saturated_vapor_pressure"/>
+                        <port name="vapor_pressure"/></in>
+                    <out>
+                        <port name="saturation_vapor_pressure_deficit"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Reference_evapotranspiration" name="ReferenceEvapotranspiration" type="atomic">
+                    <in>
+                        <port name="mean_air_temperature"/>
+                        <port name="wind_speed"/>
+                        <port name="wind_speed_height"/>
+                        <port name="net_radiation"/>
+                        <port name="stomata_resistance"/>
+                        <port name="saturation_vapor_pressure_deficit"/></in>
+                    <out>
+                        <port name="reference_evapotranspiration"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Potential_evapotranspiration" name="PotentialEvapotranspiration" type="atomic">
+                    <in>
+                        <port name="kc_factor"/>
+                        <port name="developmental_stage"/>
+                        <port name="crop_remaining_evapotranspiration"/>
+                        <port name="reference_evapotranspiration"/></in>
+                    <out>
+                        <port name="potential_evapotranspiration"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Actual_evapotranspiration" name="ActualEvapotranspiration" type="atomic">
+                    <in>
+                        <port name="kc_factor"/>
+                        <port name="has_snow_cover"/>
+                        <port name="developmental_stage"/>
+                        <port name="crop_transpiration"/>
+                        <port name="crop_evaporated_from_intercepted"/>
+                        <port name="percentage_soil_coverage"/>
+                        <port name="potential_evapotranspiration"/>
+                        <port name="surface_water_storage"/>
+                        <port name="soil_moisture"/></in>
+                    <out>
+                        <port name="surface_water_storage"/>
+                        <port name="soil_moisture"/>
+                        <port name="evaporated_from_surface"/>
+                        <port name="actual_evaporation"/>
+                        <port name="actual_transpiration"/>
+                        <port name="actual_evapotranspiration"/>
+                        <port name="evaporation"/>
+                        <port name="transpiration"/>
+                        <port name="evapotranspiration"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Use_ext_et0" name="UseExtET0" type="atomic">
+                    <in>
+                        <port name="use_external_et0"/>
+                        <port name="external_et0"/>
+                        <port name="internal_et0"/></in>
+                    <out>
+                        <port name="et0"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Use_ext_vapor_pressure" name="UseExtVaporPressure" type="atomic">
+                    <in>
+                        <port name="use_external_vapor_pressure"/>
+                        <port name="external_vapor_pressure"/>
+                        <port name="internal_vapor_pressure"/></in>
+                    <out>
+                        <port name="vapor_pressure"/></out></model></submodels>
+            <connections>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="global_radiation"/>
+                    <destination model="Radiation" port="global_radiation"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="julian_day"/>
+                    <destination model="Radiation" port="julian_day"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="sunshine_hours"/>
+                    <destination model="Radiation" port="sunshine_hours"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="max_air_temperature"/>
+                    <destination model="NetRadiation" port="max_air_temperature"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="minair_temperature"/>
+                    <destination model="NetRadiation" port="minair_temperature"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="use_external_vapor_pressure"/>
+                    <destination model="UseExtVaporPressure" port="use_external_vapor_pressure"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="external_vapor_pressure"/>
+                    <destination model="UseExtVaporPressure" port="external_vapor_pressure"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="max_air_temperature"/>
+                    <destination model="SaturatedVaporPressure" port="max_air_temperature"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="minair_temperature"/>
+                    <destination model="SaturatedVaporPressure" port="minair_temperature"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="relative_humidity"/>
+                    <destination model="SaturatedVaporPressure" port="relative_humidity"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="calc_stomata_resistance"/>
+                    <destination model="CalcStomataResistance" port="calc_stomata_resistance"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="fixed_stomata_resistance"/>
+                    <destination model="CalcStomataResistance" port="fixed_stomata_resistance"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="gross_photosynthesis_reference_mol"/>
+                    <destination model="StomataResistance" port="gross_photosynthesis_reference_mol"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="atmospheric_co2_concentration"/>
+                    <destination model="StomataResistance" port="atmospheric_co2_concentration"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="mean_air_temperature"/>
+                    <destination model="ReferenceEvapotranspiration" port="mean_air_temperature"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="wind_speed"/>
+                    <destination model="ReferenceEvapotranspiration" port="wind_speed"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="wind_speed_height"/>
+                    <destination model="ReferenceEvapotranspiration" port="wind_speed_height"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="kc_factor"/>
+                    <destination model="PotentialEvapotranspiration" port="kc_factor"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="developmental_stage"/>
+                    <destination model="PotentialEvapotranspiration" port="developmental_stage"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="crop_remaining_evapotranspiration"/>
+                    <destination model="PotentialEvapotranspiration" port="crop_remaining_evapotranspiration"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="kc_factor"/>
+                    <destination model="ActualEvapotranspiration" port="kc_factor"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="has_snow_cover"/>
+                    <destination model="ActualEvapotranspiration" port="has_snow_cover"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="developmental_stage"/>
+                    <destination model="ActualEvapotranspiration" port="developmental_stage"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="crop_transpiration"/>
+                    <destination model="ActualEvapotranspiration" port="crop_transpiration"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="crop_evaporated_from_intercepted"/>
+                    <destination model="ActualEvapotranspiration" port="crop_evaporated_from_intercepted"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="percentage_soil_coverage"/>
+                    <destination model="ActualEvapotranspiration" port="percentage_soil_coverage"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="surface_water_storage"/>
+                    <destination model="ActualEvapotranspiration" port="surface_water_storage"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="soil_moisture"/>
+                    <destination model="ActualEvapotranspiration" port="soil_moisture"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="use_external_et0"/>
+                    <destination model="UseExtET0" port="use_external_et0"/></connection>
+                <connection type="input">
+                    <origin model="Evapotranspiration" port="external_et0"/>
+                    <destination model="UseExtET0" port="external_et0"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="SaturatedVaporPressure.vapor_pressure"/>
+                    <destination model="UseExtVaporPressure" port="internal_vapor_pressure"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="ReferenceEvapotranspiration.reference_evapotranspiration"/>
+                    <destination model="UseExtET0" port="internal_et0"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="Radiation.actual_global_radiation"/>
+                    <destination model="NetRadiation" port="actual_global_radiation"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="Radiation.extraterrestrial_radiation"/>
+                    <destination model="NetRadiation" port="extraterrestrial_radiation"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="SaturatedVaporPressure.saturated_vapor_pressure"/>
+                    <destination model="SaturationVaporPressureDeficit" port="saturated_vapor_pressure"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="SaturationVaporPressureDeficit.saturation_vapor_pressure_deficit"/>
+                    <destination model="StomataResistance" port="saturation_vapor_pressure_deficit"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="StomataResistance.stomata_resistance"/>
+                    <destination model="CalcStomataResistance" port="calculated_stomata_resistance"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="CalcStomataResistance.stomata_resistance"/>
+                    <destination model="ReferenceEvapotranspiration" port="stomata_resistance"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="UseExtVaporPressure.vapor_pressure"/>
+                    <destination model="NetRadiation" port="vapor_pressure"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="NetRadiation.net_radiation"/>
+                    <destination model="ReferenceEvapotranspiration" port="net_radiation"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="UseExtVaporPressure.vapor_pressure"/>
+                    <destination model="SaturationVaporPressureDeficit" port="vapor_pressure"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="UseExtET0.et0"/>
+                    <destination model="PotentialEvapotranspiration" port="reference_evapotranspiration"/></connection>
+                <connection type="internal">
+                    <origin model="Evapotranspiration" port="PotentialEvapotranspiration.potential_evapotranspiration"/>
+                    <destination model="ActualEvapotranspiration" port="potential_evapotranspiration"/></connection></connections></model></structures>
+    <dynamics>
+        <dynamic library="Radiation" package="Evapotranspiration" name="Radiation"/>
+        <dynamic library="Netradiation" package="Evapotranspiration" name="Netradiation"/>
+        <dynamic library="Stomataresistance" package="Evapotranspiration" name="Stomataresistance"/>
+        <dynamic library="Calcstomataresistance" package="Evapotranspiration" name="Calcstomataresistance"/>
+        <dynamic library="Saturatedvaporpressure" package="Evapotranspiration" name="Saturatedvaporpressure"/>
+        <dynamic library="Saturationvaporpressuredeficit" package="Evapotranspiration" name="Saturationvaporpressuredeficit"/>
+        <dynamic library="Referenceevapotranspiration" package="Evapotranspiration" name="Referenceevapotranspiration"/>
+        <dynamic library="Potentialevapotranspiration" package="Evapotranspiration" name="Potentialevapotranspiration"/>
+        <dynamic library="Actualevapotranspiration" package="Evapotranspiration" name="Actualevapotranspiration"/>
+        <dynamic library="Useextet0" package="Evapotranspiration" name="Useextet0"/>
+        <dynamic library="Useextvaporpressure" package="Evapotranspiration" name="Useextvaporpressure"/></dynamics>
+    <experiment name=""/></vle_project>

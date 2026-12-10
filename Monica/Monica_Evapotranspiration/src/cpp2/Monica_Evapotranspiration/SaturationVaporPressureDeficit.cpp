@@ -11,7 +11,7 @@
 #include "SaturationVaporPressureDeficit.h"
 using namespace Monica_Evapotranspiration;
 SaturationVaporPressureDeficit::SaturationVaporPressureDeficit() {}
-void SaturationVaporPressureDeficit::Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAuxiliary &a, ETExogenous &ex)
+void SaturationVaporPressureDeficit::Calculate_Model(EvapotranspirationState &s, EvapotranspirationState &s1, EvapotranspirationRate &r, EvapotranspirationAuxiliary &a, EvapotranspirationExogenous &ex)
 {
     //- Name: SaturationVaporPressureDeficit -Version: 1, -Time step: 1
     //- Description:

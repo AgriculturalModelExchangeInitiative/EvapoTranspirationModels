@@ -1,4 +1,4 @@
-from . import ETComponent
+from . import EvapotranspirationComponent
 import pandas as pd
 import os
 
@@ -31,14 +31,7 @@ def simulation(datafile, vardata, params, init):
     t_crop_evaporated_from_intercepted = df[vardata.loc[vardata["Variables"]=="crop_evaporated_from_intercepted","Data columns"].iloc[0]].to_list()
     t_percentage_soil_coverage = df[vardata.loc[vardata["Variables"]=="percentage_soil_coverage","Data columns"].iloc[0]].to_list()
     t_surface_water_storage = df[vardata.loc[vardata["Variables"]=="surface_water_storage","Data columns"].iloc[0]].to_list()
-    t_evaporated_from_surface = df[vardata.loc[vardata["Variables"]=="evaporated_from_surface","Data columns"].iloc[0]].to_list()
-    t_actual_evaporation = df[vardata.loc[vardata["Variables"]=="actual_evaporation","Data columns"].iloc[0]].to_list()
-    t_actual_transpiration = df[vardata.loc[vardata["Variables"]=="actual_transpiration","Data columns"].iloc[0]].to_list()
     t_soil_moisture = df[vardata.loc[vardata["Variables"]=="soil_moisture","Data columns"].iloc[0]].to_list()
-    t_evaporation = df[vardata.loc[vardata["Variables"]=="evaporation","Data columns"].iloc[0]].to_list()
-    t_transpiration = df[vardata.loc[vardata["Variables"]=="transpiration","Data columns"].iloc[0]].to_list()
-    t_evapotranspiration = df[vardata.loc[vardata["Variables"]=="evapotranspiration","Data columns"].iloc[0]].to_list()
-    t_actual_evapotranspiration = df[vardata.loc[vardata["Variables"]=="actual_evapotranspiration","Data columns"].iloc[0]].to_list()
     t_use_external_et0 = df[vardata.loc[vardata["Variables"]=="use_external_et0","Data columns"].iloc[0]].to_list()
     t_external_et0 = df[vardata.loc[vardata["Variables"]=="external_et0","Data columns"].iloc[0]].to_list()
 
@@ -59,11 +52,12 @@ def simulation(datafile, vardata, params, init):
     layer_thickness = params.loc[params["name"]=="layer_thickness", "value"].iloc[0]
     permanent_wilting_point = params.loc[params["name"]=="permanent_wilting_point", "value"].iloc[0]
     field_capacity = params.loc[params["name"]=="field_capacity", "value"].iloc[0]
+    initial_moisture_of_fc = params.loc[params["name"]=="initial_moisture_of_fc", "value"].iloc[0]
 
     #initialization
 
     #outputs
-    output_names = ["declination","astronomic_daylength","effective_daylength","photoperiodic_daylength","actual_global_radiation","extraterrestrial_radiation","clear_day_radiation","overcast_day_radiation","phot_act_radiation_mean","reference_evapotranspiration","potential_evapotranspiration"]
+    output_names = ["declination","astronomic_daylength","effective_daylength","photoperiodic_daylength","actual_global_radiation","extraterrestrial_radiation","clear_day_radiation","overcast_day_radiation","phot_act_radiation_mean","reference_evapotranspiration","potential_evapotranspiration","surface_water_storage","soil_moisture","evaporated_from_surface","actual_evaporation","actual_transpiration","actual_evapotranspiration","evaporation","transpiration","evapotranspiration"]
 
     df_out = pd.DataFrame(columns = output_names)
     for i in range(0,len(df.index)-1):
@@ -90,19 +84,12 @@ def simulation(datafile, vardata, params, init):
         crop_evaporated_from_intercepted = t_crop_evaporated_from_intercepted[i]
         percentage_soil_coverage = t_percentage_soil_coverage[i]
         surface_water_storage = t_surface_water_storage[i]
-        evaporated_from_surface = t_evaporated_from_surface[i]
-        actual_evaporation = t_actual_evaporation[i]
-        actual_transpiration = t_actual_transpiration[i]
         soil_moisture = t_soil_moisture[i]
-        evaporation = t_evaporation[i]
-        transpiration = t_transpiration[i]
-        evapotranspiration = t_evapotranspiration[i]
-        actual_evapotranspiration = t_actual_evapotranspiration[i]
         use_external_et0 = t_use_external_et0[i]
         external_et0 = t_external_et0[i]
-        declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,actual_global_radiation,extraterrestrial_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean,reference_evapotranspiration,potential_evapotranspiration= ETComponent.model_et(latitude,global_radiation,julian_day,sunshine_hours,reference_albedo,height_nn,max_air_temperature,min_air_temperature,use_external_vapor_pressure,external_vapor_pressure,relative_humidity,calc_stomata_resistance,fixed_stomata_resistance,saturation_beta,stomata_conductance_alpha,carboxylation_pathway,gross_photosynthesis_reference_mol,atmospheric_co2_concentration,latent_heat_of_vaporization,mean_air_temperature,wind_speed,wind_speed_height,kc_factor,developmental_stage,crop_remaining_evapotranspiration,evaporation_zeta,maximum_evaporation_impact_depth,evaporation_reduction_method,xsa_critical_soil_moisture,no_of_soil_layers,no_of_soil_moisture_layers,layer_thickness,permanent_wilting_point,field_capacity,has_snow_cover,crop_transpiration,crop_evaporated_from_intercepted,percentage_soil_coverage,surface_water_storage,evaporated_from_surface,actual_evaporation,actual_transpiration,soil_moisture,evaporation,transpiration,evapotranspiration,actual_evapotranspiration,use_external_et0,external_et0)
+        declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,actual_global_radiation,extraterrestrial_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean,reference_evapotranspiration,potential_evapotranspiration,surface_water_storage,soil_moisture,evaporated_from_surface,actual_evaporation,actual_transpiration,actual_evapotranspiration,evaporation,transpiration,evapotranspiration= EvapotranspirationComponent.model_evapotranspiration(latitude,global_radiation,julian_day,sunshine_hours,reference_albedo,height_nn,max_air_temperature,min_air_temperature,use_external_vapor_pressure,external_vapor_pressure,relative_humidity,calc_stomata_resistance,fixed_stomata_resistance,saturation_beta,stomata_conductance_alpha,carboxylation_pathway,gross_photosynthesis_reference_mol,atmospheric_co2_concentration,latent_heat_of_vaporization,mean_air_temperature,wind_speed,wind_speed_height,kc_factor,developmental_stage,crop_remaining_evapotranspiration,evaporation_zeta,maximum_evaporation_impact_depth,evaporation_reduction_method,xsa_critical_soil_moisture,no_of_soil_layers,no_of_soil_moisture_layers,layer_thickness,permanent_wilting_point,field_capacity,initial_moisture_of_fc,has_snow_cover,crop_transpiration,crop_evaporated_from_intercepted,percentage_soil_coverage,surface_water_storage,soil_moisture,use_external_et0,external_et0)
 
-        df_out.loc[i] = [declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,actual_global_radiation,extraterrestrial_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean,reference_evapotranspiration,potential_evapotranspiration]
+        df_out.loc[i] = [declination,astronomic_daylength,effective_daylength,photoperiodic_daylength,actual_global_radiation,extraterrestrial_radiation,clear_day_radiation,overcast_day_radiation,phot_act_radiation_mean,reference_evapotranspiration,potential_evapotranspiration,surface_water_storage,soil_moisture,evaporated_from_surface,actual_evaporation,actual_transpiration,actual_evapotranspiration,evaporation,transpiration,evapotranspiration]
     df_out.insert(0, 'date', pd.to_datetime(df.year*10000 + df.month*100 + df.day, format='%Y%m%d'), True)
     df_out.set_index("date", inplace=True)
     df_out.to_csv(out, sep=";")

@@ -11,7 +11,7 @@
 #include "UseExtET0.h"
 using namespace Monica_Evapotranspiration;
 UseExtET0::UseExtET0() {}
-void UseExtET0::Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAuxiliary &a, ETExogenous &ex)
+void UseExtET0::Calculate_Model(EvapotranspirationState &s, EvapotranspirationState &s1, EvapotranspirationRate &r, EvapotranspirationAuxiliary &a, EvapotranspirationExogenous &ex)
 {
     //- Name: UseExtET0 -Version: 1, -Time step: 1
     //- Description:

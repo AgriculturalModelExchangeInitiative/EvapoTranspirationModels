@@ -10,10 +10,10 @@ using System.Reflection;
 using VarInfo=CRA.ModelLayer.Core.VarInfo;
 using Preconditions=CRA.ModelLayer.Core.Preconditions;
 using CRA.AgroManagement;       
-using ET.DomainClass;
-namespace ET.Strategies
+using Evapotranspiration.DomainClass;
+namespace Evapotranspiration.Strategies
 {
-    public class ReferenceEvapotranspiration : IStrategyET
+    public class ReferenceEvapotranspiration : IStrategyEvapotranspiration
     {
         public ReferenceEvapotranspiration()
         {
@@ -51,50 +51,50 @@ namespace ET.Strategies
             //Inputs
             List<PropertyDescription> _inputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd1 = new PropertyDescription();
-            pd1.DomainClassType = typeof(ET.DomainClass.ETExogenous);
+            pd1.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationExogenous);
             pd1.PropertyName = "mean_air_temperature";
-            pd1.PropertyType = (ET.DomainClass.ETExogenousVarInfo.mean_air_temperature).ValueType.TypeForCurrentValue;
-            pd1.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.mean_air_temperature);
+            pd1.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.mean_air_temperature).ValueType.TypeForCurrentValue;
+            pd1.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.mean_air_temperature);
             _inputs0_0.Add(pd1);
             PropertyDescription pd2 = new PropertyDescription();
-            pd2.DomainClassType = typeof(ET.DomainClass.ETExogenous);
+            pd2.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationExogenous);
             pd2.PropertyName = "wind_speed";
-            pd2.PropertyType = (ET.DomainClass.ETExogenousVarInfo.wind_speed).ValueType.TypeForCurrentValue;
-            pd2.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.wind_speed);
+            pd2.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.wind_speed).ValueType.TypeForCurrentValue;
+            pd2.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.wind_speed);
             _inputs0_0.Add(pd2);
             PropertyDescription pd3 = new PropertyDescription();
-            pd3.DomainClassType = typeof(ET.DomainClass.ETExogenous);
+            pd3.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationExogenous);
             pd3.PropertyName = "wind_speed_height";
-            pd3.PropertyType = (ET.DomainClass.ETExogenousVarInfo.wind_speed_height).ValueType.TypeForCurrentValue;
-            pd3.PropertyVarInfo =(ET.DomainClass.ETExogenousVarInfo.wind_speed_height);
+            pd3.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.wind_speed_height).ValueType.TypeForCurrentValue;
+            pd3.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.wind_speed_height);
             _inputs0_0.Add(pd3);
             PropertyDescription pd4 = new PropertyDescription();
-            pd4.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd4.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd4.PropertyName = "net_radiation";
-            pd4.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.net_radiation).ValueType.TypeForCurrentValue;
-            pd4.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.net_radiation);
+            pd4.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.net_radiation).ValueType.TypeForCurrentValue;
+            pd4.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.net_radiation);
             _inputs0_0.Add(pd4);
             PropertyDescription pd5 = new PropertyDescription();
-            pd5.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd5.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd5.PropertyName = "stomata_resistance";
-            pd5.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.stomata_resistance).ValueType.TypeForCurrentValue;
-            pd5.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.stomata_resistance);
+            pd5.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.stomata_resistance).ValueType.TypeForCurrentValue;
+            pd5.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.stomata_resistance);
             _inputs0_0.Add(pd5);
             PropertyDescription pd6 = new PropertyDescription();
-            pd6.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd6.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd6.PropertyName = "saturation_vapor_pressure_deficit";
-            pd6.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.saturation_vapor_pressure_deficit).ValueType.TypeForCurrentValue;
-            pd6.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.saturation_vapor_pressure_deficit);
+            pd6.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.saturation_vapor_pressure_deficit).ValueType.TypeForCurrentValue;
+            pd6.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.saturation_vapor_pressure_deficit);
             _inputs0_0.Add(pd6);
             mo0_0.Inputs=_inputs0_0;
 
             //Outputs
             List<PropertyDescription> _outputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd7 = new PropertyDescription();
-            pd7.DomainClassType = typeof(ET.DomainClass.ETAuxiliary);
+            pd7.DomainClassType = typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary);
             pd7.PropertyName = "reference_evapotranspiration";
-            pd7.PropertyType = (ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration).ValueType.TypeForCurrentValue;
-            pd7.PropertyVarInfo =(ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration);
+            pd7.PropertyType = (Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.reference_evapotranspiration).ValueType.TypeForCurrentValue;
+            pd7.PropertyVarInfo =(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.reference_evapotranspiration);
             _outputs0_0.Add(pd7);
             mo0_0.Outputs=_outputs0_0;
             //Associated strategies
@@ -163,7 +163,7 @@ namespace ET.Strategies
 
         public IEnumerable<Type> GetStrategyDomainClassesTypes()
         {
-            return new List<Type>() {  typeof(ET.DomainClass.ETState),  typeof(ET.DomainClass.ETState), typeof(ET.DomainClass.ETRate), typeof(ET.DomainClass.ETAuxiliary), typeof(ET.DomainClass.ETExogenous)};
+            return new List<Type>() {  typeof(Evapotranspiration.DomainClass.EvapotranspirationState),  typeof(Evapotranspiration.DomainClass.EvapotranspirationState), typeof(Evapotranspiration.DomainClass.EvapotranspirationRate), typeof(Evapotranspiration.DomainClass.EvapotranspirationAuxiliary), typeof(Evapotranspiration.DomainClass.EvapotranspirationExogenous)};
         }
 
         // Getter and setters for the value of the parameters of the strategy. The actual parameters are stored into the ModelingOptionsManager of the strategy.
@@ -230,62 +230,62 @@ namespace ET.Strategies
             get { return _latent_heat_of_vaporizationVarInfo;} 
         }
 
-        public string TestPostConditions(ET.DomainClass.ETState s,ET.DomainClass.ETState s1,ET.DomainClass.ETRate r,ET.DomainClass.ETAuxiliary a,ET.DomainClass.ETExogenous ex,string callID)
+        public string TestPostConditions(Evapotranspiration.DomainClass.EvapotranspirationState s,Evapotranspiration.DomainClass.EvapotranspirationState s1,Evapotranspiration.DomainClass.EvapotranspirationRate r,Evapotranspiration.DomainClass.EvapotranspirationAuxiliary a,Evapotranspiration.DomainClass.EvapotranspirationExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the outputs to the static VarInfo representing the output properties of the domain classes
-                ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration.CurrentValue=a.reference_evapotranspiration;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.reference_evapotranspiration.CurrentValue=a.reference_evapotranspiration;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r9 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration);
-                if(r9.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.reference_evapotranspiration.ValueType)){prc.AddCondition(r9);}
+                RangeBasedCondition r9 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.reference_evapotranspiration);
+                if(r9.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.reference_evapotranspiration.ValueType)){prc.AddCondition(r9);}
                 string postConditionsResult = pre.VerifyPostconditions(prc, callID); if (!string.IsNullOrEmpty(postConditionsResult)) { pre.TestsOut(postConditionsResult, true, "PostConditions errors in strategy " + this.GetType().Name); } return postConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = ".ET, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
+                string msg = ".Evapotranspiration, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public string TestPreConditions(ET.DomainClass.ETState s,ET.DomainClass.ETState s1,ET.DomainClass.ETRate r,ET.DomainClass.ETAuxiliary a,ET.DomainClass.ETExogenous ex,string callID)
+        public string TestPreConditions(Evapotranspiration.DomainClass.EvapotranspirationState s,Evapotranspiration.DomainClass.EvapotranspirationState s1,Evapotranspiration.DomainClass.EvapotranspirationRate r,Evapotranspiration.DomainClass.EvapotranspirationAuxiliary a,Evapotranspiration.DomainClass.EvapotranspirationExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the inputs to the static VarInfo representing the inputs properties of the domain classes
-                ET.DomainClass.ETExogenousVarInfo.mean_air_temperature.CurrentValue=ex.mean_air_temperature;
-                ET.DomainClass.ETExogenousVarInfo.wind_speed.CurrentValue=ex.wind_speed;
-                ET.DomainClass.ETExogenousVarInfo.wind_speed_height.CurrentValue=ex.wind_speed_height;
-                ET.DomainClass.ETAuxiliaryVarInfo.net_radiation.CurrentValue=a.net_radiation;
-                ET.DomainClass.ETAuxiliaryVarInfo.stomata_resistance.CurrentValue=a.stomata_resistance;
-                ET.DomainClass.ETAuxiliaryVarInfo.saturation_vapor_pressure_deficit.CurrentValue=a.saturation_vapor_pressure_deficit;
+                Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.mean_air_temperature.CurrentValue=ex.mean_air_temperature;
+                Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.wind_speed.CurrentValue=ex.wind_speed;
+                Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.wind_speed_height.CurrentValue=ex.wind_speed_height;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.net_radiation.CurrentValue=a.net_radiation;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.stomata_resistance.CurrentValue=a.stomata_resistance;
+                Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.saturation_vapor_pressure_deficit.CurrentValue=a.saturation_vapor_pressure_deficit;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r1 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.mean_air_temperature);
-                if(r1.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.mean_air_temperature.ValueType)){prc.AddCondition(r1);}
-                RangeBasedCondition r2 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.wind_speed);
-                if(r2.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.wind_speed.ValueType)){prc.AddCondition(r2);}
-                RangeBasedCondition r3 = new RangeBasedCondition(ET.DomainClass.ETExogenousVarInfo.wind_speed_height);
-                if(r3.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETExogenousVarInfo.wind_speed_height.ValueType)){prc.AddCondition(r3);}
-                RangeBasedCondition r4 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.net_radiation);
-                if(r4.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.net_radiation.ValueType)){prc.AddCondition(r4);}
-                RangeBasedCondition r5 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.stomata_resistance);
-                if(r5.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.stomata_resistance.ValueType)){prc.AddCondition(r5);}
-                RangeBasedCondition r6 = new RangeBasedCondition(ET.DomainClass.ETAuxiliaryVarInfo.saturation_vapor_pressure_deficit);
-                if(r6.ApplicableVarInfoValueTypes.Contains( ET.DomainClass.ETAuxiliaryVarInfo.saturation_vapor_pressure_deficit.ValueType)){prc.AddCondition(r6);}
+                RangeBasedCondition r1 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.mean_air_temperature);
+                if(r1.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.mean_air_temperature.ValueType)){prc.AddCondition(r1);}
+                RangeBasedCondition r2 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.wind_speed);
+                if(r2.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.wind_speed.ValueType)){prc.AddCondition(r2);}
+                RangeBasedCondition r3 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.wind_speed_height);
+                if(r3.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationExogenousVarInfo.wind_speed_height.ValueType)){prc.AddCondition(r3);}
+                RangeBasedCondition r4 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.net_radiation);
+                if(r4.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.net_radiation.ValueType)){prc.AddCondition(r4);}
+                RangeBasedCondition r5 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.stomata_resistance);
+                if(r5.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.stomata_resistance.ValueType)){prc.AddCondition(r5);}
+                RangeBasedCondition r6 = new RangeBasedCondition(Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.saturation_vapor_pressure_deficit);
+                if(r6.ApplicableVarInfoValueTypes.Contains( Evapotranspiration.DomainClass.EvapotranspirationAuxiliaryVarInfo.saturation_vapor_pressure_deficit.ValueType)){prc.AddCondition(r6);}
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("height_nn")));
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("latent_heat_of_vaporization")));
                 string preConditionsResult = pre.VerifyPreconditions(prc, callID); if (!string.IsNullOrEmpty(preConditionsResult)) { pre.TestsOut(preConditionsResult, true, "PreConditions errors in strategy " + this.GetType().Name); } return preConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = ".ET, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
+                string msg = ".Evapotranspiration, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public void Estimate(ET.DomainClass.ETState s,ET.DomainClass.ETState s1,ET.DomainClass.ETRate r,ET.DomainClass.ETAuxiliary a,ET.DomainClass.ETExogenous ex)
+        public void Estimate(Evapotranspiration.DomainClass.EvapotranspirationState s,Evapotranspiration.DomainClass.EvapotranspirationState s1,Evapotranspiration.DomainClass.EvapotranspirationRate r,Evapotranspiration.DomainClass.EvapotranspirationAuxiliary a,Evapotranspiration.DomainClass.EvapotranspirationExogenous ex)
         {
             try
             {
@@ -293,12 +293,12 @@ namespace ET.Strategies
             }
             catch (Exception exception)
             {
-                string msg = "Error in component ET, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
+                string msg = "Error in component Evapotranspiration, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
                 throw new Exception(msg, exception);
             }
         }
 
-        private void CalculateModel(ET.DomainClass.ETState s, ET.DomainClass.ETState s1, ET.DomainClass.ETRate r, ET.DomainClass.ETAuxiliary a, ET.DomainClass.ETExogenous ex)
+        private void CalculateModel(Evapotranspiration.DomainClass.EvapotranspirationState s, Evapotranspiration.DomainClass.EvapotranspirationState s1, Evapotranspiration.DomainClass.EvapotranspirationRate r, Evapotranspiration.DomainClass.EvapotranspirationAuxiliary a, Evapotranspiration.DomainClass.EvapotranspirationExogenous ex)
         {
             double mean_air_temperature = ex.mean_air_temperature;
             double wind_speed = ex.wind_speed;

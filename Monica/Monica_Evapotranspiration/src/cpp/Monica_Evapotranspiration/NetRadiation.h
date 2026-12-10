@@ -5,10 +5,10 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include "ETState.h"
-#include "ETRate.h"
-#include "ETAuxiliary.h"
-#include "ETExogenous.h"
+#include "EvapotranspirationState.h"
+#include "EvapotranspirationRate.h"
+#include "EvapotranspirationAuxiliary.h"
+#include "EvapotranspirationExogenous.h"
 namespace Monica_Evapotranspiration {
 class NetRadiation
 {
@@ -17,7 +17,7 @@ class NetRadiation
         double reference_albedo ;
     public:
         NetRadiation();
-        void Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAuxiliary &a, ETExogenous &ex);
+        void Calculate_Model(EvapotranspirationState &s, EvapotranspirationState &s1, EvapotranspirationRate &r, EvapotranspirationAuxiliary &a, EvapotranspirationExogenous &ex);
         double getheight_nn();
         void setheight_nn(double _height_nn);
         double getreference_albedo();

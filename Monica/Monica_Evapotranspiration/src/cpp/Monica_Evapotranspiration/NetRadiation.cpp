@@ -16,7 +16,7 @@ double NetRadiation::getheight_nn() { return this->height_nn; }
 double NetRadiation::getreference_albedo() { return this->reference_albedo; }
 void NetRadiation::setheight_nn(double _height_nn) { this->height_nn = _height_nn; }
 void NetRadiation::setreference_albedo(double _reference_albedo) { this->reference_albedo = _reference_albedo; }
-void NetRadiation::Calculate_Model(ETState &s, ETState &s1, ETRate &r, ETAuxiliary &a, ETExogenous &ex)
+void NetRadiation::Calculate_Model(EvapotranspirationState &s, EvapotranspirationState &s1, EvapotranspirationRate &r, EvapotranspirationAuxiliary &a, EvapotranspirationExogenous &ex)
 {
     //- Name: NetRadiation -Version: 1, -Time step: 1
     //- Description:
