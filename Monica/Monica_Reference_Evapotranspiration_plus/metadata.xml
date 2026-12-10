@@ -3,7 +3,7 @@
     "https://raw.githubusercontent.com/AgriculturalModelExchangeInitiative/crop2ml/master/package.dtd">
 <!-- crop2mlversion : used to specify which version of crop2ml DTD models are conformed to-->
 <Package
-    name="MONICA_Reference_Evapotranspiration_plus.Reference_Evapotranspiration_plus"
+    name="Monica_Reference_Evapotranspiration_plus.AMEIRefETPlus"
     version="1.0"
     license="MPL-2.0"
     crop2mlVersion="1.0.0"
@@ -30,9 +30,23 @@
     </Doc>
     <Transformation path="/src">
         <Languages>
-            <pyx />
+            <pyx/>
+            <py/>
+            <cs/>
+            <java/>
+            <f90/>
+            <cpp/>
+            <r/>
         </Languages>
         <Platforms>
+            <openalea/>
+            <bioma/>
+            <simplace/>
+            <record/>
+            <dssat/>
+            <apsim/>
+            <stics/>
+            <sirius/>
         </Platforms>
     </Transformation>
 </Package>
