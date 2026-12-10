@@ -1,0 +1,69 @@
+import numpy
+from math import *
+
+def model_extraterrestrialradiation(float latitude,
+                                    int dayOfYear):
+    """
+    Extraterrestrial radiation
+    Author: Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)
+    Reference: Varlet-Grancher C., Bonhomme R., Sinoquet H. (eds.) Crop Structure and Light Microclimate. Paris: INRA, 1993; STICS source lines are modulostics commit 3d3c5b7 (2026-08-24), paths relative to stics/src/: call site utilities/climate/calpenman.f90 l. 60; rgex at utilities/climate/climate_utils.f90 l. 17-65; decangle at utilities/astronomy_utils.f90 l. 38-43, which reads the 366-value table at utilities/declination_tables.f90 l. 15-381 -- that table is replaced here by its generating formula, the only numerical difference from native STICS
+    Institution: INRAE
+    ExtendedDescription: Daily extraterrestrial radiation on a horizontal surface, in MJ m-2 d-1, with the solar declination it rests on. Translated branch for branch from the STICS function rgex (utilities/climate/climate_utils.f90 l. 17-65), including the three cases it distinguishes on the sign of a = -sin(decl) * sin(lat) / sqrt((1 - sin(decl)**2) * (1 - sin(lat)**2)) and its two degenerate ones: a >= 1 returns zero, the polar night, and a = 0 falls back to sqrt(1 - sin(lat)**2) or sqrt(1 - sin(decl)**2). The eccentricity correction 1 + 0.033 * cos(EARTH_VELOCITY * doy) is kept as coded. Native STICS reads the declination from a 366-value lookup table, one entry per day of year (utilities/declination_tables.f90 l. 15-381); this component recomputes it with the formula that the table's own header documents as having generated it. The two agree to within 2.5e-5 rad, which propagates to at most 7e-5 mm d-1 on the Penman ET. That is the only numerical difference between this translation and native STICS, and it is a deliberate one: a 366-value table is not transportable to the Crop2ML target languages. Needed here only as the denominator of the Angstrom-Prescott insolation fraction.
+    ShortDescription: Daily extraterrestrial radiation on a horizontal surface, and the solar declination it rests on, translated branch for branch from the STICS function rgex. The declination is recomputed from the formula that generated the STICS lookup table rather than read from the table.
+    """
+
+    cdef float extraterrestrialRadiation
+    cdef float solarDeclination
+    cdef float z 
+    cdef float x 
+    cdef float y 
+    cdef float solar 
+    cdef float a 
+    cdef float u 
+    cdef float theta1 
+    cdef float theta2 
+    cdef float val 
+    cdef float day 
+    cdef float PI = 3.14159265
+    cdef float DEGREES_PER_HALF_TURN = 180.0
+    cdef float DAYS_PER_YEAR = 365.0
+    cdef float SPRING_REFERENCE_DAY = 80.0
+    cdef float ECCENTRICITY_PHASE = 0.034
+    cdef float OBLIQUITY_SINE = 0.3978
+    cdef float SOLAR_CONSTANT = 1370.0
+    cdef float SECONDS_PER_HOUR = 3600.0
+    cdef float HOURS_PER_DAY = 24.0
+    cdef float ECCENTRICITY_AMPLITUDE = 0.033
+    cdef float JOULE_TO_MEGAJOULE = 1.0e-6
+    cdef float NUMERICAL_TOLERANCE = 1.0e-8
+    day=float(dayOfYear)
+    theta1=2.0 * PI * (day - SPRING_REFERENCE_DAY) / DAYS_PER_YEAR
+    theta2=ECCENTRICITY_PHASE * (sin(2.0 * PI * day / DAYS_PER_YEAR) - sin(2.0 * PI * SPRING_REFERENCE_DAY / DAYS_PER_YEAR))
+    solarDeclination=asin(OBLIQUITY_SINE * sin((theta1 + theta2)))
+    z=solarDeclination
+    x=sin(z)
+    y=sin(latitude * (PI / DEGREES_PER_HALF_TURN))
+    solar=SOLAR_CONSTANT * SECONDS_PER_HOUR * HOURS_PER_DAY / PI
+    a=-x * y / sqrt((1.0 - (x * x)) * (1.0 - (y * y)))
+    extraterrestrialRadiation=0.0
+    if a < 1.0:
+        val=0.0
+        if a < 0.0:
+            val=PI
+            if a + 1.0 < 0.0:
+                a=-1.0
+            u=sqrt((1.0 - (a * a))) / a
+            val=x * y * (val + atan(u) - u)
+        if abs(a) < NUMERICAL_TOLERANCE:
+            if abs(x) < NUMERICAL_TOLERANCE:
+                val=sqrt(1.0 - (y * y))
+            else:
+                val=sqrt(1.0 - (x * x))
+        if a > 0.0:
+            u=sqrt((1.0 - (a * a))) / a
+            val=x * y * (val + atan(u) - u)
+        extraterrestrialRadiation=solar * (1.0 + (ECCENTRICITY_AMPLITUDE * cos(2.0 * PI / DAYS_PER_YEAR * day))) * val * JOULE_TO_MEGAJOULE
+    return  extraterrestrialRadiation, solarDeclination
+
+
+

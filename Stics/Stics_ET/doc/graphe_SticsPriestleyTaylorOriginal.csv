@@ -1,0 +1,5 @@
+Source,Target,Weight
+PsychrometricConstant,EquilibriumEvaporation,1
+SlopeSaturationVapourPressure,EquilibriumEvaporation,1
+NetRadiationEquilibrium,EquilibriumEvaporation,1
+EquilibriumEvaporation,PriestleyTaylorPotentialET,1

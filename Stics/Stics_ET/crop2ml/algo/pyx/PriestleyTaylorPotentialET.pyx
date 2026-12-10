@@ -1,0 +1,1 @@
+potentialEvapotranspiration=priestley_taylor_from_equilibrium(equilibriumEvaporation, alphaPT)

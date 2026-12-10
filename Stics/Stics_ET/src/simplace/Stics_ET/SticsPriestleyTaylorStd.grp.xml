@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//SIMPLACE/DTD GRP 1.0//EN" "http://simplace.net/dtd/GroupComponent.dtd">
+<configuration class="net.simplace.sim.components.Stics_ET.SticsPriestleyTaylorStd">
+    <simgroup>
+        <simcomponent id="NetRadiationEquivalentEvaporation" class="net.simplace.sim.components.Stics_ET.NetRadiationEquivalentEvaporation">
+            <input id="netRadiation" source="SticsPriestleyTaylorStd.netRadiation"/>
+            <input id="latentHeat" source="SticsPriestleyTaylorStd.latentHeat"/>
+            <output id="netRadiationEquivalentEvaporation" destination="SticsPriestleyTaylorStd.netRadiationEquivalentEvaporation"/></simcomponent>
+        <simcomponent id="PsychrometricConstantFromLatentHeat" class="net.simplace.sim.components.Stics_ET.PsychrometricConstantFromLatentHeat">
+            <input id="latentHeat" source="SticsPriestleyTaylorStd.latentHeat"/>
+            <output id="psychrometricConstant" destination="SticsPriestleyTaylorStd.psychrometricConstant"/></simcomponent>
+        <simcomponent id="EquilibriumEvaporation" class="net.simplace.sim.components.Stics_ET.EquilibriumEvaporation">
+            <input id="slopeVapourPressure" source="SticsPriestleyTaylorStd.slopeVapourPressure"/>
+            <input id="netRadiationEquivalentEvaporation" source="NetRadiationEquivalentEvaporation.netRadiationEquivalentEvaporation"/>
+            <input id="psychrometricConstant" source="PsychrometricConstantFromLatentHeat.psychrometricConstant"/>
+            <output id="equilibriumEvaporation" destination="SticsPriestleyTaylorStd.equilibriumEvaporation"/></simcomponent>
+        <simcomponent id="PriestleyTaylorPotentialET" class="net.simplace.sim.components.Stics_ET.PriestleyTaylorPotentialET">
+            <input id="alphaPT" source="SticsPriestleyTaylorStd.alphaPT"/>
+            <input id="equilibriumEvaporation" source="EquilibriumEvaporation.equilibriumEvaporation"/>
+            <output id="potentialEvapotranspiration" destination="SticsPriestleyTaylorStd.potentialEvapotranspiration"/></simcomponent></simgroup></configuration>

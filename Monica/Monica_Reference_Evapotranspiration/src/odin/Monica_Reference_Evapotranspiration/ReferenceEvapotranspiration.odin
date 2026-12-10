@@ -1,6 +1,6 @@
 package monica_reference_evapotranspiration
 
-import cr_math "../../support/cr_math"
+import "core:math"
 
 // - Name: ReferenceEvapotranspiration -Version: 1, -Time step: 1
 // - Description:
@@ -135,7 +135,7 @@ destroy_reference_evapotranspiration :: proc(m: ^Reference_Evapotranspiration) {
 reference_evapotranspiration_calculate_model :: proc(m: ^Reference_Evapotranspiration, s: ^Amei_Ref_Et_State, s1: ^Amei_Ref_Et_State, r: ^Amei_Ref_Et_Rate, a: ^Amei_Ref_Et_Auxiliary, ex: ^Amei_Ref_Et_Exogenous, allocator := context.allocator) {
 	context.allocator = allocator
 	atmospheric_pressure: f64
-	atmospheric_pressure = 101.3 * cr_math.pow((293.0 - 0.0065 * m.height_nn) / 293.0, f64(5.26))
+	atmospheric_pressure = 101.3 * math.pow((293.0 - 0.0065 * m.height_nn) / 293.0, f64(5.26))
 	psycrometer_constant: f64
 	if a.psychrometric_constant >= 0.0 {
 		psycrometer_constant = a.psychrometric_constant
@@ -148,7 +148,7 @@ reference_evapotranspiration_calculate_model :: proc(m: ^Reference_Evapotranspir
 	if a.saturated_vapor_pressure_slope >= 0.0 {
 		saturated_vapour_pressure_slope = a.saturated_vapor_pressure_slope
 	} else {
-		saturated_vapour_pressure_slope = 4098.0 * (0.6108 * cr_math.exp(17.27 * ex.mean_air_temperature / (ex.mean_air_temperature + 237.3))) / ((ex.mean_air_temperature + 237.3) * (ex.mean_air_temperature + 237.3))
+		saturated_vapour_pressure_slope = 4098.0 * (0.6108 * math.exp(17.27 * ex.mean_air_temperature / (ex.mean_air_temperature + 237.3))) / ((ex.mean_air_temperature + 237.3) * (ex.mean_air_temperature + 237.3))
 	}
 	inverse_lambda: f64
 	if m.latent_heat_of_vaporization > 0.0 {
@@ -157,7 +157,7 @@ reference_evapotranspiration_calculate_model :: proc(m: ^Reference_Evapotranspir
 		inverse_lambda = 0.408
 	}
 	wind_speed_2m: f64
-	wind_speed_2m = max(0.5, ex.wind_speed * (4.87 / cr_math.log(67.8 * ex.wind_speed_height - 5.42)))
+	wind_speed_2m = max(0.5, ex.wind_speed * (4.87 / math.ln(67.8 * ex.wind_speed_height - 5.42)))
 	aerodynamic_resistance: f64
 	aerodynamic_resistance = 208.0 / wind_speed_2m
 	surface_resistance: f64

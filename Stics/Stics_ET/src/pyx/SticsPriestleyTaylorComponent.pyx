@@ -1,0 +1,26 @@
+from datetime import datetime
+from math import *
+from Stics_ET.psychrometricconstantfromlatentheat import model_psychrometricconstantfromlatentheat
+from Stics_ET.slopesaturationvapourpressure import model_slopesaturationvapourpressure
+from Stics_ET.netradiationequilibrium import model_netradiationequilibrium
+from Stics_ET.equilibriumevaporation import model_equilibriumevaporation
+from Stics_ET.priestleytaylorpotentialet import model_priestleytaylorpotentialet
+def model_sticspriestleytaylor(float latentHeat,
+      float meanTemperature,
+      float globalRadiation,
+      float albedo,
+      float transmissionCoefficient,
+      float netLongwaveConstant,
+      float alphaPT):
+    cdef float psychrometricConstant
+    cdef float slopeVapourPressure
+    cdef float netRadiationEquivalentEvaporation
+    cdef float equilibriumEvaporation
+    cdef float potentialEvapotranspiration
+    psychrometricConstant = model_psychrometricconstantfromlatentheat(latentHeat)
+    slopeVapourPressure = model_slopesaturationvapourpressure(meanTemperature)
+    netRadiationEquivalentEvaporation = model_netradiationequilibrium(globalRadiation,albedo,latentHeat,transmissionCoefficient,netLongwaveConstant)
+    equilibriumEvaporation = model_equilibriumevaporation(slopeVapourPressure,psychrometricConstant,netRadiationEquivalentEvaporation)
+    potentialEvapotranspiration = model_priestleytaylorpotentialet(equilibriumEvaporation,alphaPT)
+
+    return (psychrometricConstant, slopeVapourPressure, netRadiationEquivalentEvaporation, equilibriumEvaporation, potentialEvapotranspiration)

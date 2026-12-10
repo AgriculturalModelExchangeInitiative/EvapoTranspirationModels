@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE vle_project PUBLIC "-//VLE TEAM//DTD Strict//EN" "https://raw.githubusercontent.com/vle-forge/vle/master/share/dtd/vle-2.1.dtd">
+<vle_project version="0.5" date="Mon, 27 Dec 2010" author="Gauthier Quesnel">
+    <structures>
+        <model name="top" type="coupled" width="">
+            <in>
+                <port name="meanTemperature"/>
+                <port name="vapourPressure"/>
+                <port name="dayOfYear"/>
+                <port name="globalRadiation"/>
+                <port name="windSpeed"/></in>
+            <out>
+                <port name="slopeVapourPressure"/>
+                <port name="saturationDeficit"/>
+                <port name="saturationVapourPressure"/>
+                <port name="psychrometricConstant"/>
+                <port name="extraterrestrialRadiation"/>
+                <port name="solarDeclination"/>
+                <port name="insolationFraction"/>
+                <port name="netLongwaveRadiation"/>
+                <port name="netRadiation"/>
+                <port name="potentialEvapotranspiration"/></out>
+            <submodels>
+                <model width=" " height=" " x=" " y=" " dynamics="Slopesaturationvapourpressure" name="SlopeSaturationVapourPressure" type="atomic">
+                    <in>
+                        <port name="meanTemperature"/></in>
+                    <out>
+                        <port name="slopeVapourPressure"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Saturationvapourpressuredeficit" name="SaturationVapourPressureDeficit" type="atomic">
+                    <in>
+                        <port name="meanTemperature"/>
+                        <port name="vapourPressure"/></in>
+                    <out>
+                        <port name="saturationDeficit"/>
+                        <port name="saturationVapourPressure"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Psychrometricconstantfromlatentheat" name="PsychrometricConstantFromLatentHeat" type="atomic">
+                    <in/>
+                    <out>
+                        <port name="psychrometricConstant"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Extraterrestrialradiation" name="ExtraterrestrialRadiation" type="atomic">
+                    <in>
+                        <port name="dayOfYear"/></in>
+                    <out>
+                        <port name="extraterrestrialRadiation"/>
+                        <port name="solarDeclination"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Insolationfraction" name="InsolationFraction" type="atomic">
+                    <in>
+                        <port name="globalRadiation"/>
+                        <port name="extraterrestrialRadiation"/></in>
+                    <out>
+                        <port name="insolationFraction"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Netradiation" name="NetRadiation" type="atomic">
+                    <in>
+                        <port name="globalRadiation"/>
+                        <port name="meanTemperature"/>
+                        <port name="vapourPressure"/>
+                        <port name="insolationFraction"/></in>
+                    <out>
+                        <port name="netLongwaveRadiation"/>
+                        <port name="netRadiation"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Penmanpotentialet" name="PenmanPotentialET" type="atomic">
+                    <in>
+                        <port name="netRadiation"/>
+                        <port name="latentHeat"/>
+                        <port name="slopeVapourPressure"/>
+                        <port name="psychrometricConstant"/>
+                        <port name="saturationDeficit"/>
+                        <port name="windSpeed"/></in>
+                    <out>
+                        <port name="potentialEvapotranspiration"/></out></model></submodels>
+            <connections>
+                <connection type="input">
+                    <origin model="SticsPenman" port="meanTemperature"/>
+                    <destination model="SlopeSaturationVapourPressure" port="meanTemperature"/></connection>
+                <connection type="input">
+                    <origin model="SticsPenman" port="meanTemperature"/>
+                    <destination model="SaturationVapourPressureDeficit" port="meanTemperature"/></connection>
+                <connection type="input">
+                    <origin model="SticsPenman" port="vapourPressure"/>
+                    <destination model="SaturationVapourPressureDeficit" port="vapourPressure"/></connection>
+                <connection type="input">
+                    <origin model="SticsPenman" port="dayOfYear"/>
+                    <destination model="ExtraterrestrialRadiation" port="dayOfYear"/></connection>
+                <connection type="input">
+                    <origin model="SticsPenman" port="globalRadiation"/>
+                    <destination model="InsolationFraction" port="globalRadiation"/></connection>
+                <connection type="input">
+                    <origin model="SticsPenman" port="globalRadiation"/>
+                    <destination model="NetRadiation" port="globalRadiation"/></connection>
+                <connection type="input">
+                    <origin model="SticsPenman" port="meanTemperature"/>
+                    <destination model="NetRadiation" port="meanTemperature"/></connection>
+                <connection type="input">
+                    <origin model="SticsPenman" port="vapourPressure"/>
+                    <destination model="NetRadiation" port="vapourPressure"/></connection>
+                <connection type="input">
+                    <origin model="SticsPenman" port="windSpeed"/>
+                    <destination model="PenmanPotentialET" port="windSpeed"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPenman" port="SlopeSaturationVapourPressure.slopeVapourPressure"/>
+                    <destination model="PenmanPotentialET" port="slopeVapourPressure"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPenman" port="SaturationVapourPressureDeficit.saturationDeficit"/>
+                    <destination model="PenmanPotentialET" port="saturationDeficit"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPenman" port="PsychrometricConstantFromLatentHeat.psychrometricConstant"/>
+                    <destination model="PenmanPotentialET" port="psychrometricConstant"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPenman" port="ExtraterrestrialRadiation.extraterrestrialRadiation"/>
+                    <destination model="InsolationFraction" port="extraterrestrialRadiation"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPenman" port="InsolationFraction.insolationFraction"/>
+                    <destination model="NetRadiation" port="insolationFraction"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPenman" port="NetRadiation.netRadiation"/>
+                    <destination model="PenmanPotentialET" port="netRadiation"/></connection></connections></model></structures>
+    <dynamics>
+        <dynamic library="Slopesaturationvapourpressure" package="SticsPenman" name="Slopesaturationvapourpressure"/>
+        <dynamic library="Saturationvapourpressuredeficit" package="SticsPenman" name="Saturationvapourpressuredeficit"/>
+        <dynamic library="Psychrometricconstantfromlatentheat" package="SticsPenman" name="Psychrometricconstantfromlatentheat"/>
+        <dynamic library="Extraterrestrialradiation" package="SticsPenman" name="Extraterrestrialradiation"/>
+        <dynamic library="Insolationfraction" package="SticsPenman" name="Insolationfraction"/>
+        <dynamic library="Netradiation" package="SticsPenman" name="Netradiation"/>
+        <dynamic library="Penmanpotentialet" package="SticsPenman" name="Penmanpotentialet"/></dynamics>
+    <experiment name=""/></vle_project>

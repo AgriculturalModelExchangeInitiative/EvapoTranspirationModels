@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE vle_project PUBLIC "-//VLE TEAM//DTD Strict//EN" "https://raw.githubusercontent.com/vle-forge/vle/master/share/dtd/vle-2.1.dtd">
+<vle_project version="0.5" date="Mon, 27 Dec 2010" author="Gauthier Quesnel">
+    <structures>
+        <model name="top" type="coupled" width="">
+            <in>
+                <port name="netRadiation"/>
+                <port name="slopeVapourPressure"/>
+                <port name="saturationDeficit"/>
+                <port name="windSpeed"/></in>
+            <out>
+                <port name="psychrometricConstant"/>
+                <port name="potentialEvapotranspiration"/></out>
+            <submodels>
+                <model width=" " height=" " x=" " y=" " dynamics="Psychrometricconstantfromlatentheat" name="PsychrometricConstantFromLatentHeat" type="atomic">
+                    <in/>
+                    <out>
+                        <port name="psychrometricConstant"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Penmanpotentialet" name="PenmanPotentialET" type="atomic">
+                    <in>
+                        <port name="netRadiation"/>
+                        <port name="latentHeat"/>
+                        <port name="slopeVapourPressure"/>
+                        <port name="psychrometricConstant"/>
+                        <port name="saturationDeficit"/>
+                        <port name="windSpeed"/></in>
+                    <out>
+                        <port name="potentialEvapotranspiration"/></out></model></submodels>
+            <connections>
+                <connection type="input">
+                    <origin model="SticsPenmanStd" port="netRadiation"/>
+                    <destination model="PenmanPotentialET" port="netRadiation"/></connection>
+                <connection type="input">
+                    <origin model="SticsPenmanStd" port="slopeVapourPressure"/>
+                    <destination model="PenmanPotentialET" port="slopeVapourPressure"/></connection>
+                <connection type="input">
+                    <origin model="SticsPenmanStd" port="saturationDeficit"/>
+                    <destination model="PenmanPotentialET" port="saturationDeficit"/></connection>
+                <connection type="input">
+                    <origin model="SticsPenmanStd" port="windSpeed"/>
+                    <destination model="PenmanPotentialET" port="windSpeed"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPenmanStd" port="PsychrometricConstantFromLatentHeat.psychrometricConstant"/>
+                    <destination model="PenmanPotentialET" port="psychrometricConstant"/></connection></connections></model></structures>
+    <dynamics>
+        <dynamic library="Psychrometricconstantfromlatentheat" package="SticsPenmanStd" name="Psychrometricconstantfromlatentheat"/>
+        <dynamic library="Penmanpotentialet" package="SticsPenmanStd" name="Penmanpotentialet"/></dynamics>
+    <experiment name=""/></vle_project>
