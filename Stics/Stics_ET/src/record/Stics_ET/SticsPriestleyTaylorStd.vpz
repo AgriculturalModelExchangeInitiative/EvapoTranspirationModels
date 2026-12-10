@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE vle_project PUBLIC "-//VLE TEAM//DTD Strict//EN" "https://raw.githubusercontent.com/vle-forge/vle/master/share/dtd/vle-2.1.dtd">
+<vle_project version="0.5" date="Mon, 27 Dec 2010" author="Gauthier Quesnel">
+    <structures>
+        <model name="top" type="coupled" width="">
+            <in>
+                <port name="netRadiation"/>
+                <port name="slopeVapourPressure"/></in>
+            <out>
+                <port name="netRadiationEquivalentEvaporation"/>
+                <port name="psychrometricConstant"/>
+                <port name="equilibriumEvaporation"/>
+                <port name="potentialEvapotranspiration"/></out>
+            <submodels>
+                <model width=" " height=" " x=" " y=" " dynamics="Netradiationequivalentevaporation" name="NetRadiationEquivalentEvaporation" type="atomic">
+                    <in>
+                        <port name="netRadiation"/></in>
+                    <out>
+                        <port name="netRadiationEquivalentEvaporation"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Psychrometricconstantfromlatentheat" name="PsychrometricConstantFromLatentHeat" type="atomic">
+                    <in/>
+                    <out>
+                        <port name="psychrometricConstant"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Equilibriumevaporation" name="EquilibriumEvaporation" type="atomic">
+                    <in>
+                        <port name="slopeVapourPressure"/>
+                        <port name="psychrometricConstant"/>
+                        <port name="netRadiationEquivalentEvaporation"/></in>
+                    <out>
+                        <port name="equilibriumEvaporation"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Priestleytaylorpotentialet" name="PriestleyTaylorPotentialET" type="atomic">
+                    <in>
+                        <port name="equilibriumEvaporation"/></in>
+                    <out>
+                        <port name="potentialEvapotranspiration"/></out></model></submodels>
+            <connections>
+                <connection type="input">
+                    <origin model="SticsPriestleyTaylorStd" port="netRadiation"/>
+                    <destination model="NetRadiationEquivalentEvaporation" port="netRadiation"/></connection>
+                <connection type="input">
+                    <origin model="SticsPriestleyTaylorStd" port="slopeVapourPressure"/>
+                    <destination model="EquilibriumEvaporation" port="slopeVapourPressure"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPriestleyTaylorStd" port="NetRadiationEquivalentEvaporation.netRadiationEquivalentEvaporation"/>
+                    <destination model="EquilibriumEvaporation" port="netRadiationEquivalentEvaporation"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPriestleyTaylorStd" port="PsychrometricConstantFromLatentHeat.psychrometricConstant"/>
+                    <destination model="EquilibriumEvaporation" port="psychrometricConstant"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPriestleyTaylorStd" port="EquilibriumEvaporation.equilibriumEvaporation"/>
+                    <destination model="PriestleyTaylorPotentialET" port="equilibriumEvaporation"/></connection></connections></model></structures>
+    <dynamics>
+        <dynamic library="Netradiationequivalentevaporation" package="SticsPriestleyTaylorStd" name="Netradiationequivalentevaporation"/>
+        <dynamic library="Psychrometricconstantfromlatentheat" package="SticsPriestleyTaylorStd" name="Psychrometricconstantfromlatentheat"/>
+        <dynamic library="Equilibriumevaporation" package="SticsPriestleyTaylorStd" name="Equilibriumevaporation"/>
+        <dynamic library="Priestleytaylorpotentialet" package="SticsPriestleyTaylorStd" name="Priestleytaylorpotentialet"/></dynamics>
+    <experiment name=""/></vle_project>

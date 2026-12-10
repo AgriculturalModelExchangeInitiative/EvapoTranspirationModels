@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE vle_project PUBLIC "-//VLE TEAM//DTD Strict//EN" "https://raw.githubusercontent.com/vle-forge/vle/master/share/dtd/vle-2.1.dtd">
+<vle_project version="0.5" date="Mon, 27 Dec 2010" author="Gauthier Quesnel">
+    <structures>
+        <model name="top" type="coupled" width="">
+            <in>
+                <port name="meanTemperature"/>
+                <port name="globalRadiation"/></in>
+            <out>
+                <port name="psychrometricConstant"/>
+                <port name="slopeVapourPressure"/>
+                <port name="netRadiationEquivalentEvaporation"/>
+                <port name="equilibriumEvaporation"/>
+                <port name="potentialEvapotranspiration"/></out>
+            <submodels>
+                <model width=" " height=" " x=" " y=" " dynamics="Psychrometricconstantfromlatentheat" name="PsychrometricConstantFromLatentHeat" type="atomic">
+                    <in/>
+                    <out>
+                        <port name="psychrometricConstant"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Slopesaturationvapourpressure" name="SlopeSaturationVapourPressure" type="atomic">
+                    <in>
+                        <port name="meanTemperature"/></in>
+                    <out>
+                        <port name="slopeVapourPressure"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Netradiationequilibrium" name="NetRadiationEquilibrium" type="atomic">
+                    <in>
+                        <port name="globalRadiation"/></in>
+                    <out>
+                        <port name="netRadiationEquivalentEvaporation"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Equilibriumevaporation" name="EquilibriumEvaporation" type="atomic">
+                    <in>
+                        <port name="slopeVapourPressure"/>
+                        <port name="psychrometricConstant"/>
+                        <port name="netRadiationEquivalentEvaporation"/></in>
+                    <out>
+                        <port name="equilibriumEvaporation"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Priestleytaylorpotentialet" name="PriestleyTaylorPotentialET" type="atomic">
+                    <in>
+                        <port name="equilibriumEvaporation"/></in>
+                    <out>
+                        <port name="potentialEvapotranspiration"/></out></model></submodels>
+            <connections>
+                <connection type="input">
+                    <origin model="SticsPriestleyTaylor" port="meanTemperature"/>
+                    <destination model="SlopeSaturationVapourPressure" port="meanTemperature"/></connection>
+                <connection type="input">
+                    <origin model="SticsPriestleyTaylor" port="globalRadiation"/>
+                    <destination model="NetRadiationEquilibrium" port="globalRadiation"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPriestleyTaylor" port="PsychrometricConstantFromLatentHeat.psychrometricConstant"/>
+                    <destination model="EquilibriumEvaporation" port="psychrometricConstant"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPriestleyTaylor" port="SlopeSaturationVapourPressure.slopeVapourPressure"/>
+                    <destination model="EquilibriumEvaporation" port="slopeVapourPressure"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPriestleyTaylor" port="NetRadiationEquilibrium.netRadiationEquivalentEvaporation"/>
+                    <destination model="EquilibriumEvaporation" port="netRadiationEquivalentEvaporation"/></connection>
+                <connection type="internal">
+                    <origin model="SticsPriestleyTaylor" port="EquilibriumEvaporation.equilibriumEvaporation"/>
+                    <destination model="PriestleyTaylorPotentialET" port="equilibriumEvaporation"/></connection></connections></model></structures>
+    <dynamics>
+        <dynamic library="Psychrometricconstantfromlatentheat" package="SticsPriestleyTaylor" name="Psychrometricconstantfromlatentheat"/>
+        <dynamic library="Slopesaturationvapourpressure" package="SticsPriestleyTaylor" name="Slopesaturationvapourpressure"/>
+        <dynamic library="Netradiationequilibrium" package="SticsPriestleyTaylor" name="Netradiationequilibrium"/>
+        <dynamic library="Equilibriumevaporation" package="SticsPriestleyTaylor" name="Equilibriumevaporation"/>
+        <dynamic library="Priestleytaylorpotentialet" package="SticsPriestleyTaylor" name="Priestleytaylorpotentialet"/></dynamics>
+    <experiment name=""/></vle_project>

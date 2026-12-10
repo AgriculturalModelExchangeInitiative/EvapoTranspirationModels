@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<Workflows>
+    <DrivingVariables>
+        <DrivingVariable name="meanTemperature" description="mean air temperature of the day; STICS tmoy, protocol TAVD" unitofmeasure="degC" type="number"/>
+        <DrivingVariable name="vapourPressure" description="vapour pressure in air; STICS tpm, protocol VPRSD (there in kPa, multiply by 10)" unitofmeasure="mbar" type="number"/>
+        <DrivingVariable name="dayOfYear" description="day of year, 1 to 366; STICS reads it from the simulation date" unitofmeasure="d" type="number"/>
+        <DrivingVariable name="globalRadiation" description="global incident shortwave radiation; STICS trg, protocol SRAD" unitofmeasure="MJ m-2 d-1" type="number"/>
+        <DrivingVariable name="windSpeed" description="wind speed at 2 m; STICS tvent2m, protocol WIND (there in km d-1, divide by 86.4). See the package README on which height STICS actually passes here" unitofmeasure="m s-1" type="number"/>
+    </DrivingVariables>
+    <Init>
+        <Variable name="stics_penman" env="locals" source="Printable()"/>
+        <Variable name="stics_penman.inputs" env="locals" source="Printable()"/>
+        <Variable name="allparameters" env="locals" source="allparameters"/>
+        <Variable name="stics_penman.inputs.meanTemperature" source="drivingVariables['meanTemperature']"/>
+        <Variable name="stics_penman.inputs.vapourPressure" source="drivingVariables['vapourPressure']"/>
+        <Variable name="stics_penman.inputs.dayOfYear" source="drivingVariables['dayOfYear']"/>
+        <Variable name="stics_penman.inputs.globalRadiation" source="drivingVariables['globalRadiation']"/>
+        <Variable name="stics_penman.inputs.windSpeed" source="drivingVariables['windSpeed']"/>
+    </Init>
+    <Workflow name="SticsPenman" run="ON">
+        <Step>Stics_ET.link_inputs_to_slope_saturation_vapour_pressure|LinkInputsToSlopeSaturationVapourPressure</Step>
+        <Step>Stics_ET.slopesaturationvapourpressure|SlopeSaturationVapourPressure</Step>
+        <Step>Stics_ET.link_inputs_to_saturation_vapour_pressure_deficit|LinkInputsToSaturationVapourPressureDeficit</Step>
+        <Step>Stics_ET.saturationvapourpressuredeficit|SaturationVapourPressureDeficit</Step>
+        <Step>Stics_ET.link_inputs_to_psychrometric_constant_from_latent_heat|LinkInputsToPsychrometricConstantFromLatentHeat</Step>
+        <Step>Stics_ET.psychrometricconstantfromlatentheat|PsychrometricConstantFromLatentHeat</Step>
+        <Step>Stics_ET.link_inputs_to_extraterrestrial_radiation|LinkInputsToExtraterrestrialRadiation</Step>
+        <Step>Stics_ET.extraterrestrialradiation|ExtraterrestrialRadiation</Step>
+        <Step>Stics_ET.link_inputs_to_insolation_fraction|LinkInputsToInsolationFraction</Step>
+        <Step>Stics_ET.insolationfraction|InsolationFraction</Step>
+        <Step>Stics_ET.link_inputs_to_net_radiation|LinkInputsToNetRadiation</Step>
+        <Step>Stics_ET.netradiation|NetRadiation</Step>
+        <Step>Stics_ET.link_inputs_to_penman_potential_e_t|LinkInputsToPenmanPotentialET</Step>
+        <Step>Stics_ET.penmanpotentialet|PenmanPotentialET</Step>
+        <Output>
+            <Variable name="slopeVapourPressure" source="status.slope_saturation_vapour_pressure.outputs.slopeVapourPressure" description="slope of the saturation vapour pressure curve; STICS delt or deltat"/>
+            <Variable name="saturationDeficit" source="status.saturation_vapour_pressure_deficit.outputs.saturationDeficit" description="saturation vapour pressure deficit; STICS dsat"/>
+            <Variable name="saturationVapourPressure" source="status.saturation_vapour_pressure_deficit.outputs.saturationVapourPressure" description="saturation vapour pressure at the mean air temperature; protocol VPRSAT (there in kPa)"/>
+            <Variable name="psychrometricConstant" source="status.psychrometric_constant_from_latent_heat.outputs.psychrometricConstant" description="psychrometric constant paired with that latent heat; STICS gamma, PSYCON of the protocol multiplied by 10"/>
+            <Variable name="extraterrestrialRadiation" source="status.extraterrestrial_radiation.outputs.extraterrestrialRadiation" description="daily extraterrestrial radiation; STICS rgex"/>
+            <Variable name="solarDeclination" source="status.extraterrestrial_radiation.outputs.solarDeclination" description="solar declination"/>
+            <Variable name="insolationFraction" source="status.insolation_fraction.outputs.insolationFraction" description="relative insolation fraction; STICS fracinsol"/>
+            <Variable name="netLongwaveRadiation" source="status.net_radiation.outputs.netLongwaveRadiation" description="net outgoing longwave radiation; STICS Rglo"/>
+            <Variable name="netRadiation" source="status.net_radiation.outputs.netRadiation" description="net radiation; STICS rnetpen, protocol NETRAD"/>
+            <Variable name="potentialEvapotranspiration" source="status.penman_potential_e_t.rates.potentialEvapotranspiration" description="Penman potential evapotranspiration; STICS etpp"/>
+        </Output>
+    </Workflow>
+</Workflows>

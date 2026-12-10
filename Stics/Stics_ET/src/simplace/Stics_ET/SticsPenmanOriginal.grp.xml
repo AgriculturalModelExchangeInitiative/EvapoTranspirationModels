@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//SIMPLACE/DTD GRP 1.0//EN" "http://simplace.net/dtd/GroupComponent.dtd">
+<configuration class="net.simplace.sim.components.Stics_ET.SticsPenmanOriginal">
+    <simgroup>
+        <simcomponent id="PsychrometricConstant" class="net.simplace.sim.components.Stics_ET.PsychrometricConstant">
+            <input id="atmosphericPressure" source="SticsPenmanOriginal.atmosphericPressure"/>
+            <output id="psychrometricConstant" destination="SticsPenmanOriginal.psychrometricConstant"/></simcomponent>
+        <simcomponent id="LatentHeatOfVaporization" class="net.simplace.sim.components.Stics_ET.LatentHeatOfVaporization">
+            <input id="meanTemperature" source="SticsPenmanOriginal.meanTemperature"/>
+            <input id="prescribeLatentHeat" source="SticsPenmanOriginal.prescribeLatentHeat"/>
+            <input id="latentHeatPrescribed" source="SticsPenmanOriginal.latentHeatPrescribed"/>
+            <output id="latentHeat" destination="SticsPenmanOriginal.latentHeat"/></simcomponent>
+        <simcomponent id="SlopeSaturationVapourPressure" class="net.simplace.sim.components.Stics_ET.SlopeSaturationVapourPressure">
+            <input id="meanTemperature" source="SticsPenmanOriginal.meanTemperature"/>
+            <output id="slopeVapourPressure" destination="SticsPenmanOriginal.slopeVapourPressure"/></simcomponent>
+        <simcomponent id="SaturationVapourPressureDeficit" class="net.simplace.sim.components.Stics_ET.SaturationVapourPressureDeficit">
+            <input id="meanTemperature" source="SticsPenmanOriginal.meanTemperature"/>
+            <input id="vapourPressure" source="SticsPenmanOriginal.vapourPressure"/>
+            <output id="saturationDeficit" destination="SticsPenmanOriginal.saturationDeficit"/>
+            <output id="saturationVapourPressure" destination="SticsPenmanOriginal.saturationVapourPressure"/></simcomponent>
+        <simcomponent id="ExtraterrestrialRadiation" class="net.simplace.sim.components.Stics_ET.ExtraterrestrialRadiation">
+            <input id="latitude" source="SticsPenmanOriginal.latitude"/>
+            <input id="dayOfYear" source="SticsPenmanOriginal.dayOfYear"/>
+            <output id="extraterrestrialRadiation" destination="SticsPenmanOriginal.extraterrestrialRadiation"/>
+            <output id="solarDeclination" destination="SticsPenmanOriginal.solarDeclination"/></simcomponent>
+        <simcomponent id="InsolationFraction" class="net.simplace.sim.components.Stics_ET.InsolationFraction">
+            <input id="globalRadiation" source="SticsPenmanOriginal.globalRadiation"/>
+            <input id="angstromA" source="SticsPenmanOriginal.angstromA"/>
+            <input id="angstromB" source="SticsPenmanOriginal.angstromB"/>
+            <input id="extraterrestrialRadiation" source="ExtraterrestrialRadiation.extraterrestrialRadiation"/>
+            <output id="insolationFraction" destination="SticsPenmanOriginal.insolationFraction"/></simcomponent>
+        <simcomponent id="NetRadiation" class="net.simplace.sim.components.Stics_ET.NetRadiation">
+            <input id="globalRadiation" source="SticsPenmanOriginal.globalRadiation"/>
+            <input id="meanTemperature" source="SticsPenmanOriginal.meanTemperature"/>
+            <input id="vapourPressure" source="SticsPenmanOriginal.vapourPressure"/>
+            <input id="albedo" source="SticsPenmanOriginal.albedo"/>
+            <input id="insolationFraction" source="InsolationFraction.insolationFraction"/>
+            <output id="netLongwaveRadiation" destination="SticsPenmanOriginal.netLongwaveRadiation"/>
+            <output id="netRadiation" destination="SticsPenmanOriginal.netRadiation"/></simcomponent>
+        <simcomponent id="PenmanPotentialET" class="net.simplace.sim.components.Stics_ET.PenmanPotentialET">
+            <input id="windSpeed" source="SticsPenmanOriginal.windSpeed"/>
+            <input id="psychrometricConstant" source="PsychrometricConstant.psychrometricConstant"/>
+            <input id="latentHeat" source="LatentHeatOfVaporization.latentHeat"/>
+            <input id="slopeVapourPressure" source="SlopeSaturationVapourPressure.slopeVapourPressure"/>
+            <input id="saturationDeficit" source="SaturationVapourPressureDeficit.saturationDeficit"/>
+            <input id="netRadiation" source="NetRadiation.netRadiation"/>
+            <output id="potentialEvapotranspiration" destination="SticsPenmanOriginal.potentialEvapotranspiration"/></simcomponent></simgroup></configuration>

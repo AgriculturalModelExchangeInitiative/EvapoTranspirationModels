@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ModelComposition PUBLIC " " "https://raw.githubusercontent.com/AgriculturalModelExchangeInitiative/crop2ml/master/ModelComposition.dtd">
+<ModelComposition name="SticsPriestleyTaylor" id="STICS.ET.SticsPriestleyTaylor" version="1.0" timestep="1" package="STICS.ET">
+    <Description>
+        <Title>STICS Priestley-Taylor potential evapotranspiration</Title>
+        <Authors>Nadine Brisson, Dominique Ripoche, Marie Launay (STICS)</Authors>
+        <Institution>INRAE</Institution>
+        <Reference>Priestley C.H.B. &amp; Taylor R.J. (1972) Mon. Weather Rev. 100, 81-92; STICS source lines are modulostics commit 3d3c5b7 (2026-08-24), paths relative to stics/src/: utilities/climate/calceeq.f90 l. 11-41 (the whole function) and initializations/iniclim.f90 l. 468-483 (call site, alpha and clamp)</Reference>
+        <ExtendedDescription>Potential evapotranspiration after Priestley and Taylor as implemented in STICS (station parameter P_codeetp = 4). AgMIP Wheat ET study 2 module code STPTXX. This is what the STICS book calls a reference potential evapotranspiration: a potential ET for a reference canopy, that canopy being standard well-watered grass, with the surface fixed inside the equations through a hard-coded albedo and coefficients calibrated for it. The crop is introduced afterwards by the crop-coefficient approach of Brisson (1992): ketp.f90 l. 73-78 computes eo = tetp * P_kmax, P_kmax being the maximum crop coefficient relative to that reference. It is the FAO Kc approach with Penman (1948) as the reference, not the FAO-56 Penman-Monteith grass ET0, which specifies another surface (albedo 0.23, height 0.12 m, surface resistance 70 s m-1) that this formulation does not reach, having no surface resistance. Plant height, LAI and canopy resistance are therefore not inputs, which is why the AgMIP ET2 factors PHTD and LAID cannot act on this module. Inputs: meanTemperature (degC) and globalRadiation (MJ m-2 d-1) daily; alphaPT, albedo, latentHeat (MJ kg-1), transmissionCoefficient and netLongwaveConstant (MJ m-2 d-1) as parameters. The psychrometric constant is paired with latentHeat by PsychrometricConstantFromLatentHeat, as the AgMIP ET2 protocol prescribes, so the atmospheric pressure is no longer an input: STICS derives gamma from P_patm with a coefficient that already lumps in a fixed latent heat, which is inconsistent as soon as lambda is a treatment factor. SticsPriestleyTaylorOriginal is this same chain with gamma derived from the station pressure, as a STICS run executes it. Five outputs, returned in call-chain order, with potentialEvapotranspiration (mm d-1) LAST, not first: psychrometricConstant, slopeVapourPressure, netRadiationEquivalentEvaporation, equilibriumEvaporation, potentialEvapotranspiration. Call with keyword arguments, or read the order from the OutputLink elements of this composition.</ExtendedDescription>
+        <ShortDescription>Computes the STICS Priestley-Taylor potential evapotranspiration from daily weather, for the AgMIP Wheat ET2 exercise.</ShortDescription></Description>
+    <Composition>
+        <Model name="PsychrometricConstantFromLatentHeat" id="STICS.ET.PsychrometricConstantFromLatentHeat" filename="unit.PsychrometricConstantFromLatentHeat.xml"/>
+        <Model name="SlopeSaturationVapourPressure" id="STICS.ET.SlopeSaturationVapourPressure" filename="unit.SlopeSaturationVapourPressure.xml"/>
+        <Model name="NetRadiationEquilibrium" id="STICS.ET.NetRadiationEquilibrium" filename="unit.NetRadiationEquilibrium.xml"/>
+        <Model name="EquilibriumEvaporation" id="STICS.ET.EquilibriumEvaporation" filename="unit.EquilibriumEvaporation.xml"/>
+        <Model name="PriestleyTaylorPotentialET" id="STICS.ET.PriestleyTaylorPotentialET" filename="unit.PriestleyTaylorPotentialET.xml"/>
+        <Links>
+            <InputLink target="PsychrometricConstantFromLatentHeat.latentHeat" source="latentHeat"/>
+            <InputLink target="SlopeSaturationVapourPressure.meanTemperature" source="meanTemperature"/>
+            <InputLink target="NetRadiationEquilibrium.globalRadiation" source="globalRadiation"/>
+            <InputLink target="NetRadiationEquilibrium.albedo" source="albedo"/>
+            <InputLink target="NetRadiationEquilibrium.latentHeat" source="latentHeat"/>
+            <InputLink target="NetRadiationEquilibrium.transmissionCoefficient" source="transmissionCoefficient"/>
+            <InputLink target="NetRadiationEquilibrium.netLongwaveConstant" source="netLongwaveConstant"/>
+            <InputLink target="PriestleyTaylorPotentialET.alphaPT" source="alphaPT"/>
+            <InternalLink target="EquilibriumEvaporation.psychrometricConstant" source="PsychrometricConstantFromLatentHeat.psychrometricConstant"/>
+            <InternalLink target="EquilibriumEvaporation.slopeVapourPressure" source="SlopeSaturationVapourPressure.slopeVapourPressure"/>
+            <InternalLink target="EquilibriumEvaporation.netRadiationEquivalentEvaporation" source="NetRadiationEquilibrium.netRadiationEquivalentEvaporation"/>
+            <InternalLink target="PriestleyTaylorPotentialET.equilibriumEvaporation" source="EquilibriumEvaporation.equilibriumEvaporation"/>
+            <OutputLink target="psychrometricConstant" source="PsychrometricConstantFromLatentHeat.psychrometricConstant"/>
+            <OutputLink target="slopeVapourPressure" source="SlopeSaturationVapourPressure.slopeVapourPressure"/>
+            <OutputLink target="netRadiationEquivalentEvaporation" source="NetRadiationEquilibrium.netRadiationEquivalentEvaporation"/>
+            <OutputLink target="equilibriumEvaporation" source="EquilibriumEvaporation.equilibriumEvaporation"/>
+            <OutputLink target="potentialEvapotranspiration" source="PriestleyTaylorPotentialET.potentialEvapotranspiration"/></Links></Composition></ModelComposition>

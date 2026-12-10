@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//SIMPLACE/DTD GRP 1.0//EN" "http://simplace.net/dtd/GroupComponent.dtd">
+<configuration class="net.simplace.sim.components.Stics_ET.SticsPenmanStd">
+    <simgroup>
+        <simcomponent id="PsychrometricConstantFromLatentHeat" class="net.simplace.sim.components.Stics_ET.PsychrometricConstantFromLatentHeat">
+            <input id="latentHeat" source="SticsPenmanStd.latentHeat"/>
+            <output id="psychrometricConstant" destination="SticsPenmanStd.psychrometricConstant"/></simcomponent>
+        <simcomponent id="PenmanPotentialET" class="net.simplace.sim.components.Stics_ET.PenmanPotentialET">
+            <input id="netRadiation" source="SticsPenmanStd.netRadiation"/>
+            <input id="latentHeat" source="SticsPenmanStd.latentHeat"/>
+            <input id="slopeVapourPressure" source="SticsPenmanStd.slopeVapourPressure"/>
+            <input id="saturationDeficit" source="SticsPenmanStd.saturationDeficit"/>
+            <input id="windSpeed" source="SticsPenmanStd.windSpeed"/>
+            <input id="psychrometricConstant" source="PsychrometricConstantFromLatentHeat.psychrometricConstant"/>
+            <output id="potentialEvapotranspiration" destination="SticsPenmanStd.potentialEvapotranspiration"/></simcomponent></simgroup></configuration>
