@@ -42,10 +42,18 @@ different inputs.
 | `SticsPenmanStd` | 2 | step 6, standardized | NETRAD, lambda, SLOPE, VPD, WIND |
 | `SticsPriestleyTaylor` | 5 | step 7, actual weather | TAVD, SRAD, albedo, lambda, ALPHA, transmission and longwave coefficients |
 | `SticsPriestleyTaylorStd` | 4 | step 6, standardized | NETRAD, lambda, SLOPE, ALPHA |
-| `SticsPenmanOriginal` | 8 | evaluation phase | the `SticsPenman` inputs, with pressure in place of lambda |
+| `SticsPenmanOriginal` | 8 | evaluation phase | the `SticsPenman` inputs, but gamma comes from pressure rather than from lambda, which becomes an output; `prescribeLatentHeat` and `latentHeatPrescribed` come with it |
 | `SticsPriestleyTaylorOriginal` | 5 | evaluation phase | the `SticsPriestleyTaylor` inputs, plus pressure |
 
-None of the six takes a psychrometric constant as an input; all six return it.
+None of the six takes a psychrometric constant as an input; all six return
+it. What differs is where gamma comes from. The four exercise compositions
+derive it from lambda, which the protocol pairs with it level by level, so
+lambda is their input. The two `Original` ones derive it from the station
+pressure, as STICS does, so the pressure is their input and lambda becomes
+either an output, computed from air temperature (Penman), or a constant 2.5
+that STICS never derives (Priestley-Taylor). The pressure therefore does not
+stand in for lambda in any equation: it stands in for it as the input gamma is
+built from.
 
 The thirteen units are `PsychrometricConstant`,
 `PsychrometricConstantFromLatentHeat`, `SlopeSaturationVapourPressure`,
