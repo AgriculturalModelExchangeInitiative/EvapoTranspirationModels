@@ -49,11 +49,19 @@ None of the six takes a psychrometric constant as an input; all six return
 it. What differs is where gamma comes from. The four exercise compositions
 derive it from lambda, which the protocol pairs with it level by level, so
 lambda is their input. The two `Original` ones derive it from the station
-pressure, as STICS does, so the pressure is their input and lambda becomes
-either an output, computed from air temperature (Penman), or a constant 2.5
-that STICS never derives (Priestley-Taylor). The pressure therefore does not
-stand in for lambda in any equation: it stands in for it as the input gamma is
-built from.
+pressure, as STICS does, so the pressure is their input. The pressure
+therefore does not stand in for lambda in any equation: it stands in for it as
+the input gamma is built from.
+
+Lambda itself then parts company between the two `Original` compositions, and
+that asymmetry comes from STICS, not from us. In `SticsPenmanOriginal` it
+stops being an input and becomes an **output**: `LatentHeatOfVaporization`
+computes it from air temperature, as `calpenman.f90` l. 58 does, which is what
+the unit's `prescribeLatentHeat` input selects -- leave it false, its default.
+In `SticsPriestleyTaylorOriginal` it stays an **input**, exactly as in
+`SticsPriestleyTaylor`; only its default changes, to the 2.5 that
+`calceeq.f90` l. 35 hard-codes, because that formulation never derives it from
+temperature at all.
 
 The thirteen units are `PsychrometricConstant`,
 `PsychrometricConstantFromLatentHeat`, `SlopeSaturationVapourPressure`,
