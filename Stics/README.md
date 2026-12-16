@@ -42,8 +42,8 @@ different inputs.
 | `SticsPenmanStd` | 2 | step 6, standardized | NETRAD, lambda, SLOPE, VPD, WIND |
 | `SticsPriestleyTaylor` | 5 | step 7, actual weather | TAVD, SRAD, albedo, lambda, ALPHA, transmission and longwave coefficients |
 | `SticsPriestleyTaylorStd` | 4 | step 6, standardized | NETRAD, lambda, SLOPE, ALPHA |
-| `SticsPenmanOriginal` | 8 | outside the exercise | the `SticsPenman` inputs, with pressure in place of lambda |
-| `SticsPriestleyTaylorOriginal` | 5 | outside the exercise | the `SticsPriestleyTaylor` inputs, plus pressure |
+| `SticsPenmanOriginal` | 8 | evaluation phase | the `SticsPenman` inputs, with pressure in place of lambda |
+| `SticsPriestleyTaylorOriginal` | 5 | evaluation phase | the `SticsPriestleyTaylor` inputs, plus pressure |
 
 None of the six takes a psychrometric constant as an input; all six return it.
 
@@ -62,7 +62,23 @@ with the two quantities the protocol prescribes computed instead of imposed.
 They exist because the four exercise compositions cannot answer the question
 "what would STICS itself have produced here", and because the comparison
 against the reference used to rely on Fortran extracted from STICS by hand.
-They are not part of the AgMIP ET2 exercise and no result file comes from them.
+
+That is what the **evaluation phase** needs. Its reporting template
+(`3_Templates/Evaluation/AMEI_ET_template_Daily.txt`) asks for `ETP`, the
+daily potential evapotranspiration, from the model as it actually runs -- not
+from a protocol treatment in which lambda, the psychrometric constant and the
+albedo are imposed levels. These two compositions are therefore the ones to
+call then, and the four exercise compositions the ones to call for the
+sensitivity analysis. No phase-1 result file comes from these two.
+
+One input has no column in the supplied data: `atmosphericPressure`. The
+weather files carry none and the metadata gives only `ELE`, so the evaluation
+phase will have to derive the station pressure from the site elevation -- for
+instance FAO-56 eqn 7, which yields 1010 mbar at USGA down to 923 mbar at
+COCA. That derivation is not in this package, and STICS does not perform it
+either: it reads `P_patm` as a station parameter. Only COCA, at 794 m, makes
+the difference material -- its gamma is 7.5% below the protocol's 0.648, while
+the other six sites stay within 1.3%.
 
 Both call `PsychrometricConstant`, so gamma comes from the station pressure as
 `gamma = 0.65 * P_patm / 1000`. `SticsPenmanOriginal` also calls
